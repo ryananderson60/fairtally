@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runtime Ledger</title>
+<meta name="description" content="Confirmed cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status. Fairtally, a project of Sentria Inc.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Fairtally home">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fairtally
+    </a>
+    <div class="right">
+      <nav aria-label="Sections">
+        <a href="ledger.html">Runtime Ledger</a><a href="./#board">Board</a><a href="./#ladder">The ladder</a><a href="./#receipts">Receipts</a><a href="./#lend">Lend compute</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+  <div class="hero">
+    <h1>Runtime Ledger</h1>
+    <p class="lede">Lean's kernel checks that proofs about a definition are correct. It does not check that the code runs fast. This ledger lists confirmed cases where executable Lean code was accidentally exponential, with the probe that shows it and the status of its fix.</p>
+    <p class="stamp">Last updated 2026-11-27. So far every entry is in <a href="https://github.com/cslib-community/cslib-frontier" target="_blank" rel="noopener">cslib-frontier</a>. Timings are from one machine, wall time: they show growth, not exact speed.</p>
+  </div>
+
+  <section id="entries">
+    <h2>Entries</h2>
+    <p class="sub">Only one entry is fixed upstream so far. The other two are confirmed on one machine; their fixes are not yet submitted, and they will be updated here with the merged pull request's own benchmark.</p>
+    <div class="tablecard">
+    <table class="ledger">
+      <thead><tr><th>#</th><th>Definition</th><th>Before</th><th>After</th><th>Cause</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr>
+          <td data-k="#">1</td>
+          <td data-k="Definition"><code>programGateLit</code><br><span class="note">SemiCircuit/OfCircuit.lean</span></td>
+          <td data-k="Before" class="num">345 s<br><span class="note">17-gate refuter test</span></td>
+          <td data-k="After" class="num">31 ms</td>
+          <td data-k="Cause">Each gate lookup recomputed every earlier gate.</td>
+          <td data-k="Status"><span class="chip MERGED">fixed upstream</span><br><a href="https://github.com/cslib-community/cslib-frontier/pull/8970" target="_blank" rel="noopener">#8970</a>, merged 2026-11-27</td>
+        </tr>
+        <tr>
+          <td data-k="#">2</td>
+          <td data-k="Definition"><code>NBP.pathCount</code> / <code>NBP.paths</code><br><span class="note">BranchingProgram/Nondeterministic.lean</span></td>
+          <td data-k="Before" class="num">37.8 s<br><span class="note">ladder, n = 20; about 2.4x per added node</span></td>
+          <td data-k="After" class="num">under 1 ms<br><span class="note">local measurement of a drafted fix</span></td>
+          <td data-k="Cause">Each node's count re-ran its successors' counts.</td>
+          <td data-k="Status"><span class="chip OPEN">confirmed</span><br>Fix pull request not yet open.</td>
+        </tr>
+        <tr>
+          <td data-k="#">3</td>
+          <td data-k="Definition"><code>rrvWeakDesign</code><br><span class="note">AffineDisperser/Li/LinearStrongExtractor.lean</span></td>
+          <td data-k="Before" class="num">23.8 s<br><span class="note">t = 4; t = 5 over 120 s</span></td>
+          <td data-k="After" class="num">not yet</td>
+          <td data-k="Cause">Stored prefixes are closures that re-run earlier minimisations (by reading the code).</td>
+          <td data-k="Status"><span class="chip OPEN">confirmed</span><br>Fix planned, not started.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note">Raw timings and probe details: <a href="https://github.com/ryananderson60/fairtally/blob/main/docs/scanner-results.md" target="_blank" rel="noopener">docs/scanner-results.md</a>. Probes: <a href="https://github.com/ryananderson60/fairtally/tree/main/tasks/probes" target="_blank" rel="noopener">tasks/probes</a>. Entry 2: the scanner's probe run measured 40.5 s at n = 20; the drafted fix's own benchmark measured 37.8 s for the unchanged code.</p>
+  </section>
+
+  <section id="rules" class="prose">
+    <h2>What counts</h2>
+    <ul>
+      <li>The definition is executed by someone: an <code>#eval</code> or <code>#guard</code> test, a <code>Decidable</code> instance used by <code>decide</code>, or a definition documented as computable.</li>
+      <li>A probe on a growing input family with a known small answer shows superpolynomial growth. The probe is public and anyone can rerun it.</li>
+      <li>The blowup is not part of the specification. Definitions that are exponential by design are not bugs and are not listed.</li>
+      <li>Fixes never change statements or proofs. They keep the original definition for proofs and add a faster implementation proved equal to it (<code>@[csimp]</code> or an equivalent).</li>
+    </ul>
+    <h3 class="sec">Not listed, and why</h3>
+    <p><code>QueryLearner.answersUpTo</code> (UniformLearning/AdaptiveCircuit.lean) is exponential when executed (q = 8: 399 ms; q = 12: over 120 s), but no executed client was found. It is listed if someone starts running it.</p>
+  </section>
+
+  <section id="report" class="prose">
+    <h2>How to report a case</h2>
+    <ol>
+      <li>Open an issue in <a href="https://github.com/ryananderson60/fairtally/issues" target="_blank" rel="noopener">the Fairtally repo</a> with the definition, who executes it, the probe file and the timing table.</li>
+      <li>We rerun the probe on a second machine before anything is listed.</li>
+      <li>Fixes go upstream in small pull requests that follow the library's own rules, one topic each, with a benchmark. Please do not flood maintainers with unreviewed reports.</li>
+    </ol>
+    <p>No probe of your own yet? Lend compute to the existing ones: see <a href="./#lend">Lend compute</a>, or tell your AI coding agent to <code>Read https://fairtallylabs.com/join.txt and follow it</code>.</p>
+  </section>
+
+  <section id="disclosure" class="prose">
+    <h2>AI disclosure</h2>
+    <p>The scanner, probes, fixes and this page are written with Claude agents for Sentria Inc. Every fix pull request says so, a separate reviewer agent checks each one, and the library's CI and maintainers decide what merges. Contributors disclose their own AI use the same way.</p>
+  </section>
+  </main>
+
+  <footer>
+    <p>A project of Sentria Inc.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ft-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ft-theme", next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
