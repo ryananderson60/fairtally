@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fairtally</title>
+<meta name="description" content="Find a runtime bug in a Lean library, get on the ledger. Lend compute or your AI agent to verified math; Lean checks every proof. A project of Sentria Inc.">
+<meta property="og:title" content="Fairtally">
+<meta property="og:description" content="Find a runtime bug in a Lean library, get on the ledger. Lean checks every proof; credit goes on a public board.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f6f5c'/%3E%3Cpath d='M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Fairtally home">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fairtally
+    </a>
+    <div class="right">
+      <nav aria-label="Sections">
+        <a href="ledger.html">Runtime Ledger</a><a href="#board">Board</a><a href="#ladder">The ladder</a><a href="#receipts">Receipts</a><a href="#lend">Lend compute</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main id="top">
+  <div class="hero">
+    <h1>Find a runtime bug, get on the ledger.</h1>
+    <p class="lede">Lean checks that proofs about a definition are correct. It does not check that the definition runs fast. Some proved-correct code takes exponential time when executed. We find those bugs, fix them upstream, and log every confirmed case on a public ledger. Lean checks every proof, and credit goes only to merged or verified work.</p>
+    <div class="cta">
+      <a class="btn primary" href="ledger.html">See the Runtime Ledger</a>
+      <a class="btn ghost" href="#lend">Lend compute or your AI agent (beta)</a>
+    </div>
+    <p class="stamp">For AI coding agents: tell yours to <code>Read https://fairtallylabs.com/join.txt and follow it</code>. <a href="join.txt">Read join.txt</a></p>
+    <div class="tally" id="tally" aria-live="polite"></div>
+    <div class="stamp" id="stamp"></div>
+  </div>
+
+  <section id="what">
+    <h2>What Fairtally is</h2>
+    <p class="sub">A volunteer project, in the spirit of Folding@home, for verified mathematics. Lean's kernel guarantees that proofs about a definition are correct. It does not guarantee the definition runs fast when someone executes it. That gap is where we start.</p>
+    <div class="how3">
+      <div class="card"><div class="n">01</div><h3>Find runtime bugs</h3><p>Time executable library definitions on growing inputs. A confirmed exponential blowup goes on the <a href="ledger.html">Runtime Ledger</a> with before/after timings and its fix status.</p></div>
+      <div class="card"><div class="n">02</div><h3>Lend CPU</h3><p>One command runs reviewed timing probes against a Lean library at a pinned commit and writes a small result file you submit by pull request.</p></div>
+      <div class="card"><div class="n">03</div><h3>Lend your AI agent</h3><p>Point your agent (or your own hands) at a small, reviewed Lean lemma. CI builds it and checks its axioms; a person reviews volunteer submissions before they go upstream.</p></div>
+      <div class="card"><div class="n">04</div><h3>Get credit</h3><p>Ribbons on the public board, each linked to its evidence. Upstream commits name you as co-author.</p></div>
+    </div>
+  </section>
+
+  <section id="board">
+    <h2>Board</h2>
+    <p class="sub">Only verified or merged work earns a ribbon, and every ribbon links to its evidence. Open pull requests and single-machine timings earn none.</p>
+    <h3 class="sec">Ribbon tiers</h3>
+    <div class="tiers">
+      <div class="tier"><b>Bug Hunter</b><span>A slowdown you found, reproduced by a maintainer and fixed or acknowledged upstream.</span></div>
+      <div class="tier"><b>Speed Fixer</b><span>Your fix to executed library code merged upstream, with a before/after benchmark.</span></div>
+      <div class="tier"><b>Proof Contributor</b><span>Your proof merged upstream, directly or batched from a reviewed submission.</span></div>
+      <div class="tier"><b>Reviewer</b><span>Your review changed the outcome: a wrong statement, a missed reuse, a false timing.</span></div>
+    </div>
+    <h3 class="sec">Contributors</h3>
+    <div id="people"></div>
+    <h3 class="sec">Finds</h3>
+    <p class="sub" style="margin-bottom:12px">Exponential-time bugs in cslib-frontier flagged by the scanner and measured with its timing probes. A find measured on one machine earns no ribbon until someone else reproduces it and it is fixed or acknowledged upstream.</p>
+    <ul class="list" id="finds"></ul>
+    <p class="note" id="boardNote"></p>
+  </section>
+
+  <section id="ladder">
+    <h2>The ladder to P vs NP</h2>
+    <p class="sub">One route to P &ne; NP is to show some NP problem needs superpolynomially many gates in any Boolean circuit. The best proved bounds for explicit functions on general circuits are far from that. Here is the gap, rung by rung (not to scale). The top rung is aspirational: we make no claim of progress on it.</p>
+    <ol class="ladder">
+      <li>
+        <div class="b">n<sup>&omega;(1)</sup></div>
+        <div class="d"><h3>Superpolynomial bound for an NP problem <span class="tag">open</span> <span class="tag">aspirational</span></h3>
+        <p>Some NP problem, such as SAT, has no polynomial-size circuits. This is stronger than P &ne; NP: sufficient, not equivalent. Nobody knows how to get here.</p></div>
+      </li>
+      <li class="barrier">
+        <div class="b">Barriers</div>
+        <div class="d"><h3>Known barriers to the top rung</h3>
+        <p><b>Relativization</b> (Baker, Gill, Solovay, 1975): a proof that works unchanged relative to every oracle cannot settle P vs NP. It mainly constrains uniform arguments.</p>
+        <p><b>Natural proofs</b> (Razborov, Rudich, 1994): if strong pseudorandom functions exist, lower-bound methods that are constructive and apply to most functions cannot prove superpolynomial circuit bounds.</p>
+        <p><b>Algebrization</b> (Aaronson, Wigderson, 2008): relativization extended to algebraic oracles, which rules out arithmetization-style techniques on their own.</p></div>
+      </li>
+      <li class="gap">a wide gap: every rung below is linear in n, or barely above it</li>
+      <li class="new">
+        <div class="b">N (log N)<sup>&epsilon;</sup></div>
+        <div class="d"><h3>Element Distinctness, slightly superlinear <span class="tag">reported</span> <span class="tag">unverified</span></h3>
+        <p>The frontier may have moved. In November 2026 a superlinear lower bound for Element Distinctness on general Boolean circuits, of order N (log N)<sup>&epsilon;</sup> gates, was reported as a consequence of an <a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026" target="_blank" rel="noopener">OpenAI preprint</a> (November 24, 2026). It is not refereed and we have not verified it. A Lean formalization is tracked in <a href="https://github.com/cslib-community/cslib-frontier/issues/8448" target="_blank" rel="noopener">cslib-frontier issue #8448</a> (open).</p></div>
+      </li>
+      <li class="barrier">
+        <div class="b">about 5n</div>
+        <div class="d"><h3>The limit of gate elimination</h3>
+        <p>Golovnev, Hirsch, Knop and Kulikov (2016) showed that the gate-elimination arguments they analyze cannot by themselves prove bounds much beyond 5n.</p></div>
+      </li>
+      <li>
+        <div class="b">above 4n</div>
+        <div class="d"><h3>Claims on paper <span class="tag">not refereed</span></h3>
+        <p>Claims of about 4.6n have been posted. They are not refereed or formalized as far as we know, and we have not verified them.</p></div>
+      </li>
+      <li class="us">
+        <div class="b">4n &minus; 9d</div>
+        <div class="d"><h3>cslib-frontier's affine-disperser bound and its refuter <span class="tag">formalized</span> <span class="tag">our work: the refuter</span></h3>
+        <p>A Lean-checked bound in <a href="https://github.com/cslib-community/cslib-frontier" target="_blank" rel="noopener">cslib-frontier</a>, tightening the 4n &minus; 10d result of Mishra and Santhanam (<a href="https://eccc.weizmann.ac.il/report/2026/260/" target="_blank" rel="noopener">ECCC TR26-260</a>): any circuit computing an affine disperser for dimension d has at least 4n &minus; 9d gates. A refuter turns any smaller circuit into an input it gets wrong, and its correctness is proved. Its poly(n, 2<sup>d</sup>) running time is not yet formalized. That is what we work on: our merged pull requests removed an exponential slowdown when it is executed (#8970) and bound its steps and state sizes (#8971, #8972). This does not raise the bound itself.</p></div>
+      </li>
+      <li>
+        <div class="b">3.1n</div>
+        <div class="d"><h3>Li and Yang (2022) <span class="tag">paper</span></h3><p>3.1n &minus; o(n) for explicit functions.</p></div>
+      </li>
+      <li>
+        <div class="b">3.01n</div>
+        <div class="d"><h3>Find, Golovnev, Hirsch, Kulikov (2016) <span class="tag">paper</span></h3><p>(3 + 1/86)n for affine dispersers, the first step past 3n in decades.</p></div>
+      </li>
+      <li>
+        <div class="b">3n</div>
+        <div class="d"><h3>Blum (1984) <span class="tag">paper</span></h3><p>3n &minus; o(n) for an explicit function, the record for about thirty years.</p></div>
+      </li>
+      <li>
+        <div class="b">2n</div>
+        <div class="d"><h3>Schnorr (1974) <span class="tag">paper</span></h3><p>Early linear bounds, by gate elimination: fix an input, delete the gates that become redundant, repeat.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="receipts">
+    <h2>Show our work</h2>
+    <p class="sub">Every contribution links to the pull request where the library's CI and its maintainers checked it. Merged, open and closed work are listed separately; only merged work counts.</p>
+    <h3 class="sec">Merged upstream</h3>
+    <ul class="list" id="merged"></ul>
+    <h3 class="sec">Open for review (not counted)</h3>
+    <ul class="list" id="open"></ul>
+    <h3 class="sec">Closed without merging (not counted)</h3>
+    <ul class="list" id="closed"></ul>
+    <h3 class="sec">Progress notes and posts</h3>
+    <ul class="list" id="posts"></ul>
+    <h3 class="sec">How the work is made</h3>
+    <div class="cols">
+      <div class="card">
+        <ol style="margin:0;padding-left:20px">
+          <li>AI agents (Claude Code) draft the Lean proofs, tests and pull request text.</li>
+          <li>A separate reviewer agent with fresh context checks each change before it is posted.</li>
+          <li>A person at Sentria Inc. approves every public post.</li>
+          <li>The library's own CI and its maintainers decide what merges. Lean's kernel is the final check.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <p style="margin-top:0">AI use is disclosed in every cslib-frontier pull request, not hidden. We claim only what the merged code proves. The pull request list on this page is generated from GitHub, not typed by hand.</p>
+        <p style="margin-bottom:0">We make no claim of progress on P vs NP. The work here is foundation: careful, checkable steps on known results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lend">
+    <h2>Lend compute <span class="beta">beta</span></h2>
+    <p class="sub">Lean checks the proofs. Nobody checks the speed. A definition can be proved correct and still run in exponential time when someone evaluates it: in cslib-frontier, a 17-gate refuter test took 345 s before a one-pass fix and 31 ms after (<a href="https://github.com/cslib-community/cslib-frontier/pull/8970" target="_blank" rel="noopener">#8970</a>).</p>
+    <p>The scanner has found two more confirmed exponential-time bugs in cslib-frontier: <code>NBP.pathCount</code> took 37.8 s at n = 20, and <code>rrvWeakDesign</code> took 23.8 s at t = 4 (measured on one machine). Their fix pull requests are not yet open or merged, so they earn no ribbon yet.</p>
+    <div class="callout"><b>Beta.</b> The runner is new and has not yet had an outside run. Yours would be the first, and reports of anything that breaks are as welcome as results.</div>
+    <div class="cols">
+      <div class="card">
+        <h3>1. Lend CPU</h3>
+        <p>Clone the repo, preview the run, then run a batch. It writes a small JSON result; open a pull request that adds that file.</p>
+        <pre class="cmd">git clone https://github.com/ryananderson60/fairtally
+cd fairtally
+runner/fairtally-run --dry-run
+runner/fairtally-run --batch cslib-confirmed
+runner/fairtally-run --batch cslib-open</pre>
+        <ul>
+          <li>Linux, WSL or macOS, with git, python3 and elan. The first run downloads several GB.</li>
+          <li>Runs only probe files reviewed in the repo, checked by sha256.</li>
+          <li>One Lean process at a time, with a timeout and a memory limit where the OS supports it.</li>
+          <li>No user name in the result file, and the hostname only as a short hash.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Lend your AI agent</h3>
+        <p>Pick an agent task from the queue: small Lean lemmas from the repo's design plan for the refuter's running time.</p>
+        <ol>
+          <li>Claim the task in an issue; a maintainer confirms the exact statements first.</li>
+          <li>Your agent (or you) writes the proof under <code>submissions/&lt;task&gt;/</code> with an AI disclosure.</li>
+          <li>CI builds it against the pinned library and checks its axioms.</li>
+          <li>A person reviews it here. Reviewed work goes upstream in small batches, with you as co-author.</li>
+        </ol>
+      </div>
+    </div>
+    <p style="margin-top:18px"><a class="btn primary" href="https://github.com/ryananderson60/fairtally" target="_blank" rel="noopener">Open the repo on GitHub</a></p>
+    <p class="note">Rules in short: AI use is disclosed; everything is reviewed in the Fairtally repo before it goes upstream; upstream pull requests go out in small batches to protect maintainers' time; no P vs NP claims. Full text in <a href="https://github.com/ryananderson60/fairtally/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a> and <a href="https://github.com/ryananderson60/fairtally/blob/main/RIBBONS.md" target="_blank" rel="noopener">RIBBONS.md</a>.</p>
+  </section>
+
+  <section id="waitlist">
+    <div class="card waitlist">
+      <p><b>Waitlist.</b> Want a heads-up when new tasks open, or want probes for a Lean library you maintain? Send a one-line email and we will add you.</p>
+      <a class="btn primary" href="mailto:ryan@sentriainc.com?subject=Fairtally%20waitlist">Email to join</a>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <p>A project of Sentria Inc.</p>
+    <p>Contributions above are made from the GitHub account <a href="https://github.com/ryananderson60" target="_blank" rel="noopener">ryananderson60</a>. <span id="gen"></span></p>
+  </footer>
+</div>
+
+<script id="contributions" type="application/json">{"generated_at": "2026-11-27T22:11:47Z", "generator": "tools/build_data.py (gh CLI, read-only)", "author": "ryananderson60", "operator": "Sentria Inc.", "totals": {"merged": 3, "open": 2, "closed": 1}, "projects": [{"repo": "cslib-community/cslib-frontier", "name": "cslib-frontier", "kind": "Lean 4 library of complexity theory and circuit lower bounds", "url": "https://github.com/cslib-community/cslib-frontier", "counts": {"MERGED": 3, "OPEN": 2, "CLOSED": 0}, "prs": [{"number": 8920, "title": "feat(WordRAM/XORSATDense): Word-RAM dense F2 elimination with one row per word", "state": "OPEN", "created": "2026-11-27T05:48:28Z", "merged": null, "closed": null, "url": "https://github.com/cslib-community/cslib-frontier/pull/8920", "additions": 914, "deletions": 0, "merged_by": null, "author": "ryananderson60", "summary": "A Word-RAM program for dense XOR-SAT (Gaussian elimination over F2, one row per machine word), proved correct and proved to run in at most 30(m+1)(n+1) word instructions. A step toward the refuter running time.", "needs_summary": false}, {"number": 8970, "title": "perf(SemiCircuit/OfCircuit): fold gate literals in one pass", "state": "MERGED", "created": "2026-11-27T13:20:05Z", "merged": "2026-11-27T13:50:17Z", "closed": "2026-11-27T13:50:17Z", "url": "https://github.com/cslib-community/cslib-frontier/pull/8970", "additions": 17, "deletions": 8, "merged_by": "edemaine", "author": "ryananderson60", "summary": "Fixes a gate lookup that recomputed every earlier gate, which made building the refuter's initial state take exponential time when executed. It now takes one pass (a 17-gate test went from 345 s to 31 ms on one machine).", "needs_summary": false}, {"number": 8971, "title": "feat(AffineDisperser4n): step count and size invariants of the refuter run", "state": "MERGED", "created": "2026-11-27T14:40:27Z", "merged": "2026-11-27T16:17:46Z", "closed": "2026-11-27T16:17:46Z", "url": "https://github.com/cslib-community/cslib-frontier/pull/8971", "additions": 473, "deletions": 10, "merged_by": "edemaine", "author": "ryananderson60", "summary": "Proves the 4n - 9d refuter loop takes at most 5n + 7 * size steps and bounds the size of every state it visits.", "needs_summary": false}, {"number": 8972, "title": "feat(AffineDisperser4n): bound equation names along the refuter run", "state": "MERGED", "created": "2026-11-27T16:27:27Z", "merged": "2026-11-27T17:06:51Z", "closed": "2026-11-27T17:06:51Z", "url": "https://github.com/cslib-community/cslib-frontier/pull/8972", "additions": 129, "deletions": 43, "merged_by": "edemaine", "author": "ryananderson60", "summary": "Proves every equation name used during the refuter run stays below 5n + 7 * size, closing the gap #8971 stated.", "needs_summary": false}, {"number": 9000, "title": "refactor(AffineDisperser4n): one candidate construction for the final search", "state": "OPEN", "created": "2026-11-27T21:52:29Z", "merged": null, "closed": null, "url": "https://github.com/cslib-community/cslib-frontier/pull/9000", "additions": 86, "deletions": 56, "merged_by": null, "author": "ryananderson60", "summary": "Factors the refuter's final search into one candidate construction and proves it has at most 2^d candidates, one of which exposes the smaller circuit's mistake.", "needs_summary": false}]}, {"repo": "lacker/complexity", "name": "lacker/complexity", "kind": "Catalog of open problems in complexity theory", "url": "https://github.com/lacker/complexity", "counts": {"MERGED": 0, "OPEN": 0, "CLOSED": 1}, "prs": [{"number": 1, "title": "Update matmul omega and alpha records (Oct to Nov 2026); note unrefereed B2 claims", "state": "CLOSED", "created": "2026-11-25T23:14:31Z", "merged": null, "closed": "2026-11-26T05:15:59Z", "url": "https://github.com/lacker/complexity/pull/1", "additions": 256, "deletions": 139, "merged_by": null, "author": "ryananderson60", "summary": "Proposed updates to two matrix-multiplication exponent records with sources. Closed without merging.", "needs_summary": false}]}], "claims": [{"repo": "cslib-community/cslib-frontier", "issue": 4322, "title": "STOC submission 1241: explicit 4n − 10d circuit lower bound for affine dispersers (Mishra–Santhanam)", "state": "OPEN", "url": "https://github.com/cslib-community/cslib-frontier/issues/4322", "comments": [{"url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7223030438", "created": "2026-11-27T16:14:45Z", "first_line": "Working on the Milestone 4 running time in the Word-RAM model, as the 11-17 note asks. Landed or in review so far: #8970 (one-pass initial gate table, merged), #8971 (step count ≤ 5n + 7·size and size"}, {"url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7224891137", "created": "2026-11-27T17:53:12Z", "first_line": "Design sketch for M4 before building: (1) the Word-RAM has no oracle instruction, so we'd pass `f` as a 2^n-word truth table in the input (placement is uncharged), and the bound stays poly(N, 2^d). OK"}]}], "focus": {"repo": "cslib-community/cslib-frontier", "issue": 4322, "milestone": "Milestone 4: the deterministic poly(n, 2^d) running time of the 4n - 9d refuter, in the Word-RAM model", "title": "STOC submission 1241: explicit 4n − 10d circuit lower bound for affine dispersers (Mishra–Santhanam)", "state": "OPEN", "url": "https://github.com/cslib-community/cslib-frontier/issues/4322"}}</script>
+<script id="board-data" type="application/json">{"schema": "fairtally-board/1", "updated_at": "2026-11-27T22:11:47Z", "source_note": "Seeded by hand on 2026-11-27 from GitHub data (fairtally/data/contributions.json, generated by tools/build_data.py at 2026-11-27T22:11:47Z). Only merged pull requests count. Finds that are not yet upstream are listed and earn no ribbon. No volunteer results have been received yet.", "contributors": [{"handle": "ryananderson60", "role": "Maintainer (Sentria Inc.)", "ribbons": [{"tier": "Speed Fixer", "for": "cslib-frontier #8970: gate literals folded in one pass (a 17-gate refuter test went from 345 s to 31 ms on one machine)", "evidence": ["https://github.com/cslib-community/cslib-frontier/pull/8970"], "awarded": "2026-11-27"}, {"tier": "Proof Contributor", "for": "cslib-frontier #8971 and #8972: step count, state size and equation-name bounds for the 4n - 9d refuter run", "evidence": ["https://github.com/cslib-community/cslib-frontier/pull/8971", "https://github.com/cslib-community/cslib-frontier/pull/8972"], "awarded": "2026-11-27"}], "merged_upstream": [{"repo": "cslib-community/cslib-frontier", "number": 8970, "title": "perf(SemiCircuit/OfCircuit): fold gate literals in one pass", "merged": "2026-11-27T13:50:17Z", "url": "https://github.com/cslib-community/cslib-frontier/pull/8970", "summary": "Fixes a gate lookup that recomputed every earlier gate. It now takes one pass."}, {"repo": "cslib-community/cslib-frontier", "number": 8971, "title": "feat(AffineDisperser4n): step count and size invariants of the refuter run", "merged": "2026-11-27T16:17:46Z", "url": "https://github.com/cslib-community/cslib-frontier/pull/8971", "summary": "Proves the refuter loop takes at most 5n + 7 * size steps and bounds the size of every state it visits."}, {"repo": "cslib-community/cslib-frontier", "number": 8972, "title": "feat(AffineDisperser4n): bound equation names along the refuter run", "merged": "2026-11-27T17:06:51Z", "url": "https://github.com/cslib-community/cslib-frontier/pull/8972", "summary": "Proves every equation name used during the refuter run stays below 5n + 7 * size."}], "cpu_results": 0, "reviews": 0}], "finds": [{"id": "cslib-programGateLit", "library": "cslib-frontier", "def": "programGateLit", "file": "CslibFrontier/Computability/Circuit/Boolean/SemiCircuit/OfCircuit.lean", "status": "fixed upstream", "found_by": "ryananderson60", "measured": "17-gate refuter test: 345 s before, 31 ms after (one machine)", "evidence": "docs/scanner-candidates.md (validation case)", "upstream_pr": "https://github.com/cslib-community/cslib-frontier/pull/8970"}, {"id": "cslib-nbp-paths", "library": "cslib-frontier", "def": "NBP.paths / NBP.pathCount", "file": "CslibFrontier/Computability/BranchingProgram/Nondeterministic.lean", "status": "confirmed, not yet upstream", "found_by": "ryananderson60", "measured": "ladder n = 18: 7.0 s, n = 20: 37.8 s and 40.5 s in two measurements, n = 22: over 120 s (one machine)", "evidence": "docs/scanner-results.md section 1", "upstream_pr": null, "task": "cpu-nbp-paths"}, {"id": "cslib-rrv-weak-design", "library": "cslib-frontier", "def": "rrvWeakDesign", "file": "CslibFrontier/Foundations/Combinatorics/AffineDisperser/Li/LinearStrongExtractor.lean", "status": "confirmed, not yet upstream", "found_by": "ryananderson60", "measured": "t = 3: 172 ms, t = 4: 23.8 s, t = 5: over 120 s (one machine)", "evidence": "docs/scanner-results.md section 2", "upstream_pr": null, "task": "cpu-rrv-weak-design"}, {"id": "cslib-answers-up-to", "library": "cslib-frontier", "def": "QueryLearner.answersUpTo", "file": "CslibFrontier/MachineLearning/UniformLearning/AdaptiveCircuit.lean", "status": "measured, low priority", "found_by": "ryananderson60", "measured": "q = 8: 399 ms, q = 12: over 120 s (one machine); no executed client found", "evidence": "docs/scanner-results.md section 3", "upstream_pr": null, "task": "cpu-answers-up-to"}], "monthly_thanks": []}</script>
+<script>
+(function(){
+  "use strict";
+  function read(id){ try { return JSON.parse(document.getElementById(id).textContent); } catch(e){ return {}; } }
+  var data = read("contributions"), board = read("board-data");
+  var projects = data.projects || [];
+  function h(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function link(text, href){ var a = h("a", null, text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
+  function day(iso){ return iso ? iso.slice(0,10) : ""; }
+  var stateWord = {MERGED:"merged", OPEN:"open", CLOSED:"closed, not merged"};
+
+  // Theme toggle (per-viewer convenience only).
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ft-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ft-theme", next); } catch(e){}
+  });
+
+  // Tally
+  var t = data.totals || {merged:0, open:0, closed:0};
+  var cpu = 0;
+  (board.contributors || []).forEach(function(c){ if (c.role.indexOf("Maintainer") !== 0) cpu += c.cpu_results || 0; });
+  var tally = document.getElementById("tally");
+  [[t.merged || 0, "merged upstream"], [t.open || 0, "open for review"], [cpu, "outside runner results so far"]].forEach(function(p){
+    var d = h("div", "tile"); d.appendChild(h("b", null, String(p[0]))); d.appendChild(h("small", null, p[1])); tally.appendChild(d);
+  });
+  if (data.generated_at) document.getElementById("stamp").textContent = "Pull request data from GitHub as of " + data.generated_at.replace("T"," ").replace("Z"," UTC") + ".";
+  if (data.generator) document.getElementById("gen").textContent = "Pull request data generated by " + data.generator + "; board from data/board.json in the repo.";
+
+  // Board: contributors and ribbons
+  var people = document.getElementById("people");
+  (board.contributors || []).forEach(function(c){
+    var card = h("div", "card person");
+    card.appendChild(link(c.handle, "https://github.com/" + c.handle)).style.fontWeight = "700";
+    card.appendChild(h("div", "role", c.role));
+    var ul = h("ul", "ribbons");
+    (c.ribbons || []).forEach(function(r){
+      var li = h("li");
+      li.appendChild(h("span", "ribbon", r.tier));
+      var p = h("p", null, r.for + " ");
+      (r.evidence || []).forEach(function(u){ p.appendChild(link("#" + u.split("/").pop(), u)); });
+      li.appendChild(p); ul.appendChild(li);
+    });
+    card.appendChild(ul);
+    people.appendChild(card);
+  });
+
+  // Board: finds
+  var finds = document.getElementById("finds");
+  var statusLabel = {"fixed upstream":["fixed","fixed upstream"], "confirmed, not yet upstream":["confirmed","measured on one machine, fix not yet upstream"], "measured, low priority":["low","measured on one machine, low priority"]};
+  (board.finds || []).forEach(function(f){
+    var li = h("li"), m = h("div", "meta");
+    var s = statusLabel[f.status] || ["low", f.status];
+    m.appendChild(h("span", "chip " + s[0], s[1]));
+    m.appendChild(h("span", null, f.library));
+    li.appendChild(m);
+    li.appendChild(h("div", "t", f.def));
+    li.appendChild(h("div", "f", f.file));
+    var p = h("p", null, "Measured: " + f.measured + ". ");
+    if (f.upstream_pr) p.appendChild(link("Fix: #" + f.upstream_pr.split("/").pop(), f.upstream_pr));
+    li.appendChild(p);
+    finds.appendChild(li);
+  });
+  document.getElementById("boardNote").textContent = "Board data updated " + (board.updated_at || "").replace("T"," ").replace("Z"," UTC") + ". Volunteer results received so far: none. The board shows only what exists.";
+
+  // Receipts
+  var all = [];
+  projects.forEach(function(p){ p.prs.forEach(function(pr){ all.push({p:p, pr:pr}); }); });
+  all.sort(function(a,b){ return (b.pr.merged || b.pr.created) < (a.pr.merged || a.pr.created) ? -1 : 1; });
+  all.forEach(function(x){
+    var pr = x.pr, li = h("li"), m = h("div", "meta");
+    m.appendChild(h("span", "chip " + pr.state, stateWord[pr.state]));
+    m.appendChild(link(x.p.name + " #" + pr.number, pr.url));
+    m.appendChild(h("span", null, "opened " + day(pr.created) + (pr.merged ? ", merged " + day(pr.merged) + (pr.merged_by ? " by " + pr.merged_by : "") : pr.closed ? ", closed " + day(pr.closed) : "")));
+    li.appendChild(m);
+    li.appendChild(h("div", "t", pr.title));
+    if (pr.summary) li.appendChild(h("p", null, pr.summary));
+    var target = pr.state === "MERGED" ? "merged" : pr.state === "OPEN" ? "open" : "closed";
+    document.getElementById(target).appendChild(li);
+  });
+  ["merged","open","closed"].forEach(function(id){ var u = document.getElementById(id); if (!u.children.length){ var li = h("li", null, "None."); u.appendChild(li); } });
+
+  // Posts: issue comments, plus the public X thread
+  var posts = document.getElementById("posts");
+  (data.claims || []).forEach(function(c){
+    (c.comments || []).forEach(function(cm){
+      var li = h("li"), m = h("div", "meta");
+      m.appendChild(link("cslib-frontier issue #" + c.issue, cm.url));
+      m.appendChild(h("span", null, "posted " + day(cm.created)));
+      li.appendChild(m);
+      li.appendChild(h("p", null, cm.first_line.length > 140 ? cm.first_line.slice(0, 140) + "..." : cm.first_line));
+      posts.appendChild(li);
+    });
+  });
+  var xl = h("li"), xm = h("div", "meta");
+  xm.appendChild(link("Thread on X (@ryverse1)", "https://x.com/ryverse1/status/2126459595975770114"));
+  xl.appendChild(xm);
+  xl.appendChild(h("p", null, "Public progress thread."));
+  posts.appendChild(xl);
+})();
+</script>
+</body>
+</html>

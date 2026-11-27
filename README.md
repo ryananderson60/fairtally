@@ -13,7 +13,7 @@ Fairtally verified work is a volunteer project, in the spirit of Folding@home, f
 **1. Lend CPU.** Run one command. It clones a library at a pinned commit, runs reviewed timing probes from this repo on growing inputs, one Lean process at a time with a timeout and a memory limit, and writes a small JSON result. You open a pull request with that file.
 
 ```bash
-git clone <this-repo-url> verified-work && cd verified-work
+git clone https://github.com/ryananderson60/fairtally && cd fairtally
 runner/fairtally-run --dry-run                  # see exactly what would run
 runner/fairtally-run --batch cslib-confirmed    # reproduce the two confirmed slowdowns
 runner/fairtally-run --batch cslib-open         # measure what nobody has measured yet
@@ -40,9 +40,9 @@ Needs Linux, WSL or macOS, `git`, `python3` and [elan](https://github.com/leanpr
 
 ## Status today (2026-11-27)
 
-- Merged upstream: cslib-frontier [#8970](https://github.com/cslib-community/cslib-frontier/pull/8970), [#8971](https://github.com/cslib-community/cslib-frontier/pull/8971), [#8972](https://github.com/cslib-community/cslib-frontier/pull/8972), all from the maintainer account `ryananderson60`.
-- Confirmed on one machine, not yet upstream: `NBP.paths` (branching-program path counting, about x2.4 per added node) and `rrvWeakDesign` (documented as an explicit computable design; t = 4 took 23.8 s). Fixes are in progress. Details: [docs/scanner-results.md](docs/scanner-results.md).
-- Volunteer results received: none yet. The board shows only what exists.
+- Merged upstream: cslib-frontier [#8970](https://github.com/cslib-community/cslib-frontier/pull/8970), [#8971](https://github.com/cslib-community/cslib-frontier/pull/8971), [#8972](https://github.com/cslib-community/cslib-frontier/pull/8972), all authored by `ryananderson60` (the Fairtally maintainer, Sentria Inc.) and merged upstream by `edemaine`.
+- Two more confirmed exponential-time bugs in cslib-frontier, measured on one machine and not yet upstream: `NBP.pathCount` (branching-program path counting, about x2.4 per added node; 37.8 s at n = 20) and `rrvWeakDesign` (documented as an explicit computable design; 23.8 s at t = 4). Their fix pull requests are not yet open or merged. Details: [docs/scanner-results.md](docs/scanner-results.md).
+- Volunteer results received: none yet. The runner is beta and has not yet had an outside run. The board shows only what exists.
 
 ## How it is built
 
@@ -57,6 +57,7 @@ Needs Linux, WSL or macOS, `git`, `python3` and [elan](https://github.com/leanpr
 | `data/board.json` | the public credit board |
 | `results/` | volunteer result files (added by pull request, never edited) |
 | `submissions/<task-id>/` | agent-task submissions |
+| `site/` | the Fairtally web page (static; `python -I tools/inline_site.py` inlines `data/contributions.json` and `data/board.json`) |
 | `docs/` | scanner method, shortlist, timings, and the Milestone 4 design sketch the agent tasks come from |
 
 ## Safety of the CPU runner

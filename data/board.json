@@ -10,7 +10,9 @@
         {
           "tier": "Speed Fixer",
           "for": "cslib-frontier #8970: gate literals folded in one pass (a 17-gate refuter test went from 345 s to 31 ms on one machine)",
-          "evidence": ["https://github.com/cslib-community/cslib-frontier/pull/8970"],
+          "evidence": [
+            "https://github.com/cslib-community/cslib-frontier/pull/8970"
+          ],
           "awarded": "2026-11-27"
         },
         {
@@ -72,7 +74,7 @@
       "file": "CslibFrontier/Computability/BranchingProgram/Nondeterministic.lean",
       "status": "confirmed, not yet upstream",
       "found_by": "ryananderson60",
-      "measured": "ladder n = 18: 7.0 s, n = 20: 40.5 s, n = 22: over 120 s (one machine)",
+      "measured": "ladder n = 18: 7.0 s, n = 20: 37.8 s and 40.5 s in two measurements, n = 22: over 120 s (one machine)",
       "evidence": "docs/scanner-results.md section 1",
       "upstream_pr": null,
       "task": "cpu-nbp-paths"

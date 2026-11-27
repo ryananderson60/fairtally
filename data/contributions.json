@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-11-27T22:11:47Z",
+  "generator": "tools/build_data.py (gh CLI, read-only)",
+  "author": "ryananderson60",
+  "operator": "Sentria Inc.",
+  "totals": {
+    "merged": 3,
+    "open": 2,
+    "closed": 1
+  },
+  "projects": [
+    {
+      "repo": "cslib-community/cslib-frontier",
+      "name": "cslib-frontier",
+      "kind": "Lean 4 library of complexity theory and circuit lower bounds",
+      "url": "https://github.com/cslib-community/cslib-frontier",
+      "counts": {
+        "MERGED": 3,
+        "OPEN": 2,
+        "CLOSED": 0
+      },
+      "prs": [
+        {
+          "number": 8920,
+          "title": "feat(WordRAM/XORSATDense): Word-RAM dense F2 elimination with one row per word",
+          "state": "OPEN",
+          "created": "2026-11-27T05:48:28Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8920",
+          "additions": 914,
+          "deletions": 0,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "A Word-RAM program for dense XOR-SAT (Gaussian elimination over F2, one row per machine word), proved correct and proved to run in at most 30(m+1)(n+1) word instructions. A step toward the refuter running time.",
+          "needs_summary": false
+        },
+        {
+          "number": 8970,
+          "title": "perf(SemiCircuit/OfCircuit): fold gate literals in one pass",
+          "state": "MERGED",
+          "created": "2026-11-27T13:20:05Z",
+          "merged": "2026-11-27T13:50:17Z",
+          "closed": "2026-11-27T13:50:17Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8970",
+          "additions": 17,
+          "deletions": 8,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": "Fixes a gate lookup that recomputed every earlier gate, which made building the refuter's initial state take exponential time when executed. It now takes one pass (a 17-gate test went from 345 s to 31 ms on one machine).",
+          "needs_summary": false
+        },
+        {
+          "number": 8971,
+          "title": "feat(AffineDisperser4n): step count and size invariants of the refuter run",
+          "state": "MERGED",
+          "created": "2026-11-27T14:40:27Z",
+          "merged": "2026-11-27T16:17:46Z",
+          "closed": "2026-11-27T16:17:46Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8971",
+          "additions": 473,
+          "deletions": 10,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": "Proves the 4n - 9d refuter loop takes at most 5n + 7 * size steps and bounds the size of every state it visits.",
+          "needs_summary": false
+        },
+        {
+          "number": 8972,
+          "title": "feat(AffineDisperser4n): bound equation names along the refuter run",
+          "state": "MERGED",
+          "created": "2026-11-27T16:27:27Z",
+          "merged": "2026-11-27T17:06:51Z",
+          "closed": "2026-11-27T17:06:51Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8972",
+          "additions": 129,
+          "deletions": 43,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": "Proves every equation name used during the refuter run stays below 5n + 7 * size, closing the gap #8971 stated.",
+          "needs_summary": false
+        },
+        {
+          "number": 9000,
+          "title": "refactor(AffineDisperser4n): one candidate construction for the final search",
+          "state": "OPEN",
+          "created": "2026-11-27T21:52:29Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9000",
+          "additions": 86,
+          "deletions": 56,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "Factors the refuter's final search into one candidate construction and proves it has at most 2^d candidates, one of which exposes the smaller circuit's mistake.",
+          "needs_summary": false
+        }
+      ]
+    },
+    {
+      "repo": "lacker/complexity",
+      "name": "lacker/complexity",
+      "kind": "Catalog of open problems in complexity theory",
+      "url": "https://github.com/lacker/complexity",
+      "counts": {
+        "MERGED": 0,
+        "OPEN": 0,
+        "CLOSED": 1
+      },
+      "prs": [
+        {
+          "number": 1,
+          "title": "Update matmul omega and alpha records (Oct to Nov 2026); note unrefereed B2 claims",
+          "state": "CLOSED",
+          "created": "2026-11-25T23:14:31Z",
+          "merged": null,
+          "closed": "2026-11-26T05:15:59Z",
+          "url": "https://github.com/lacker/complexity/pull/1",
+          "additions": 256,
+          "deletions": 139,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "Proposed updates to two matrix-multiplication exponent records with sources. Closed without merging.",
+          "needs_summary": false
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "repo": "cslib-community/cslib-frontier",
+      "issue": 4322,
+      "title": "STOC submission 1241: explicit 4n − 10d circuit lower bound for affine dispersers (Mishra–Santhanam)",
+      "state": "OPEN",
+      "url": "https://github.com/cslib-community/cslib-frontier/issues/4322",
+      "comments": [
+        {
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7223030438",
+          "created": "2026-11-27T16:14:45Z",
+          "first_line": "Working on the Milestone 4 running time in the Word-RAM model, as the 11-17 note asks. Landed or in review so far: #8970 (one-pass initial gate table, merged), #8971 (step count ≤ 5n + 7·size and size"
+        },
+        {
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7224891137",
+          "created": "2026-11-27T17:53:12Z",
+          "first_line": "Design sketch for M4 before building: (1) the Word-RAM has no oracle instruction, so we'd pass `f` as a 2^n-word truth table in the input (placement is uncharged), and the bound stays poly(N, 2^d). OK"
+        }
+      ]
+    }
+  ],
+  "focus": {
+    "repo": "cslib-community/cslib-frontier",
+    "issue": 4322,
+    "milestone": "Milestone 4: the deterministic poly(n, 2^d) running time of the 4n - 9d refuter, in the Word-RAM model",
+    "title": "STOC submission 1241: explicit 4n − 10d circuit lower bound for affine dispersers (Mishra–Santhanam)",
+    "state": "OPEN",
+    "url": "https://github.com/cslib-community/cslib-frontier/issues/4322"
+  }
+}
