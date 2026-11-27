@@ -1,0 +1,16 @@
+{
+  "_note": "Pinned target libraries. The runner and CI read this file. Changing a pin is a maintainer change: probes must be re-reviewed at the new commit.",
+  "libraries": {
+    "cslib-frontier": {
+      "repo": "https://github.com/cslib-community/cslib-frontier",
+      "commit": "df95183fd8863048240109f66ae4e6b2f75c9ce1",
+      "toolchain": "leanprover/lean4:v4.36.0-rc2",
+      "source_root": "CslibFrontier",
+      "cache_steps": [
+        ["scripts/cache/ensure.sh"],
+        ["lake", "exe", "cache", "get"]
+      ],
+      "pinned_because": "The scanner probes in tasks/probes were measured at this commit (merge of #8972, 2026-11-27)."
+    }
+  }
+}

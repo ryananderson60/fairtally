@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Fairtally verified work: CPU volunteer runner (Linux, WSL, macOS).
+#
+#   runner/fairtally-run --dry-run                 # show the plan, touch nothing
+#   runner/fairtally-run --batch cslib-confirmed   # run one batch
+#   runner/fairtally-run --batch all               # run every CPU batch
+#   runner/fairtally-run --list                    # list batches and tasks
+#
+# What it does: checks for git, python3, elan and lake; clones the pinned library into a
+# sandbox directory; fetches its build cache; runs probe files from tasks/probes one Lean
+# process at a time with a timeout and a memory limit; writes results/<host>-<date>.json.
+#
+# What it never does: run code from anywhere but this repository's reviewed probe files.
+# Every probe file must be tracked by git, unmodified, and match the sha256 in tasks/queue.json.
+# It does not install anything. If elan is missing it prints the official install link.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo="$(cd "$here/.." && pwd)"
+
+dry_run=0
+for arg in "$@"; do
+  case "$arg" in
+    --dry-run|--list|-h|--help) dry_run=1 ;;
+  esac
+done
+
+missing=()
+for tool in git python3; do
+  command -v "$tool" >/dev/null 2>&1 || missing+=("$tool")
+done
+if [ "${#missing[@]}" -gt 0 ]; then
+  echo "fairtally-run: missing required tools: ${missing[*]}" >&2
+  exit 2
+fi
+
+if ! command -v elan >/dev/null 2>&1 || ! command -v lake >/dev/null 2>&1; then
+  if [ -x "$HOME/.elan/bin/elan" ]; then
+    export PATH="$HOME/.elan/bin:$PATH"
+  fi
+fi
+if ! command -v elan >/dev/null 2>&1 || ! command -v lake >/dev/null 2>&1; then
+  if [ "$dry_run" -eq 1 ]; then
+    echo "fairtally-run: note: elan/lake not found (fine for --dry-run and --list)." >&2
+  else
+    echo "fairtally-run: elan and lake are required." >&2
+    echo "  Install elan from https://github.com/leanprover/elan (read the script before running it)," >&2
+    echo "  then open a new shell and run this command again." >&2
+    exit 2
+  fi
+fi
+
+case "$(uname -s)" in
+  Linux|Darwin) ;;
+  *) echo "fairtally-run: unsupported OS $(uname -s); use Linux, WSL or macOS." >&2; exit 2 ;;
+esac
+
+# Keep Lean polite on a shared machine unless the volunteer says otherwise.
+export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+
+exec python3 -I "$here/runner.py" --repo "$repo" "$@"

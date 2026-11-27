@@ -1,0 +1,209 @@
+{
+  "format_version": 1,
+  "_note": "Task queue. Format is documented in tasks/README.md. Only maintainers edit this file; CI rejects pull requests from others that touch it.",
+  "tasks": [
+    {
+      "id": "cpu-nbp-paths",
+      "kind": "cpu-probe",
+      "batch": "cslib-confirmed",
+      "title": "NBP.pathCount on ladder branching programs (cslib-frontier BranchingProgram/Nondeterministic.lean)",
+      "status": "confirmed, fix in progress",
+      "status_note": "Measured exponential on one machine (about x2.4 per added node; n = 20 took 40.5 s). A one-pass fix is being prepared for upstream. Runs on more machines make the record stronger and give a before/after baseline for the fix.",
+      "library": "cslib-frontier",
+      "target_def": "NBP.paths / NBP.pathCount",
+      "target_file": "CslibFrontier/Computability/BranchingProgram/Nondeterministic.lean",
+      "expected": "The path count of the ladder is a Fibonacci number, so a one-pass table needs about n additions.",
+      "probe": {
+        "header": "tasks/probes/HeaderNBP.lean",
+        "sha256": "d03e305d2a3bbbcecf72c7d6160c8e542861477822f7621be78b692b9c12ebe4",
+        "label": "nbp_pathCount",
+        "expr": "(ladderNBP {n}).pathCount fun _ => true",
+        "sizes": [10, 14, 18, 20, 22],
+        "timeout_s": 120,
+        "mem_mb": 8192,
+        "build_modules": ["CslibFrontier.Computability.BranchingProgram.Nondeterministic"]
+      }
+    },
+    {
+      "id": "cpu-rrv-weak-design",
+      "kind": "cpu-probe",
+      "batch": "cslib-confirmed",
+      "title": "rrvWeakDesign, documented as explicit and computable (cslib-frontier AffineDisperser/Li/LinearStrongExtractor.lean)",
+      "status": "confirmed, fix in progress",
+      "status_note": "Measured on one machine: t = 3 took 172 ms, t = 4 took 23.8 s, t = 5 timed out at 120 s. A one-pass rewrite is planned. More machines and a before/after baseline are useful.",
+      "library": "cslib-frontier",
+      "target_def": "rrvWeakDesign (via rrvFunctions, rrvBuildPrefix)",
+      "target_file": "CslibFrontier/Foundations/Combinatorics/AffineDisperser/Li/LinearStrongExtractor.lean",
+      "expected": "The construction needs roughly m * d^t potential evaluations; the probe uses d = 2, m = 3.",
+      "probe": {
+        "header": "tasks/probes/HeaderRRV.lean",
+        "sha256": "4db426c84e19dfc67e3444dda7d1e4d5553d833fc7e9e2eace01a6aeb1bea803",
+        "label": "rrvWeakDesign",
+        "expr": "rrvSum {n} 3",
+        "sizes": [2, 3, 4, 5],
+        "timeout_s": 120,
+        "mem_mb": 8192,
+        "build_modules": [
+          "CslibFrontier.Foundations.Combinatorics.AffineDisperser.Li.LinearStrongExtractor",
+          "CslibFrontier.MachineLearning.UniformLearning.AdaptiveCircuit"
+        ]
+      }
+    },
+    {
+      "id": "cpu-nbp-decide",
+      "kind": "cpu-probe",
+      "batch": "cslib-open",
+      "title": "decide (P.Accepts x) on ladder branching programs, through the Decidable instance",
+      "status": "open, not yet measured",
+      "status_note": "Reading the code suggests the Decidable instance runs NBP.paths, so it should show the same growth as cpu-nbp-paths. Nobody has timed it yet.",
+      "library": "cslib-frontier",
+      "target_def": "Decidable (NBP.Accepts P x)",
+      "target_file": "CslibFrontier/Computability/BranchingProgram/Nondeterministic.lean",
+      "expected": "Acceptance of a ladder is true for every n; a one-pass evaluation is linear in n.",
+      "probe": {
+        "header": "tasks/probes/HeaderNBP.lean",
+        "sha256": "d03e305d2a3bbbcecf72c7d6160c8e542861477822f7621be78b692b9c12ebe4",
+        "label": "nbp_decideAccepts",
+        "expr": "decide ((ladderNBP {n}).Accepts fun _ => true)",
+        "sizes": [10, 14, 18, 20, 22],
+        "timeout_s": 120,
+        "mem_mb": 8192,
+        "build_modules": ["CslibFrontier.Computability.BranchingProgram.Nondeterministic"]
+      }
+    },
+    {
+      "id": "cpu-answers-up-to",
+      "kind": "cpu-probe",
+      "batch": "cslib-open",
+      "title": "QueryLearner.answersUpTo with adaptive parity queries (cslib-frontier UniformLearning/AdaptiveCircuit.lean)",
+      "status": "measured, low priority",
+      "status_note": "Exponential on one machine (q = 8 took 399 ms, q = 12 timed out at 120 s), but no executed client of answersUpTo was found in the library, so no fix is planned unless one turns up. Sizes 9 to 11 have not been measured.",
+      "library": "cslib-frontier",
+      "target_def": "QueryLearner.answersUpTo",
+      "target_file": "CslibFrontier/MachineLearning/UniformLearning/AdaptiveCircuit.lean",
+      "expected": "q queries, each reading every earlier answer once: about q^2 steps with stored answers.",
+      "probe": {
+        "header": "tasks/probes/HeaderRRV.lean",
+        "sha256": "4db426c84e19dfc67e3444dda7d1e4d5553d833fc7e9e2eace01a6aeb1bea803",
+        "label": "answersUpTo",
+        "expr": "answersAll {n}",
+        "sizes": [4, 8, 9, 10, 11],
+        "timeout_s": 120,
+        "mem_mb": 8192,
+        "build_modules": [
+          "CslibFrontier.Foundations.Combinatorics.AffineDisperser.Li.LinearStrongExtractor",
+          "CslibFrontier.MachineLearning.UniformLearning.AdaptiveCircuit"
+        ]
+      }
+    },
+    {
+      "id": "cpu-static-scan",
+      "kind": "static-scan",
+      "batch": "cslib-open",
+      "title": "Static pass of the slowdown scanner over the pinned library",
+      "status": "open",
+      "status_note": "Runs runner/scan.py (Python, no Lean) on the pinned checkout and records the top-scoring definitions. Useful as a smoke test of a new machine and to spot rows that changed after a pin bump. About 1,000 flagged rows were not screened by hand.",
+      "library": "cslib-frontier",
+      "scan": {
+        "args": ["--dag"],
+        "top": 50,
+        "timeout_s": 600
+      }
+    },
+    {
+      "id": "agent-m4-arg-literal-codes",
+      "kind": "agent",
+      "batch": "m4-agent",
+      "title": "M4 plan, PR B: argument and literal codes for the gate table",
+      "status": "open, reviewed in this repo first",
+      "status_note": "Small self-contained lemma file. Lands here, is reviewed here, and is batched into the PR B encodings upstream by a maintainer. Do not open an upstream pull request for it.",
+      "library": "cslib-frontier",
+      "source": "docs/m4-design.md, Layout: an argument is coded as const b -> b and node i -> i + 2; a literal is 2 * arg + neg.",
+      "statement": "Define argCode : (Bool or a node index i) -> Nat with const b -> b.toNat and node i -> i + 2, and litCode a neg = 2 * argCode a + neg.toNat. Prove both are injective, give decoders with decode (code x) = some x, and prove argCode a < N + 2 and litCode a neg < 2 * N + 4 whenever every node index is below N.",
+      "check_decls": [
+        "Fairtally.M4.argDecode_argCode",
+        "Fairtally.M4.litDecode_litCode",
+        "Fairtally.M4.argCode_lt",
+        "Fairtally.M4.litCode_lt"
+      ],
+      "acceptance": [
+        "Builds against the pinned library with only propext, Classical.choice, Quot.sound",
+        "No banned constructs (see CONTRIBUTING.md)",
+        "Names in check_decls exist under namespace Fairtally.M4",
+        "A person checks the statements match the layout above, and the reuse checklist in CONTRIBUTING.md"
+      ],
+      "upstream_plan": "Batched into PR B of the Milestone 4 plan by a maintainer, credited to the author.",
+      "estimate": "about 60 to 120 lines"
+    },
+    {
+      "id": "agent-m4-affine-parity",
+      "kind": "agent",
+      "batch": "m4-agent",
+      "title": "M4 plan, PR B: a binary gate is affine exactly when its 4-bit truth table has even parity",
+      "status": "open, reviewed in this repo first",
+      "status_note": "The layout stores each gate as a 4-bit truth table and tests affineness by parity. This lemma justifies that test. Lands and is reviewed here first.",
+      "library": "cslib-frontier",
+      "source": "docs/m4-design.md, Layout: IsAffineOp is the parity of the truth table.",
+      "statement": "For f : Bool -> Bool -> Bool, let tt f be the 4-bit number with bit (2 * x.toNat + y.toNat) = f x y. Prove (exists a b c, forall x y, f x y = ((a && x) ^^ (b && y)) ^^ c) iff the number of set bits of tt f is even. Then, as a second declaration, connect it to the library's own affine-gate predicate at the pinned commit (its exact name is confirmed when the task is claimed).",
+      "check_decls": [
+        "Fairtally.M4.affine_iff_even_parity",
+        "Fairtally.M4.isAffineOp_iff_parity"
+      ],
+      "acceptance": [
+        "Builds against the pinned library with only propext, Classical.choice, Quot.sound",
+        "No banned constructs; native_decide is banned, plain decide is fine",
+        "The second declaration uses the library's predicate, not a local copy of it",
+        "A person checks both statements"
+      ],
+      "upstream_plan": "Batched into PR B by a maintainer, credited to the author.",
+      "estimate": "about 40 to 100 lines"
+    },
+    {
+      "id": "agent-m4-eqn-row-word",
+      "kind": "agent",
+      "batch": "m4-agent",
+      "title": "M4 plan, PR B: pack and unpack an equation row in one machine word",
+      "status": "open, reviewed in this repo first",
+      "status_note": "Each equation is one word: terms mask in bits 0 to N - 1, right-hand side at bit N, alive flag at bit N + 1. These are the round-trip lemmas the concrete layer needs.",
+      "library": "cslib-frontier",
+      "source": "docs/m4-design.md, Layout: equation table.",
+      "statement": "Define packRow N mask rhs alive : Nat for mask < 2^N. Prove testBit of the packed word at i < N equals testBit mask i, at N equals rhs, at N + 1 equals alive, is false above N + 1, and that the word is below 2^(N + 2). Reuse Nat.testBit lemmas from Mathlib and any existing row encoding in the library (check #8920's rowWord before writing helpers).",
+      "check_decls": [
+        "Fairtally.M4.testBit_packRow_lt",
+        "Fairtally.M4.testBit_packRow_rhs",
+        "Fairtally.M4.testBit_packRow_alive",
+        "Fairtally.M4.packRow_lt"
+      ],
+      "acceptance": [
+        "Builds against the pinned library with only propext, Classical.choice, Quot.sound",
+        "No banned constructs",
+        "Reuses existing lemmas where they exist (reviewer checks)",
+        "A person checks the statements"
+      ],
+      "upstream_plan": "Batched into PR B by a maintainer, credited to the author.",
+      "estimate": "about 60 to 150 lines"
+    },
+    {
+      "id": "agent-m4-find-scan",
+      "kind": "agent",
+      "batch": "m4-agent",
+      "title": "M4 plan, PR B: sorted find? equals an ascending bit scan",
+      "status": "open, reviewed in this repo first",
+      "status_note": "The design notes that one lemma of this shape covers most of the refuter's searches. Lands and is reviewed here first.",
+      "library": "cslib-frontier",
+      "source": "docs/m4-design.md, Proof strategy: one lemma, sorted find? equals an ascending bit scan, covers most of the searches.",
+      "statement": "Define scanBits (m N : Nat) (p : Nat -> Bool) : Option Nat, a loop over i = 0, 1, ..., N - 1 that returns the first i with m.testBit i && p i. Prove scanBits m N p = (List.range N).find? (fun i => m.testBit i && p i), and a corollary for a list sorted ascending whose members are exactly the set bits of m below N.",
+      "check_decls": [
+        "Fairtally.M4.scanBits_eq_find",
+        "Fairtally.M4.find_sorted_eq_scanBits"
+      ],
+      "acceptance": [
+        "Builds against the pinned library with only propext, Classical.choice, Quot.sound",
+        "No banned constructs",
+        "A person checks the statements and that the loop shape is one a Word-RAM program can follow step by step"
+      ],
+      "upstream_plan": "Batched into PR B by a maintainer, credited to the author.",
+      "estimate": "about 80 to 200 lines"
+    }
+  ]
+}

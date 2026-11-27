@@ -1,0 +1,144 @@
+# CI for Fairtally verified work. Runs on every pull request and on pushes to main.
+#
+# Job 1 (static, no Lean): schemas for tasks/queue.json, data/board.json and results/*.json;
+#   probe hashes; result files must name a reviewed probe and the pinned commit; ban list on
+#   submissions; locked paths (only maintainers may touch anything outside results/ and
+#   submissions/; a maintainer marks such a PR with the `maintainer-change` label).
+# Job 2 (lean): only when a pull request changes submissions/**. Clones the pinned library,
+#   fetches its build cache, builds the modules the submission imports, then elaborates the
+#   submission and checks `#print axioms` for every declaration the task names: only propext,
+#   Classical.choice and Quot.sound are allowed.
+#
+# Security notes:
+# - Trigger is `pull_request`, never `pull_request_target`: fork PRs run with a read-only
+#   token and no secrets. Elaborating Lean can run code (tactics), which is why the ban list
+#   blocks #eval, IO, run_cmd, custom elab/macro, and `import Lean`.
+# - CI never runs results/ or probe code. Volunteers' timings are self-reported; a maintainer
+#   reproduces any find before it counts.
+#
+# GitHub-hosted runner limits (re-check https://docs.github.com/actions before launch):
+# - Standard ubuntu-latest for PUBLIC repos: about 4 vCPU, 16 GB RAM, 14 GB free SSD.
+#   For PRIVATE repos it is smaller (about 2 vCPU, 7 to 8 GB RAM), which is likely too little
+#   for Mathlib-scale imports. Keep this repo public or use a larger runner.
+# - A job may run at most 6 hours; we cap at 120 minutes.
+# - The Mathlib cache plus the library's own cache can use several GB of the 14 GB disk; the
+#   lean job frees preinstalled toolchains first.
+# - Not yet in this MVP: kernel replay with lean4checker and a hash lock of statement files
+#   (statements are reviewed by a person when a task is claimed). Both are on the launch list.
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tasks: ${{ steps.subs.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax of our own scripts
+        run: |
+          bash -n runner/fairtally-run
+          python -m py_compile runner/runner.py runner/scan.py tools/*.py
+
+      - name: List changed files
+        if: github.event_name == 'pull_request'
+        run: git diff --name-status "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}" > "$RUNNER_TEMP/changes.txt"
+
+      - name: Static checks (schemas, hashes, ban list, locked paths)
+        env:
+          MAINTAINER: ${{ github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'maintainer-change') }}
+        run: |
+          args=()
+          if [ "${{ github.event_name }}" = "pull_request" ]; then args+=(--changed "$RUNNER_TEMP/changes.txt"); fi
+          if [ "$MAINTAINER" = "true" ]; then args+=(--maintainer); fi
+          python -I tools/check_repo.py "${args[@]}"
+
+      - name: Which submissions changed
+        id: subs
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            tasks=$(cut -f2- "$RUNNER_TEMP/changes.txt" | tr '\t' '\n' | grep -E '^submissions/[a-z0-9-]+/.+\.lean$' | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          else
+            tasks=$(find submissions -mindepth 2 -name '*.lean' 2>/dev/null | cut -d/ -f2 | sort -u | tr '\n' ' ')
+          fi
+          echo "tasks=${tasks}" >> "$GITHUB_OUTPUT"
+          echo "submissions to check: ${tasks:-none}"
+
+  lean:
+    needs: static
+    if: needs.static.outputs.tasks != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Read the pinned library
+        id: pin
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          lib = json.load(open("library.json"))["libraries"]["cslib-frontier"]
+          print("repo=" + lib["repo"])
+          print("commit=" + lib["commit"])
+          print("toolchain=" + lib["toolchain"])
+          PY
+
+      - name: Install elan (no default toolchain; the library pins its own)
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Clone the library at the pinned commit
+        run: |
+          git clone --filter=blob:none --no-checkout "${{ steps.pin.outputs.repo }}" "$RUNNER_TEMP/lib"
+          git -C "$RUNNER_TEMP/lib" checkout --detach "${{ steps.pin.outputs.commit }}"
+          test "$(cat "$RUNNER_TEMP/lib/lean-toolchain")" = "${{ steps.pin.outputs.toolchain }}"
+
+      - name: Fetch build caches
+        working-directory: ${{ runner.temp }}/lib
+        run: |
+          if [ -x scripts/cache/ensure.sh ]; then scripts/cache/ensure.sh || echo "library cache restore failed; continuing"; fi
+          lake exe cache get || echo "Mathlib cache get failed; the build will be slower"
+
+      - name: Build imported modules
+        working-directory: ${{ runner.temp }}/lib
+        run: |
+          for t in ${{ needs.static.outputs.tasks }}; do
+            mods=$(python3 -I "$GITHUB_WORKSPACE/tools/lean_check.py" imports $(for f in "$GITHUB_WORKSPACE"/submissions/$t/*.lean; do printf -- '--file %s ' "$f"; done))
+            echo "task $t imports: $mods"
+            if [ -n "$mods" ]; then timeout 5400 lake build $mods; fi
+          done
+
+      - name: Elaborate submissions and check axioms
+        run: |
+          status=0
+          for t in ${{ needs.static.outputs.tasks }}; do
+            echo "== $t"
+            python3 -I tools/lean_check.py check --lib-dir "$RUNNER_TEMP/lib" --task "$t" || status=1
+          done
+          exit $status
