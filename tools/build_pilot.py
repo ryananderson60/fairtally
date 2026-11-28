@@ -112,6 +112,11 @@ def load():
         for i in x[k]:
             if i not in ids:
                 errs.append("%s: unknown id %s" % (k, i))
+    for i in x["compiled"]:
+        if i not in ids:
+            errs.append("compiled: unknown id %s" % i)
+    if len(set(x["compiled"])) != len(x["compiled"]):
+        errs.append("compiled: duplicate ids")
     if set(x["site_adopted"]) & set(x["site_unreviewed"]):
         errs.append("an id is both adopted and unreviewed")
     for g in x["verdicts"] + x["site_states"]:
@@ -285,6 +290,25 @@ def link(l):
     return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (e(l["url"]), e(l["label"]))
 
 
+def outlook_html(x, nums):
+    """The four cards under the tiles. Numbers in the text are filled in from the counted data."""
+    out = x["outlook"]
+    o = ['<section class="vo" id="next" aria-labelledby="next-h"><h2 id="next-h">%s</h2><div class="vo-cards">' % e(out["title"])]
+    for c in out["cards"]:
+        note = ' <span class="vo-note">%s</span>' % e(c["note"]) if c.get("note") else ""
+        o.append('<div class="vo-card"><h3>%s%s</h3><ul>' % (e(c["h"]), note))
+        for li in c["li"]:
+            if isinstance(li, str):
+                o.append("<li>%s</li>" % e(li.format(**nums)))
+            else:
+                o.append("<li><b>%s:</b> %s</li>" % (e(li["k"]), e(li["t"].format(**nums))))
+        o.append("</ul></div>")
+    o.append("</div>")
+    cr = out["cross"]
+    o.append('<p class="vo-cross">%s <a href="%s">%s</a>.</p></section>' % (e(cr["text"]), e(cr["url"]), e(cr["label"])))
+    return "\n".join(o)
+
+
 def render(claims, x):
     vlabel = {v["key"]: v["label"] for v in x["verdicts"]}
     slabel = {s["key"]: s["label"] for s in x["site_states"]}
@@ -309,6 +333,9 @@ def render(claims, x):
     for v in x["verdicts"]:
         o.append('<div class="tile"><b>%d</b><small>%s%s</small></div>' % (vc[v["key"]], sw(v["key"]), e(v["tile"])))
     o.append("</div>")
+    nums = {"total": total, "compiled": len(x["compiled"]), "rest": total - len(x["compiled"]), "uncertain": vc["uncertain"],
+            "ruled": ruled, "matched": sc["matched"], "adopted": sc["adopted"]}
+    o.append(outlook_html(x, nums))
 
     ft = x["featured"]
     fc = next(c for c in claims if c["id"] == ft["id"])

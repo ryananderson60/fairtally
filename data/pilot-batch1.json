@@ -143,5 +143,62 @@
       "url": "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wpc-schur-number-6.lean"
     },
     "so": "That is Schur's 1916 theorem for 6 colours. The value of S(6), the open question, is untouched."
+  },
+  "compiled": [
+    "wp-woodin",
+    "mo-309993",
+    "opg-generalized-path-connectedness-in-proximity-spaces",
+    "mo-114101",
+    "Erdos944.erdos_944"
+  ],
+  "outlook": {
+    "title": "What happens next",
+    "cards": [
+      {
+        "h": "Happening now",
+        "li": [
+          "Batch 1 is published: {total} claims, each with a verdict and its evidence.",
+          "We compiled {compiled} of the {total} proofs afterwards, on two machines. The other {rest} are not compiled by us."
+        ]
+      },
+      {
+        "h": "Next",
+        "li": [
+          "Batch 2: claims further down the site's pending list. Planned, no date.",
+          "Compile more of batch 1.",
+          "The {uncertain} uncertain claim stays open until it is settled whether an answer announced in 2014 but never published counts as already known."
+        ]
+      },
+      {
+        "h": "What it means",
+        "li": [
+          "These are independent checks of AI claims to have solved open problems: does the Lean statement match the question, and was the answer already known.",
+          "The site's own second review had ruled on {ruled} of the {total}. Our verdict matched on {matched}; on the other {adopted} we adopted its label."
+        ]
+      },
+      {
+        "h": "Scenarios",
+        "note": "estimates, not promises",
+        "li": [
+          {
+            "k": "Best case",
+            "t": "the site uses our labels and asks for batches."
+          },
+          {
+            "k": "Most likely",
+            "t": "occasional batches as the site's queue grows."
+          },
+          {
+            "k": "Worst case",
+            "t": "no requests from the site. We keep publishing independent checks of public claims."
+          }
+        ]
+      }
+    ],
+    "cross": {
+      "text": "Also on Fairtally:",
+      "label": "the Milestone 4 proof map",
+      "url": "m4.html"
+    }
   }
 }
