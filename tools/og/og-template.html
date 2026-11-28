@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<style>
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{background:#111316;color:#ebe8e2;font-family:"IBM Plex Sans",sans-serif;position:relative}
+body::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 39px,rgba(92,196,166,.07) 39px 40px)}
+.l{position:absolute;left:72px;top:64px;width:500px}
+.brand{display:flex;align-items:center;gap:14px;font:700 34px "Fraunces",serif}
+h1{font:650 68px/1.02 "Fraunces",serif;letter-spacing:-.02em;margin:54px 0 0}
+h1 em{font-style:italic;font-weight:500;color:#5cc4a6}
+.url{position:absolute;left:72px;bottom:60px;font:600 22px "IBM Plex Mono",monospace;color:#a6acb6}
+.url b{color:#5cc4a6;font-weight:600}
+.card{position:absolute;right:56px;top:56px;width:540px;height:518px;display:flex;flex-direction:column;justify-content:center;padding-bottom:20px;background:#1a1d22;border:1px solid #2e333b;border-radius:22px;padding:28px 28px 0;box-sizing:border-box}
+.eb{font:600 15px "IBM Plex Mono",monospace;letter-spacing:.07em;text-transform:uppercase;color:#a6acb6}
+.t{font:650 38px/1.1 "Fraunces",serif;margin:10px 0 2px}
+.s{font-size:17px;color:#a6acb6;margin:0}
+svg text{font-family:"IBM Plex Mono",monospace}
+</style></head><body>
+<div class="l">
+  <div class="brand"><svg width="48" height="48" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#5cc4a6"/><path d="M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12" stroke="#111316" stroke-width="2.4" stroke-linecap="round"/></svg>Fairtally</div>
+  <h1>Find a runtime bug, get on <em>the ledger.</em></h1>
+</div>
+<div class="url"><b>fairtallylabs.com</b><div style="font:500 18px 'IBM Plex Sans',sans-serif;margin-top:8px">A project of Sentria Inc.</div></div>
+<div class="card">
+  <div class="eb">cslib-frontier #8970, merged</div>
+  <div class="t">345 s before, 31 ms after</div>
+  <p class="s">17-gate refuter test, one machine, wall time. Log scale.</p>
+  <svg viewBox="0 0 560 336" width="484" height="290" style="margin-top:18px;overflow:visible">
+    <g stroke="#2a2f36"><line x1="60" x2="430" y1="300" y2="300"/><line x1="60" x2="430" y1="255" y2="255"/><line x1="60" x2="430" y1="210" y2="210"/><line x1="60" x2="430" y1="165" y2="165"/><line x1="60" x2="430" y1="120" y2="120"/><line x1="60" x2="430" y1="75" y2="75"/><line x1="60" x2="430" y1="30" y2="30"/></g>
+    <g fill="#a6acb6" font-size="13" text-anchor="end"><text x="52" y="304">1 ms</text><text x="52" y="214">100 ms</text><text x="52" y="124">10 s</text><text x="52" y="34">1,000 s</text></g>
+    <g fill="#a6acb6" font-size="13" text-anchor="middle"><text x="90" y="324">9</text><text x="255" y="324">13</text><text x="420" y="324">17 gates</text></g>
+    <line x1="420" x2="420" y1="64" y2="219" stroke="#a6acb6" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <path d="M90,197.7 L255,123.6 L420,50.8" fill="none" stroke="#e0702a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90,262 L255,247.1 L420,232.9" fill="none" stroke="#2f9e7c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g stroke="#1a1d22" stroke-width="2.5"><circle cx="90" cy="197.7" r="6" fill="#e0702a"/><circle cx="255" cy="123.6" r="6" fill="#e0702a"/><circle cx="420" cy="50.8" r="8" fill="#e0702a"/><circle cx="90" cy="262" r="6" fill="#2f9e7c"/><circle cx="255" cy="247.1" r="6" fill="#2f9e7c"/><circle cx="420" cy="232.9" r="8" fill="#2f9e7c"/></g>
+    <text x="436" y="58" fill="#ebe8e2" style="font:700 30px Fraunces,serif">345 s</text><text x="437" y="82" fill="#ebe8e2" style="font:600 17px 'IBM Plex Sans',sans-serif">before</text>
+    <text x="436" y="241" fill="#ebe8e2" style="font:700 30px Fraunces,serif">31 ms</text><text x="437" y="265" fill="#ebe8e2" style="font:600 17px 'IBM Plex Sans',sans-serif">after</text>
+  </svg>
+</div>
+</body></html>
