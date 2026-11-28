@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-27T22:11:47Z",
+  "generated_at": "2026-11-28T00:10:27Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 3,
-    "open": 2,
+    "merged": 4,
+    "open": 1,
     "closed": 1
   },
   "projects": [
@@ -15,22 +15,22 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 3,
-        "OPEN": 2,
+        "MERGED": 4,
+        "OPEN": 1,
         "CLOSED": 0
       },
       "prs": [
         {
           "number": 8920,
           "title": "feat(WordRAM/XORSATDense): Word-RAM dense F2 elimination with one row per word",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-27T05:48:28Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-27T23:58:01Z",
+          "closed": "2026-11-27T23:58:01Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/8920",
           "additions": 914,
           "deletions": 0,
-          "merged_by": null,
+          "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": "A Word-RAM program for dense XOR-SAT (Gaussian elimination over F2, one row per machine word), proved correct and proved to run in at most 30(m+1)(n+1) word instructions. A step toward the refuter running time.",
           "needs_summary": false
@@ -143,6 +143,11 @@
           "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7224891137",
           "created": "2026-11-27T17:53:12Z",
           "first_line": "Design sketch for M4 before building: (1) the Word-RAM has no oracle instruction, so we'd pass `f` as a 2^n-word truth table in the input (placement is uncharged), and the bound stays poly(N, 2^d). OK"
+        },
+        {
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7230624488",
+          "created": "2026-11-28T00:04:21Z",
+          "first_line": "Thanks for the guidance on the packed Word-RAM milestone. Before building the remaining blocks, four scoping questions so we don't build on a guessed contract:"
         }
       ]
     }
