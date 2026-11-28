@@ -1,6 +1,6 @@
 # FrontierMath: Erdős, a 10-statement faithfulness check
 
-Prepared 2026-11-28 by Sentria Inc. (drafted with an AI assistant, Claude; every claim below was checked against the files cited). Not submitted anywhere.
+Prepared 2026-11-28 by Sentria Inc. (drafted with an AI assistant, Claude; every claim below was checked against the files cited). Sent to Epoch AI via its contact form on 2026-11-28.
 
 ## What was checked
 
@@ -33,7 +33,7 @@ All 10 sampled statements look like faithful formalizations. The main finding is
 | Statement | At pin | Now | Source |
 |---|---|---|---|
 | Erdos3, 138, 184, 371, 431, 952, 970 | research open | solved, Lean proof linked | FC #6898 |
-| Erdos508.HadwigerNelsonProblem.eq5 | research open | refuted: FC main proves `6 ≤ χ(ℝ²)` (openai/math) | FC main `ErdosProblems/508.lean` |
+| Erdos508.HadwigerNelsonProblem.eq5 | research open | answered: FC main marks `6 ≤ χ(ℝ²)` solved and links a Lean proof in openai/math (the FC theorem body itself is `sorry`) | FC main `ErdosProblems/508.lean` (f606af16, line 77-81) |
 | Erdos97 | research open | disproved (informal) | teorth 2026-10-16; FC still open |
 | Erdos595 | research open | "not disprovable" | teorth 2026-10-26 |
 
@@ -50,3 +50,7 @@ We did not check that every linked proof is exactly the shipped proposition; for
 - `Erdos647.erdos_647`: elaborates as `iSup (fun m : Fin n => (m : ℕ) + σ 0 (m : ℕ)) ≤ n + 2` in ℕ (no wraparound, no Prop supremum).
 - `Erdos30`: `h N - √N` is `↑(h N) - √↑N : ℝ`.
 - `Erdos242`: `1/x + 1/y + 1/z` with each variable cast to ℚ.
+
+## Correction (2026-11-28)
+
+An earlier version of this report and of our note to Epoch said formal-conjectures main *proves* `6 ≤ χ(ℝ²)`. That was wrong: FC main marks the statement solved and links a Lean proof in openai/math, but the FC theorem body is `sorry`. The row above now says so. We have not checked the linked proof.
