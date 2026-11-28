@@ -12,395 +12,1055 @@
   "local": {
     "branch": "m4-block2",
     "head": "abb92af8",
-    "note": "Local branch, not pushed, not a pull request, not reviewed upstream."
+    "note": "Names and bounds of the proved blocks were read at this commit. The branch has since moved on with the dispatch work in progress. It is a local branch: not pushed, not a pull request, not reviewed upstream."
   },
   "symbols": [
-    ["N", "name bound: every gate, parameter and auxiliary name is below N"],
-    ["E", "number of equation words"],
-    ["n", "number of parameter rows (circuit inputs)"],
-    ["k", "number of pair records in the state"],
-    ["m", "number of rows in the window a pass works on"]
+    [
+      "N",
+      "name bound: every gate, parameter and auxiliary name is below N"
+    ],
+    [
+      "E",
+      "number of equation words"
+    ],
+    [
+      "n",
+      "number of parameter rows"
+    ],
+    [
+      "k",
+      "number of pair records in the state"
+    ],
+    [
+      "m",
+      "number of rows in the window a pass works on"
+    ]
   ],
   "statuses": [
-    {"key": "merged", "label": "merged upstream", "short": "merged", "def": "Merged into cslib-frontier's main branch after the project's own review and CI."},
-    {"key": "review", "label": "approved, not merged", "short": "approved, open", "def": "An open upstream pull request with an approving review. It can still change before it merges."},
-    {"key": "local", "label": "proved locally", "short": "local", "def": "The Lean proof builds on our machines with axiom guards (propext, Classical.choice, Quot.sound only). It is not a pull request yet and nobody upstream has reviewed it."},
-    {"key": "progress", "label": "in progress", "short": "in progress", "def": "Being worked on locally. Not proved yet."},
-    {"key": "todo", "label": "to do", "short": "to do", "def": "Not started."}
+    {
+      "key": "merged",
+      "label": "merged upstream",
+      "short": "merged",
+      "def": "Merged into cslib-frontier's main branch after the project's own review and CI."
+    },
+    {
+      "key": "review",
+      "label": "approved, not merged",
+      "short": "approved, open",
+      "def": "An open upstream pull request with an approving review. It can still change before it merges."
+    },
+    {
+      "key": "local",
+      "label": "proved locally",
+      "short": "local",
+      "def": "The Lean proof builds on our machines with axiom guards (propext, Classical.choice, Quot.sound only). It is not a pull request yet and nobody upstream has reviewed it."
+    },
+    {
+      "key": "progress",
+      "label": "in progress",
+      "short": "in progress",
+      "def": "Being worked on locally. Not proved yet."
+    },
+    {
+      "key": "todo",
+      "label": "to do",
+      "short": "to do",
+      "def": "Not started."
+    }
   ],
   "tiers": [
-    {"key": "merged", "title": "Merged upstream", "arrow": "feeds"},
-    {"key": "open", "title": "Open: in review or in progress", "arrow": "to be composed into"},
-    {"key": "todo", "title": "To do", "arrow": ""}
+    {
+      "key": "merged",
+      "title": "Merged upstream",
+      "arrow": "feeds"
+    },
+    {
+      "key": "open",
+      "title": "Open: in review or in progress",
+      "arrow": "to be composed into"
+    },
+    {
+      "key": "todo",
+      "title": "To do",
+      "arrow": ""
+    }
   ],
   "groups": [
-    {"key": "pure", "title": "Pure layer", "sub": "Word-level functions, no program yet", "arrow": "each program below is proved equal to its pure definition"},
-    {"key": "ops", "title": "State operations as Word-RAM code", "sub": "One certificate per operation, from the memory image of a state to the image of the operated state", "arrow": ""},
-    {"key": "search", "title": "Searches as Word-RAM code", "sub": "Scans and the affine-representation oracle", "arrow": "called by"},
-    {"key": "steps", "title": "Step programs", "sub": "One fixed program per refuter step, each certified against the pure step pApplyStep", "arrow": "selected by"},
-    {"key": "dispatch", "title": "Dispatch", "sub": "", "arrow": ""}
+    {
+      "key": "pure",
+      "title": "Pure layer",
+      "sub": "Word-level functions, no program yet",
+      "arrow": "each program below is proved equal to its pure definition"
+    },
+    {
+      "key": "ops",
+      "title": "State operations as Word-RAM code",
+      "sub": "One certificate per operation, from the memory image of a state to the image of the operated state",
+      "arrow": ""
+    },
+    {
+      "key": "search",
+      "title": "Searches as Word-RAM code",
+      "sub": "Scans and the affine-representation oracle",
+      "arrow": "called by"
+    },
+    {
+      "key": "steps",
+      "title": "Step programs",
+      "sub": "A fixed program for each of the 11 refuter steps (D1 and D3 share one), each certified against the pure step pApplyStep",
+      "arrow": "selected by"
+    },
+    {
+      "key": "dispatch",
+      "title": "Dispatch",
+      "sub": "",
+      "arrow": ""
+    }
   ],
   "nodes": [
     {
-      "id": "c1", "level": "item", "num": 1, "tier": "merged", "status": "merged",
+      "id": "c1",
+      "level": "item",
+      "num": 1,
+      "tier": "merged",
+      "status": "merged",
       "title": "Step count and state-size bounds",
       "what": "Bounds how many steps the refuter loop takes and how large every state and equation name can get.",
-      "bounds": [{"formula": "at most 5n + 7 * size steps", "note": "a count of refuter steps, not of instructions (#8971)"}],
+      "bounds": [
+        {
+          "formula": "at most 5n + 7 * size steps",
+          "note": "a count of refuter steps, not of instructions (#8971)"
+        }
+      ],
       "links": [
-        {"label": "PR #8971", "url": "https://github.com/cslib-community/cslib-frontier/pull/8971"},
-        {"label": "PR #8972", "url": "https://github.com/cslib-community/cslib-frontier/pull/8972"}
+        {
+          "label": "PR #8971",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8971"
+        },
+        {
+          "label": "PR #8972",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8972"
+        }
       ],
       "uses": []
     },
     {
-      "id": "c2", "level": "item", "num": 2, "tier": "merged", "status": "merged",
+      "id": "c2",
+      "level": "item",
+      "num": 2,
+      "tier": "merged",
+      "status": "merged",
       "title": "Dense F2 elimination",
       "what": "Gaussian elimination over F2 as a Word-RAM program, one matrix row per machine word.",
-      "bounds": [{"formula": "30 (m + 1) (n + 1)", "note": "word instructions for m rows and n columns"}],
-      "links": [{"label": "PR #8920", "url": "https://github.com/cslib-community/cslib-frontier/pull/8920"}],
+      "bounds": [
+        {
+          "formula": "30 (rows + 1) (cols + 1)",
+          "note": "word instructions for a system with that many rows and columns"
+        }
+      ],
+      "links": [
+        {
+          "label": "PR #8920",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8920"
+        }
+      ],
       "uses": []
     },
     {
-      "id": "c3", "level": "item", "num": 3, "tier": "merged", "status": "merged",
+      "id": "c3",
+      "level": "item",
+      "num": 3,
+      "tier": "merged",
+      "status": "merged",
       "title": "Candidate list for the final search",
       "what": "One candidate construction as the specification of the refuter's final search, with a short-circuiting search.",
       "bounds": [],
-      "links": [{"label": "PR #9000", "url": "https://github.com/cslib-community/cslib-frontier/pull/9000"}],
+      "links": [
+        {
+          "label": "PR #9000",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9000"
+        }
+      ],
       "uses": []
     },
     {
-      "id": "c4", "level": "item", "num": 4, "tier": "merged", "status": "merged",
+      "id": "c4",
+      "level": "item",
+      "num": 4,
+      "tier": "merged",
+      "status": "merged",
       "title": "Packed state and its invariant",
       "what": "Block 1: the refuter state as machine words (masks, gate table, equation words, pairs, phi rows) and the relation Rep that says what the words mean. No program.",
-      "lean": ["PackedState", "Rep", "initialPacked"],
+      "lean": [
+        "PackedState",
+        "Rep",
+        "initialPacked"
+      ],
       "bounds": [],
-      "links": [{"label": "PR #9055", "url": "https://github.com/cslib-community/cslib-frontier/pull/9055"}],
-      "uses": ["c2"]
+      "links": [
+        {
+          "label": "PR #9055",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9055"
+        }
+      ],
+      "uses": [
+        "c2"
+      ]
     },
     {
-      "id": "c5", "level": "item", "num": 5, "tier": "merged", "status": "merged",
+      "id": "c5",
+      "level": "item",
+      "num": 7,
+      "tier": "merged",
+      "status": "merged",
       "title": "Evaluator contract",
       "what": "What one call of the hard function f costs and what it may touch: a fixed program with a per-call instruction bound, a workspace window and a frame.",
-      "lean": ["FramedEvaluator", "FramedEvaluator.exec_loop"],
-      "bounds": [{"theorem": "FramedEvaluator.exec_loop", "formula": "k (tPrep + cost + tCont + 2) + 2", "note": "k calls in a counting loop; cost is the contract's per-call bound"}],
-      "links": [{"label": "PR #9101", "url": "https://github.com/cslib-community/cslib-frontier/pull/9101"}],
+      "lean": [
+        "FramedEvaluator",
+        "FramedEvaluator.exec_loop"
+      ],
+      "bounds": [
+        {
+          "theorem": "FramedEvaluator.exec_loop",
+          "formula": "calls (tPrep + cost + tCont + 2) + 2",
+          "note": "a counting loop of evaluator calls; cost is the contract's per-call bound, tPrep and tCont the caller's own code around each call"
+        }
+      ],
+      "links": [
+        {
+          "label": "PR #9101",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9101"
+        }
+      ],
       "uses": []
     },
     {
-      "id": "c6", "level": "item", "num": 6, "tier": "open", "status": "review",
+      "id": "c6",
+      "level": "item",
+      "num": 6,
+      "tier": "open",
+      "status": "review",
       "title": "Circuit input layout",
       "what": "The input circuit as a word list (three words per line) and a fixed program that decodes it and stores the packed initial state.",
-      "lean": ["encode", "initCode", "exec_initCode"],
-      "bounds": [{"theorem": "exec_initCode", "formula": "initTime C = 6 n + 73 size + 50", "note": "as stated at the approved head 9f97efd8; n inputs, size = number of circuit lines"}],
-      "links": [{"label": "PR #9097", "url": "https://github.com/cslib-community/cslib-frontier/pull/9097"}],
-      "uses": ["c4"]
+      "lean": [
+        "encode",
+        "initCode",
+        "exec_initCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_initCode",
+          "formula": "initTime C = 6 inputs + 73 size + 50",
+          "note": "as stated at the approved head 9f97efd8, not merged yet; inputs and size are the circuit's input count and line count"
+        }
+      ],
+      "links": [
+        {
+          "label": "PR #9097",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9097"
+        }
+      ],
+      "uses": [
+        "c4"
+      ]
     },
     {
-      "id": "c7", "level": "item", "num": 7, "tier": "open", "status": "progress",
+      "id": "c7",
+      "level": "item",
+      "num": 5,
+      "tier": "open",
+      "status": "progress",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the state operations, the searches and all 11 step programs are proved locally; the dispatch that selects among them is in progress. No pull request yet.",
+      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the state operations, the searches and programs for all 11 refuter steps are proved locally; the dispatch that selects among them is in progress. No pull request yet.",
       "bounds": [],
       "links": [],
-      "uses": ["c2", "c4"]
+      "uses": [
+        "c2",
+        "c4"
+      ],
+      "expand": true
     },
     {
-      "id": "c8", "level": "item", "num": 8, "tier": "todo", "status": "todo",
+      "id": "c8",
+      "level": "item",
+      "num": 8,
+      "tier": "todo",
+      "status": "todo",
       "title": "Iterator and evaluator composition",
-      "what": "Checklist line, not started: loop the step program, run the final search through the evaluator, and return a packed point plus a success flag.",
+      "what": "Checklist line, not started: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses.",
       "bounds": [],
-      "links": [{"label": "checklist", "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767"}],
-      "uses": ["c3", "c5", "c6", "c7"]
+      "links": [
+        {
+          "label": "checklist",
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767"
+        }
+      ],
+      "uses": [
+        "c3",
+        "c5",
+        "c6",
+        "c7"
+      ]
     },
     {
-      "id": "c9", "level": "item", "num": 9, "tier": "todo", "status": "todo",
+      "id": "c9",
+      "level": "item",
+      "num": 9,
+      "tier": "todo",
+      "status": "todo",
       "title": "Final bound",
       "what": "Checklist line, not started: refuter overhead plus candidate count times (evaluation plus setup).",
       "bounds": [],
-      "links": [{"label": "checklist", "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767"}],
-      "uses": ["c1", "c8"]
+      "links": [
+        {
+          "label": "checklist",
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767"
+        }
+      ],
+      "uses": [
+        "c1",
+        "c8"
+      ]
     },
-
     {
-      "id": "pureops", "level": "block", "group": "pure", "status": "local",
+      "id": "pureops",
+      "level": "block",
+      "group": "pure",
+      "status": "local",
       "title": "Packed operations",
       "what": "The state primitives of applyStep as functions on words (subst, deleteGate, restrictAvoid, deleteEqn, dropEqn, moveAffine, swap, addPair), each with a Rep transport theorem.",
-      "lean": ["PackedState.subst", "Rep.deleteGate", "Rep.restrictAvoid", "Rep.moveAffine", "Rep.swap", "Rep.addPair"],
+      "lean": [
+        "PackedState.subst",
+        "Rep.deleteGate",
+        "Rep.restrictAvoid",
+        "Rep.moveAffine",
+        "Rep.swap",
+        "Rep.addPair"
+      ],
       "bounds": [],
-      "uses": ["c4"]
+      "uses": [
+        "c4"
+      ]
     },
     {
-      "id": "purestep", "level": "block", "group": "pure", "status": "local",
+      "id": "purestep",
+      "level": "block",
+      "group": "pure",
+      "status": "local",
       "title": "Pure packed step",
       "what": "pApplyStep performs one refuter step on the packed state; Rep.pApplyStep proves it represents applyStep at every step that chooseStep? takes on a valid state.",
-      "lean": ["pApplyStep", "Rep.pApplyStep"],
+      "lean": [
+        "pApplyStep",
+        "Rep.pApplyStep"
+      ],
       "bounds": [],
-      "uses": ["pureops", "c2", "c4"]
+      "uses": [
+        "pureops",
+        "c2",
+        "c4"
+      ]
     },
     {
-      "id": "elimcall", "level": "block", "group": "pure", "status": "local",
+      "id": "elimcall",
+      "level": "block",
+      "group": "pure",
+      "status": "local",
       "title": "Callable elimination",
       "what": "The elimination program of #8920 with a frame, so other programs can call it in their own memory window, plus its row pass as a public routine.",
-      "lean": ["elimPass", "exec_elimPass", "exec_elimCode_words"],
-      "bounds": [
-        {"theorem": "exec_elimPass", "formula": "14 m + 3"},
-        {"theorem": "exec_elimCode_words", "formula": "30 (m + 1) (n + 1)", "note": "m words, n columns"}
+      "lean": [
+        "elimPass",
+        "exec_elimPass",
+        "exec_elimCode_words"
       ],
-      "uses": ["c2"]
+      "bounds": [
+        {
+          "theorem": "exec_elimPass",
+          "formula": "14 m + 3"
+        },
+        {
+          "theorem": "exec_elimCode_words",
+          "formula": "30 (m + 1) (cols + 1)",
+          "note": "m words, each with that many columns"
+        }
+      ],
+      "uses": [
+        "c2"
+      ]
     },
-
     {
-      "id": "subst", "level": "block", "group": "ops", "status": "local",
+      "id": "subst",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "Substitution",
       "what": "Substitutes a literal for a name in every gate row, every equation word and the output.",
-      "lean": ["substStateCode", "substPass", "gatePass"],
-      "bounds": [
-        {"theorem": "exec_substStateCode", "formula": "37 N + 14 E + 49"},
-        {"theorem": "exec_substPass", "formula": "14 m + 9"},
-        {"theorem": "exec_gatePass", "formula": "37 m + 7"}
+      "lean": [
+        "substStateCode",
+        "substPass",
+        "gatePass"
       ],
-      "uses": ["pureops", "elimcall"]
+      "bounds": [
+        {
+          "theorem": "exec_substStateCode",
+          "formula": "37 N + 14 E + 49"
+        },
+        {
+          "theorem": "exec_substPass",
+          "formula": "14 m + 9"
+        },
+        {
+          "theorem": "exec_gatePass",
+          "formula": "37 m + 7"
+        }
+      ],
+      "uses": [
+        "pureops",
+        "elimcall"
+      ]
     },
     {
-      "id": "deletegate", "level": "block", "group": "ops", "status": "local",
+      "id": "deletegate",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "deleteGate",
       "what": "Deletes a gate: substitution, then clears its bit in the gate mask.",
-      "lean": ["deleteGateCode"],
-      "bounds": [{"theorem": "exec_deleteGateCode", "formula": "37 N + 14 E + 60"}],
-      "uses": ["pureops", "subst"]
+      "lean": [
+        "deleteGateCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_deleteGateCode",
+          "formula": "37 N + 14 E + 60"
+        }
+      ],
+      "uses": [
+        "pureops",
+        "subst"
+      ]
     },
     {
-      "id": "restrict", "level": "block", "group": "ops", "status": "local",
+      "id": "restrict",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "restrictAvoid",
       "what": "Restricts a parameter to a literal: substitution, the parameter rows, the parameter bit, and a filter that drops pair records naming it.",
-      "lean": ["restrictCode", "pairFilterCode"],
-      "bounds": [
-        {"theorem": "exec_restrictCode", "formula": "37 N + 14 E + 14 n + 20 k + 93"},
-        {"theorem": "exec_pairFilterCode", "formula": "20 k + 17"}
+      "lean": [
+        "restrictCode",
+        "pairFilterCode"
       ],
-      "uses": ["pureops", "subst", "elimcall"]
+      "bounds": [
+        {
+          "theorem": "exec_restrictCode",
+          "formula": "37 N + 14 E + 14 n + 20 k + 93"
+        },
+        {
+          "theorem": "exec_pairFilterCode",
+          "formula": "20 k + 17",
+          "note": "the Lean statement writes m for the number of pair records"
+        }
+      ],
+      "uses": [
+        "pureops",
+        "subst",
+        "elimcall"
+      ]
     },
     {
-      "id": "deleteeqn", "level": "block", "group": "ops", "status": "local",
+      "id": "deleteeqn",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "deleteEqn",
       "what": "Deletes an equation by substituting for one of its variables, then drops the equation word.",
-      "lean": ["deleteEqnCode"],
-      "bounds": [{"theorem": "exec_deleteEqnCode", "formula": "37 N + 14 E + 68"}],
-      "uses": ["pureops", "subst", "dropeqn"]
+      "lean": [
+        "deleteEqnCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_deleteEqnCode",
+          "formula": "37 N + 14 E + 68"
+        }
+      ],
+      "uses": [
+        "pureops",
+        "subst",
+        "dropeqn"
+      ]
     },
     {
-      "id": "dropeqn", "level": "block", "group": "ops", "status": "local",
+      "id": "dropeqn",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "dropEqn, dropTrivialEqn",
       "what": "Clears an equation word, with or without clearing an auxiliary bit.",
-      "lean": ["dropEqnCode", "dropTrivialEqnCode"],
-      "bounds": [
-        {"theorem": "exec_dropEqnCode", "formula": "18"},
-        {"theorem": "exec_dropTrivialEqnCode", "formula": "8"}
+      "lean": [
+        "dropEqnCode",
+        "dropTrivialEqnCode"
       ],
-      "uses": ["pureops"]
+      "bounds": [
+        {
+          "theorem": "exec_dropEqnCode",
+          "formula": "18"
+        },
+        {
+          "theorem": "exec_dropTrivialEqnCode",
+          "formula": "8"
+        }
+      ],
+      "uses": [
+        "pureops"
+      ]
     },
     {
-      "id": "moveaffineop", "level": "block", "group": "ops", "status": "local",
+      "id": "moveaffineop",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "moveAffine (operation)",
       "what": "Turns an affine gate into an equation word and updates the gate and auxiliary masks.",
-      "lean": ["moveAffineCode"],
-      "bounds": [{"theorem": "exec_moveAffineCode", "formula": "73"}],
-      "uses": ["pureops"]
+      "lean": [
+        "moveAffineCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_moveAffineCode",
+          "formula": "73"
+        }
+      ],
+      "uses": [
+        "pureops"
+      ]
     },
     {
-      "id": "swap", "level": "block", "group": "ops", "status": "local",
+      "id": "swap",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "swap",
       "what": "Exchanges a parameter and an auxiliary name: four mask updates and a substitution pass on the parameter rows.",
-      "lean": ["swapCode"],
-      "bounds": [{"theorem": "exec_swapCode", "formula": "14 n + 57"}],
-      "uses": ["pureops", "elimcall"]
+      "lean": [
+        "swapCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_swapCode",
+          "formula": "14 n + 57"
+        }
+      ],
+      "uses": [
+        "pureops",
+        "elimcall",
+        "subst"
+      ]
     },
     {
-      "id": "addpair", "level": "block", "group": "ops", "status": "local",
+      "id": "addpair",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "addPair",
       "what": "Appends one pair record.",
-      "lean": ["addPairCode"],
-      "bounds": [{"theorem": "exec_addPairCode", "formula": "18"}],
-      "uses": ["pureops"]
+      "lean": [
+        "addPairCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_addPairCode",
+          "formula": "18"
+        }
+      ],
+      "uses": [
+        "pureops"
+      ]
     },
     {
-      "id": "delcon", "level": "block", "group": "ops", "status": "local",
+      "id": "delcon",
+      "level": "block",
+      "group": "ops",
+      "status": "local",
       "title": "Constraint deletion",
       "what": "Deletes the gate or equation named by a child code. Shared by D1, D3 and Cases 2, 3, 4 and 5a.",
-      "lean": ["deleteConstraintCode", "pDeleteEqnCode"],
-      "bounds": [
-        {"theorem": "exec_deleteConstraintCode", "formula": "deleteConstraintTime N E = pDeleteEqnTime N E + 3"},
-        {"theorem": "exec_pDeleteEqnCode", "formula": "pDeleteEqnTime N E = 65 N + 14 E + 103"}
+      "lean": [
+        "deleteConstraintCode",
+        "pDeleteEqnCode"
       ],
-      "uses": ["purestep", "deletegate", "deleteeqn", "dropeqn", "terms", "rowlit"]
-    },
-
-    {
-      "id": "fresh", "level": "block", "group": "search", "status": "local",
-      "title": "Fresh equation name",
-      "what": "Finds the largest alive equation name plus one, on a generic scan loop.",
-      "lean": ["freshEqnCode", "scanCode"],
       "bounds": [
-        {"theorem": "exec_freshEqnCode", "formula": "13 E + 12"},
-        {"theorem": "exec_scanCode", "formula": "N (T + 8) + 6", "note": "generic scan over N indices with a test of cost T"}
+        {
+          "theorem": "exec_deleteConstraintCode",
+          "formula": "deleteConstraintTime N E = pDeleteEqnTime N E + 3"
+        },
+        {
+          "theorem": "exec_pDeleteEqnCode",
+          "formula": "pDeleteEqnTime N E = 65 N + 14 E + 103"
+        }
       ],
-      "uses": ["purestep"]
+      "uses": [
+        "purestep",
+        "deletegate",
+        "deleteeqn",
+        "dropeqn",
+        "terms",
+        "rowlit"
+      ]
     },
     {
-      "id": "terms", "level": "block", "group": "search", "status": "local",
+      "id": "fresh",
+      "level": "block",
+      "group": "search",
+      "status": "local",
+      "title": "Scan loop, fresh equation name",
+      "what": "A generic scan loop that the other searches are built on, and its first client: the largest alive equation name plus one.",
+      "lean": [
+        "freshEqnCode",
+        "scanCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_freshEqnCode",
+          "formula": "13 E + 12"
+        },
+        {
+          "theorem": "exec_scanCode",
+          "formula": "N (T + 8) + 6",
+          "note": "generic scan over N indices with a test of cost T"
+        }
+      ],
+      "uses": [
+        "purestep"
+      ]
+    },
+    {
+      "id": "terms",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "Term searches",
       "what": "The two term searches of equation deletion: the least common bit of two words, and the least bit other than a given name.",
-      "lean": ["bothBitsCode", "otherBitCode"],
-      "bounds": [
-        {"theorem": "exec_bothBitsCode", "formula": "13 N + 6"},
-        {"theorem": "exec_otherBitCode", "formula": "15 N + 6"}
+      "lean": [
+        "bothBitsCode",
+        "otherBitCode"
       ],
-      "uses": ["purestep"]
+      "bounds": [
+        {
+          "theorem": "exec_bothBitsCode",
+          "formula": "13 N + 6"
+        },
+        {
+          "theorem": "exec_otherBitCode",
+          "formula": "15 N + 6"
+        }
+      ],
+      "uses": [
+        "purestep",
+        "fresh"
+      ]
     },
     {
-      "id": "reader", "level": "block", "group": "search", "status": "local",
+      "id": "reader",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "Reader search",
       "what": "Finds a gate that reads a given gate.",
-      "lean": ["readerCode"],
-      "bounds": [{"theorem": "exec_readerCode", "formula": "28 N + 12"}],
-      "uses": ["purestep"]
+      "lean": [
+        "readerCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_readerCode",
+          "formula": "28 N + 12"
+        }
+      ],
+      "uses": [
+        "purestep",
+        "fresh"
+      ]
     },
     {
-      "id": "rowlit", "level": "block", "group": "search", "status": "local",
+      "id": "rowlit",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "rowLit",
       "what": "Reads a gate row as a literal (argument code and negation bit), straight-line code.",
-      "lean": ["rowLitCode"],
-      "bounds": [{"theorem": "exec_rowLitCode", "formula": "25"}],
-      "uses": ["purestep"]
+      "lean": [
+        "rowLitCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_rowLitCode",
+          "formula": "25"
+        }
+      ],
+      "uses": [
+        "purestep"
+      ]
     },
     {
-      "id": "pairsearch", "level": "block", "group": "search", "status": "local",
+      "id": "pairsearch",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "Pair search",
       "what": "Finds the pair record that contains a given name: one flat scan with an inner loop over the k records.",
-      "lean": ["pairSearchCode"],
-      "bounds": [{"theorem": "exec_pairSearchCode", "formula": "8 N (12 k + 32) + 39"}],
-      "uses": ["purestep"]
+      "lean": [
+        "pairSearchCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_pairSearchCode",
+          "formula": "8 N (12 k + 32) + 39"
+        }
+      ],
+      "uses": [
+        "purestep",
+        "fresh"
+      ]
     },
     {
-      "id": "children", "level": "block", "group": "search", "status": "local",
+      "id": "children",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "Children search",
       "what": "Finds the first two children (gates or equations) of a name, in two scans.",
-      "lean": ["childrenCode"],
-      "bounds": [{"theorem": "exec_childrenCode", "formula": "61 (N + E) + 21"}],
-      "uses": ["purestep"]
+      "lean": [
+        "childrenCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_childrenCode",
+          "formula": "61 (N + E) + 21"
+        }
+      ],
+      "uses": [
+        "purestep",
+        "fresh"
+      ]
     },
     {
-      "id": "evalaux", "level": "block", "group": "search", "status": "local",
+      "id": "evalaux",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "Evaluation oracle",
       "what": "Evaluates an auxiliary name under one assignment: copies the system's rows to a scratch window, then calls the elimination program.",
-      "lean": ["evalAuxCode"],
-      "bounds": [{"theorem": "exec_evalAuxCode", "formula": "evalAuxTime N E = 18 (E + N) + 30 (E + N + 2) (N + 1) + 34"}],
-      "uses": ["purestep", "elimcall"]
+      "lean": [
+        "evalAuxCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_evalAuxCode",
+          "formula": "evalAuxTime N E = 18 (E + N) + 30 (E + N + 2) (N + 1) + 34"
+        }
+      ],
+      "uses": [
+        "purestep",
+        "elimcall"
+      ]
     },
     {
-      "id": "affrep", "level": "block", "group": "search", "status": "local",
+      "id": "affrep",
+      "level": "block",
+      "group": "search",
+      "status": "local",
       "title": "findAffineRepCode",
       "what": "Computes the affine representation of an auxiliary name over the parameters: N + 1 calls of the evaluation oracle.",
-      "lean": ["findAffineRepCode"],
-      "bounds": [{"theorem": "exec_findAffineRepCode", "formula": "findAffineRepTime N E = (N + 1) evalAuxTime N E + 11 N + 6"}],
-      "uses": ["purestep", "evalaux"]
+      "lean": [
+        "findAffineRepCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_findAffineRepCode",
+          "formula": "findAffineRepTime N E = (N + 1) evalAuxTime N E + 11 N + 6"
+        }
+      ],
+      "uses": [
+        "purestep",
+        "evalaux"
+      ]
     },
-
     {
-      "id": "d1", "level": "block", "group": "steps", "status": "local",
+      "id": "d1",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "D1: delete a constant gate",
       "what": "The step deleteConstantGate J. pApplyStep_deleteConstantGate shows it is constraint deletion of the child code J.",
-      "lean": ["pApplyStep_deleteConstantGate", "deleteConstraintCode"],
-      "bounds": [{"theorem": "exec_deleteConstraintCode", "formula": "deleteConstraintTime N E = 65 N + 14 E + 106", "note": "pDeleteEqnTime N E + 3, expanded"}],
-      "uses": ["delcon"]
+      "lean": [
+        "pApplyStep_deleteConstantGate",
+        "deleteConstraintCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_deleteConstraintCode",
+          "formula": "deleteConstraintTime N E = 65 N + 14 E + 106",
+          "note": "pDeleteEqnTime N E + 3, expanded"
+        }
+      ],
+      "uses": [
+        "delcon"
+      ]
     },
     {
-      "id": "d2", "level": "block", "group": "steps", "status": "local",
+      "id": "d2",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "D2: delete a dead gate",
       "what": "The step deleteDeadGate J: delete the gate as the constant 0.",
-      "lean": ["deleteDeadGateCode"],
-      "bounds": [{"theorem": "exec_deleteDeadGateCode", "formula": "37 N + 14 E + 62"}],
-      "uses": ["deletegate"]
+      "lean": [
+        "deleteDeadGateCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_deleteDeadGateCode",
+          "formula": "37 N + 14 E + 62"
+        }
+      ],
+      "uses": [
+        "deletegate"
+      ]
     },
     {
-      "id": "d3", "level": "block", "group": "steps", "status": "local",
+      "id": "d3",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "D3: delete a short equation",
       "what": "The step deleteShortEqn e. pApplyStep_deleteShortEqn shows it is constraint deletion of the child code N + e.",
-      "lean": ["pApplyStep_deleteShortEqn", "deleteConstraintCode"],
-      "bounds": [{"theorem": "exec_deleteConstraintCode", "formula": "deleteConstraintTime N E = 65 N + 14 E + 106", "note": "pDeleteEqnTime N E + 3, expanded"}],
-      "uses": ["delcon"]
+      "lean": [
+        "pApplyStep_deleteShortEqn",
+        "deleteConstraintCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_deleteConstraintCode",
+          "formula": "deleteConstraintTime N E = 65 N + 14 E + 106",
+          "note": "pDeleteEqnTime N E + 3, expanded"
+        }
+      ],
+      "uses": [
+        "delcon"
+      ]
     },
     {
-      "id": "move", "level": "block", "group": "steps", "status": "local",
+      "id": "move",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "moveAffine",
       "what": "The step moveAffine J: find a fresh equation name, then move the affine gate into the system.",
-      "lean": ["moveAffineStepCode"],
-      "bounds": [{"theorem": "exec_moveAffineStepCode", "formula": "13 E + 87"}],
-      "uses": ["fresh", "moveaffineop"]
+      "lean": [
+        "moveAffineStepCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_moveAffineStepCode",
+          "formula": "13 E + 87"
+        }
+      ],
+      "uses": [
+        "fresh",
+        "moveaffineop"
+      ]
     },
     {
-      "id": "d4", "level": "block", "group": "steps", "status": "local",
+      "id": "d4",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "D4: unit deletion",
       "what": "The step deleteUnitParam x e: a guarded search over names with the affine representation, then swap and dropEqn.",
-      "lean": ["pUnitDeleteCode"],
-      "bounds": [{"theorem": "exec_pUnitDeleteCode", "formula": "pUnitDeleteTime N E n = (N + 1) (findAffineRepTime N E + 17) + 14 n + 74"}],
-      "uses": ["affrep", "swap", "dropeqn"]
+      "lean": [
+        "pUnitDeleteCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_pUnitDeleteCode",
+          "formula": "pUnitDeleteTime N E n = (N + 1) (findAffineRepTime N E + 17) + 14 n + 74"
+        }
+      ],
+      "uses": [
+        "affrep",
+        "swap",
+        "dropeqn"
+      ]
     },
     {
-      "id": "pc", "level": "block", "group": "steps", "status": "local",
+      "id": "pc",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "Pair creation",
       "what": "The step pairCreation G: load the row, find the reader, add the pair, delete two gates.",
-      "lean": ["pairCreationCode"],
-      "bounds": [{"theorem": "exec_pairCreationCode", "formula": "pairCreationTime N E = 102 N + 28 E + 220"}],
-      "uses": ["reader", "rowlit", "addpair", "deletegate"]
+      "lean": [
+        "pairCreationCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_pairCreationCode",
+          "formula": "pairCreationTime N E = 102 N + 28 E + 220"
+        }
+      ],
+      "uses": [
+        "reader",
+        "rowlit",
+        "addpair",
+        "deletegate"
+      ]
     },
     {
-      "id": "case2", "level": "block", "group": "steps", "status": "local",
+      "id": "case2",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "Case 2: degenerate pair",
       "what": "The step degeneratePair p: pair search, children, then one of three outcomes.",
-      "lean": ["degeneratePairCode"],
-      "bounds": [{"theorem": "exec_degeneratePairCode", "formula": "degeneratePairTime N E n k = 8 N (12 k + 32) + 61 (N + E) + 167 N + 42 E + 14 n + 20 k + 420"}],
-      "uses": ["pairsearch", "children", "restrict", "delcon"]
+      "lean": [
+        "degeneratePairCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_degeneratePairCode",
+          "formula": "degeneratePairTime N E n k = 8 N (12 k + 32) + 61 (N + E) + 167 N + 42 E + 14 n + 20 k + 420"
+        }
+      ],
+      "uses": [
+        "pairsearch",
+        "children",
+        "restrict",
+        "delcon"
+      ]
     },
     {
-      "id": "case3", "level": "block", "group": "steps", "status": "local",
+      "id": "case3",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "Case 3: partners share a child",
       "what": "The step partnersShareChild p: an equation child or a gate child, each with its own decision tree.",
-      "lean": ["partnersShareChildCode"],
-      "bounds": [{"theorem": "exec_partnersShareChildCode", "formula": "partnersShareChildTime N E n k = 8 N (12 k + 32) + 61 (N + E) + 102 N + 28 E + 14 n + 20 k + 320"}],
-      "uses": ["pairsearch", "children", "restrict", "delcon", "deletegate"]
+      "lean": [
+        "partnersShareChildCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_partnersShareChildCode",
+          "formula": "partnersShareChildTime N E n k = 8 N (12 k + 32) + 61 (N + E) + 102 N + 28 E + 14 n + 20 k + 320"
+        }
+      ],
+      "uses": [
+        "pairsearch",
+        "children",
+        "restrict",
+        "delcon",
+        "deletegate"
+      ]
     },
     {
-      "id": "case4", "level": "block", "group": "steps", "status": "local",
+      "id": "case4",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "Case 4: pair in the system",
       "what": "The step pairInSystem p: pair search, children, restriction, deletion of the partner's child, then unit deletion.",
-      "lean": ["pairInSystemCode"],
-      "bounds": [{"theorem": "exec_pairInSystemCode", "formula": "pairInSystemTime N E n k = 8 N (12 k + 32) + 183 (N + E) + 102 N + 28 E + 14 n + 20 k + pUnitDeleteTime N E n + 400"}],
-      "uses": ["pairsearch", "children", "restrict", "delcon", "d4"]
+      "lean": [
+        "pairInSystemCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_pairInSystemCode",
+          "formula": "pairInSystemTime N E n k = 8 N (12 k + 32) + 183 (N + E) + 102 N + 28 E + 14 n + 20 k + pUnitDeleteTime N E n + 400"
+        }
+      ],
+      "uses": [
+        "pairsearch",
+        "children",
+        "restrict",
+        "delcon",
+        "d4"
+      ]
     },
     {
-      "id": "case5a", "level": "block", "group": "steps", "status": "local",
+      "id": "case5a",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "Case 5a: AND on a pair",
       "what": "The step andOnPair G p: two pair searches, children, the reader, then restrictions and deletions in one of two sequences.",
-      "lean": ["andOnPairCode"],
-      "bounds": [{"theorem": "exec_andOnPairCode", "formula": "andOnPairTime N E n k = 2 (8 N (12 k + 32)) + 122 (N + E) + 310 N + 98 E + 42 n + 60 k + 1000"}],
-      "uses": ["pairsearch", "children", "reader", "restrict", "deletegate", "delcon"]
+      "lean": [
+        "andOnPairCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_andOnPairCode",
+          "formula": "andOnPairTime N E n k = 2 (8 N (12 k + 32)) + 122 (N + E) + 310 N + 98 E + 42 n + 60 k + 1000"
+        }
+      ],
+      "uses": [
+        "pairsearch",
+        "children",
+        "reader",
+        "restrict",
+        "deletegate",
+        "delcon"
+      ]
     },
     {
-      "id": "swapauxin", "level": "block", "group": "steps", "status": "local",
+      "id": "swapauxin",
+      "level": "block",
+      "group": "steps",
+      "status": "local",
       "title": "swapAuxIn",
       "what": "The step swapAuxIn G: the affine representation of the gate's auxiliary argument, then a gate deletion or an exchange with an unpaired parameter.",
-      "lean": ["swapAuxInCode"],
-      "bounds": [{"theorem": "exec_swapAuxInCode", "formula": "swapAuxInTime N E n = findAffineRepTime N E + 65 N + 14 E + 14 n + 210"}],
-      "uses": ["affrep", "rowlit", "terms", "deletegate", "swap", "subst"]
+      "lean": [
+        "swapAuxInCode"
+      ],
+      "bounds": [
+        {
+          "theorem": "exec_swapAuxInCode",
+          "formula": "swapAuxInTime N E n = findAffineRepTime N E + 65 N + 14 E + 14 n + 210"
+        }
+      ],
+      "uses": [
+        "affrep",
+        "rowlit",
+        "terms",
+        "deletegate",
+        "swap",
+        "subst"
+      ]
     },
-
     {
-      "id": "dispatch", "level": "block", "group": "dispatch", "status": "progress",
+      "id": "dispatch",
+      "level": "block",
+      "group": "dispatch",
+      "status": "progress",
       "title": "Dispatch: stepCode",
-      "what": "One program that branches on the step tag to the 11 step programs, with exec_stepCode certifying it against pApplyStep. Designed; no code committed yet, so there is no bound.",
-      "lean": ["stepCode", "exec_stepCode"],
+      "what": "One program that branches on the step tag to the step programs, with exec_stepCode certifying it against pApplyStep and a per-step bound stepTime. Work-in-progress commits exist on the local branch; they are still being fixed and have not passed our build and review, so no bound is listed.",
+      "lean": [
+        "stepCode",
+        "exec_stepCode",
+        "stepTime"
+      ],
       "bounds": [],
-      "uses": ["d1", "d2", "d3", "move", "d4", "pc", "case2", "case3", "case4", "case5a", "swapauxin"]
+      "uses": [
+        "d1",
+        "d2",
+        "d3",
+        "move",
+        "d4",
+        "pc",
+        "case2",
+        "case3",
+        "case4",
+        "case5a",
+        "swapauxin"
+      ]
     }
-  ]
+  ],
+  "symbols_note": "These letters apply to the blocks inside the step code. Bounds of other items name their own quantities in words."
 }

@@ -6,19 +6,56 @@
   "method_url": "https://github.com/ryananderson60/fairtally/blob/main/docs/method.md",
   "expected": {
     "total": 25,
-    "verdicts": {"confirmed": 1, "known": 17, "flagged": 6, "uncertain": 1},
-    "site": {"matched": 16, "adopted": 2, "unreviewed": 7}
+    "verdicts": {
+      "confirmed": 1,
+      "known": 17,
+      "flagged": 6,
+      "uncertain": 1
+    },
+    "site": {
+      "matched": 16,
+      "adopted": 2,
+      "unreviewed": 7
+    }
   },
   "verdicts": [
-    {"key": "confirmed", "label": "confirmed", "def": "The formal statement matches the open question and we found no earlier solution."},
-    {"key": "known", "label": "known", "def": "The result was already established, in the literature or in the source paper itself."},
-    {"key": "flagged", "label": "flagged", "def": "The formal statement does not capture the open question."},
-    {"key": "uncertain", "label": "uncertain", "def": "We could not settle the verdict; the note says what is missing."}
+    {
+      "key": "confirmed",
+      "label": "confirmed",
+      "def": "The formal statement matches the open question and we found no earlier solution."
+    },
+    {
+      "key": "known",
+      "label": "known",
+      "def": "The result was already established, in the literature or in the source paper itself. This includes two claims whose formal statement is the source paper's own proved result, not its open question."
+    },
+    {
+      "key": "flagged",
+      "label": "flagged",
+      "def": "The formal statement misses the open question: a definition mismatch, a vacuous hypothesis, a tautological answer, or only an easy part."
+    },
+    {
+      "key": "uncertain",
+      "label": "uncertain",
+      "def": "We could not settle the verdict; the note says what is missing."
+    }
   ],
   "site_states": [
-    {"key": "matched", "label": "matched the site's ruling", "def": "The site's own second review ruled on the claim and our independent verdict was the same."},
-    {"key": "adopted", "label": "we adopted the site's label", "def": "Our first label differed. We re-checked and adopted the site's label; the note says why."},
-    {"key": "unreviewed", "label": "not yet reviewed by the site", "def": "The site's second review had not ruled on the claim at the commit we compared against."}
+    {
+      "key": "matched",
+      "label": "matched the site's ruling",
+      "def": "The site's own second review ruled on the claim and our independent verdict was the same."
+    },
+    {
+      "key": "adopted",
+      "label": "we adopted the site's label",
+      "def": "Our first label differed. We re-checked and adopted the site's label; the note says why."
+    },
+    {
+      "key": "unreviewed",
+      "label": "not yet reviewed by the site",
+      "def": "The site's second review had not ruled on the claim at the commit we compared against."
+    }
   ],
   "site_adopted": [
     "opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid",
@@ -54,10 +91,10 @@
     "erdos-415": "A formalization of a known negative answer (Pollack, Pomerance and Trevino, 2013). The open parts of Problem 415 are not formalized.",
     "wp-conjecture": "A formalization of a published counterexample (Adamczewski and Klostermeyer, arXiv:2609.11500, Sep 2026).",
     "wp-woodin": "Vacuous hypothesis: as formalized, no cardinal is strongly compact, so the statement holds for no reason.",
-    "Erdos332.erdos_332": "Supplies the classical sufficient condition (positive upper density), which the problem page already records.",
+    "Erdos332.erdos_332": "Formalizes the classical sufficient condition; the problem page already records that positive density suffices.",
     "Erdos573.erdos_573": "A port of an external preprint made public eight days before the merge. We did not review the preprint's mathematics.",
     "Erdos944.erdos_944": "A port of an external Lean proof certified on 16 Sep 2026. Separately, the only check run shown on PR 16263 is CANCELLED.",
     "mo-309993": "Breaks only the easy direction, with a huge abelian group. The open question (the converse, for countable groups) is untouched.",
-    "mo-114101": "Statement is faithful and the counterexample checks out. Unsettled: whether an answer announced in 2014 but never published makes it known."
+    "mo-114101": "Statement is faithful and the key sum, recomputed exactly, agrees with the Lean lemma. Unsettled: whether an answer announced in 2014 but never published makes it known."
   }
 }

@@ -196,7 +196,7 @@ def render(claims, x):
     o.append("</tbody></table></div></section>")
 
     o.append('<section class="vz-sec prose" id="read"><h2>What the labels mean</h2>')
-    o.append('<p class="sub">How the four verdicts are used in this batch.</p><dl class="vz-defs">')
+    o.append('<p class="sub">How the four verdicts are used in this batch. The wording is ours; the batch README does not define them.</p><dl class="vz-defs">')
     for v in x["verdicts"]:
         o.append('<dt><i class="sw" data-v="%s"></i>%s</dt><dd>%s</dd>' % (v["key"], e(v["label"]), e(v["def"])))
     o.append('</dl><h3 class="sec">Against the site\'s review</h3><dl class="vz-defs">')

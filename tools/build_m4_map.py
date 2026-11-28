@@ -59,6 +59,8 @@ def validate(d):
     tiers = [t["key"] for t in d["tiers"]]
     groups = [g["key"] for g in d["groups"]]
     ids = [n["id"] for n in d["nodes"]]
+    if sum(1 for n in d["nodes"] if n.get("expand")) != 1:
+        errs.append("exactly one checklist item must carry expand: true")
     if len(ids) != len(set(ids)):
         errs.append("duplicate node ids")
     idset = set(ids)
@@ -156,6 +158,7 @@ def render(d):
     total = len(items)
     count = {k: sum(1 for n in items if n["status"] == k) for k in label}
     bcount = {k: sum(1 for n in blocks if n["status"] == k) for k in label}
+    xnum = next(n["num"] for n in items if n.get("expand"))
     o = []
     o.append('<p class="stamp">Last updated %s. %d of %d checklist items are merged upstream. Counts below are checklist items, not lines of proof.</p>'
              % (e(d["updated"]), count["merged"], total))
@@ -168,8 +171,8 @@ def render(d):
 
     o.append('<section class="vz-sec" id="map"><h2>The map</h2>')
     o.append('<p class="sub">Top level: the %d items of the <a href="%s" target="_blank" rel="noopener">%s</a> on <a href="%s" target="_blank" rel="noopener">%s</a>. '
-             'Item 7 opens into its parts. Hover or focus a block for a summary; select it for its bound, its record and what it is built from.</p>'
-             % (total, e(d["checklist"]["url"]), e(d["checklist"]["label"]), e(d["issue"]["url"]), e(d["issue"]["label"])))
+             'Items are numbered here in the checklist\'s order. Item %d opens into its parts. Hover or focus a block for a summary; select it for its bound, its record and what it is built from.</p>'
+             % (total, e(d["checklist"]["url"]), e(d["checklist"]["label"]), e(d["issue"]["url"]), e(d["issue"]["label"]), xnum))
     o.append('<ul class="vz-key" aria-label="Status key">')
     for s in d["statuses"]:
         o.append("<li>%s%s</li>" % (glyph(s["key"]), e(s["label"])))
@@ -182,9 +185,9 @@ def render(d):
         for n in tn:
             o.append(block_html(n, short))
         o.append("</div>")
-        if t["key"] == "open":
-            o.append('<details class="vz-inside" open><summary>Inside item 7: block 2 <span>(%d parts proved locally, %d in progress; none reviewed upstream yet)</span></summary>'
-                     % (bcount["local"], bcount["progress"]))
+        if any(n.get("expand") for n in tn):
+            o.append('<details class="vz-inside" open><summary>Inside item %d: block 2 <span>(%d parts proved locally, %d in progress; none reviewed upstream yet)</span></summary>'
+                     % (xnum, bcount["local"], bcount["progress"]))
             gmap = {g["key"]: g for g in d["groups"]}
 
             def group_html(key):
@@ -217,7 +220,7 @@ def render(d):
     for n in items:
         o.append(row_html(n, label))
     for g in d["groups"]:
-        o.append('<tr class="grp"><td colspan="5">Item 7, %s</td></tr>' % e(g["title"].lower() if g["key"] != "pure" else "pure layer"))
+        o.append('<tr class="grp"><td colspan="5">Inside item %d: %s</td></tr>' % (xnum, e(g["title"])))
         for n in blocks:
             if n["group"] == g["key"]:
                 o.append(row_html(n, label))
@@ -232,6 +235,7 @@ def render(d):
     for k, v in d["symbols"]:
         o.append("<dt><code>%s</code></dt><dd>%s</dd>" % (e(k), e(v)))
     o.append("</dl>")
+    o.append('<p class="note">%s</p>' % e(d["symbols_note"]))
     o.append('<p class="note">Local work is on the branch <code>%s</code> at <code>%s</code>. %s</p>'
              % (e(d["local"]["branch"]), e(d["local"]["head"]), e(d["local"]["note"])))
     o.append("</section>")
