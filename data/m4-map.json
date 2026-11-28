@@ -268,8 +268,8 @@
       "id": "c6",
       "level": "item",
       "num": 6,
-      "tier": "open",
-      "status": "review",
+      "tier": "merged",
+      "status": "merged",
       "title": "Circuit input layout",
       "what": "The input circuit as a word list (three words per line) and a fixed program that decodes it and stores the packed initial state.",
       "lean": [
@@ -284,7 +284,7 @@
           "defs": [
             "initTime C := 6 * n + 73 * C.size + 50"
           ],
-          "note": "as stated at the approved head 9f97efd8, not merged yet; n is the circuit's input count and C.size its size"
+          "note": "merged 2026-11-28 (PR #9097); n is the circuit's input count and C.size its size"
         }
       ],
       "links": [
@@ -1500,10 +1500,6 @@
         "text": "proved and rebased locally; next, a stack of small pull requests (current proposal: about 13, can change)"
       },
       {
-        "id": "c6",
-        "text": "approved upstream, waits for the merge"
-      },
-      {
         "id": "c8",
         "text": "about 6 pull requests (estimate); the largest piece still to write, includes the step-choice code; no code yet"
       },
@@ -1534,7 +1530,7 @@
       {
         "h": "What it means",
         "li": [
-          "When items 5 and 6 merge, 7 of 9 checklist items are done.",
+          "When item 5 merges, 7 of 9 checklist items are done.",
           "Item 8 makes the whole refuter one checked program: input setup, the step loop and the final search.",
           {
             "t": "Item 9 is the final theorem: a counted Word-RAM instruction bound for that program, in the library's cost model. The library's refuter file says its poly(n, 2^d) running time \"is not formalized\" there; item 9 would make it a checked statement about a concrete program, with the cost of evaluating f kept as a parameter.",

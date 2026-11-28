@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T09:35:41Z",
+  "generated_at": "2026-11-28T20:11:06Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 9,
-    "open": 1,
+    "merged": 10,
+    "open": 0,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 9,
-        "OPEN": 1,
+        "MERGED": 10,
+        "OPEN": 0,
         "CLOSED": 0
       },
       "prs": [
@@ -128,14 +128,14 @@
         {
           "number": 9097,
           "title": "feat(WordRAM/Refuter4n): circuit input layout and charged initial state of the 4n - 9d refuter",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-28T07:18:05Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-28T20:03:50Z",
+          "closed": "2026-11-28T20:03:50Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9097",
-          "additions": 1571,
-          "deletions": 7,
-          "merged_by": null,
+          "additions": 1673,
+          "deletions": 43,
+          "merged_by": "edemaine",
           "author": "ryananderson60",
           "summary": "A word layout for the refuter's input circuit and a Word-RAM program that decodes it and builds the packed initial state, with a charged instruction bound. Milestone 4.",
           "needs_summary": false
@@ -228,6 +228,11 @@
           "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767",
           "created": "2026-11-28T00:39:29Z",
           "first_line": "Thanks. Restating your answers as the working checklist for the structured-code milestone, so each PR can point at a line:"
+        },
+        {
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7244013107",
+          "created": "2026-11-28T18:43:58Z",
+          "first_line": "Question on the remaining items (8 and 9) before we build them: the input layout in #9097 encodes the circuit as `[n, s, lines, out]` and does not include the disperser parameter `d`. The evaluator co"
         }
       ]
     }
