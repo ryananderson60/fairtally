@@ -44,8 +44,12 @@ header.top{display:flex;justify-content:space-between;align-items:center;gap:12p
 .brand svg{flex:none}
 .right{display:flex;align-items:center}
 nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
-nav a:hover{color:var(--ink)}
-@media (max-width:760px){nav{display:none}}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink)}
+/* Phone: the links move to their own row under the brand and wrap */
+@media (max-width:760px){header.top{flex-wrap:wrap;row-gap:6px;padding-bottom:10px}.right{display:contents}
+  .theme{order:1;margin-left:auto}
+  nav{order:2;flex:0 0 100%;display:flex;flex-wrap:wrap;gap:0 18px}
+  nav a{margin-left:0;padding:7px 0}}
 .theme{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;font:inherit;font-size:13px;padding:3px 12px;cursor:pointer;margin-left:18px}
 .theme:hover{color:var(--ink);border-color:var(--muted)}
 
