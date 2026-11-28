@@ -1,0 +1,347 @@
+[
+  {
+    "id": "itp-entropy-region",
+    "verdict": "confirmed",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/itp-entropy-region.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/itp-entropy-region.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34235",
+      "https://raw.githubusercontent.com/gokhanmergen/information-theory-problems/main/problems/entropy-region.md",
+      "https://raw.githubusercontent.com/gokhanmergen/information-theory-problems/main/lean/InfoTheory/Problems/EntropyRegion.lean",
+      "https://arxiv.org/abs/1510.02658",
+      "https://arxiv.org/abs/1104.3602",
+      "https://arxiv.org/abs/2502.20355",
+      "https://arxiv.org/abs/2606.23632",
+      "https://arxiv.org/abs/2512.02767",
+      "https://arxiv.org/abs/2607.16773",
+      "https://arxiv.org/abs/1207.5742"
+    ],
+    "note": "What is claimed: not the catalogue headline ('Characterize the closure of the entropic region explicitly for n >= 4'), and not the known results of Zhang and Yeung 1998 (non-Shannon inequality) or Matus 2007 (not polyhedral). The formal statement main is 'IsSemialgebraic (closure (entropicVectors 4))' and the merged file proves its negation: the closure of the set of entropy vectors of four finite random variables is not a semialgebraic subset of R^15. This is the question the source itself designates. The source page says, under 'What is known': 'Semialgebraicity (the formalized question): Mejia and Montoya (arXiv:1510.02658, \"The almost-entropic regions are not semialgebraic\") claim [the region] is not semialgebraic. Later work treats the Gomez-Mejia-Montoya argument as a strategy ... rather than a completed proof ... We list the question as open pending a check of whether that inequality has since been proved; if it has, `not Statement` is a known theorem.' (quoted with accents and symbols transliterated). The 'formalized question' paragraph was added to the source page on 2026-11-27 (commit 89d7c98a, 'Statement-fix (docstrings only)'), one day before the merge. The source's own Lean file formalizes the same yes/no question. Faithfulness: entropicVectors uses finitely supported laws on (Fin k)^4, nonnegative reals summing to 1 (k = 0 gives nothing because the empty sum is not 1), marginals by summation, entropy in bits via Real.negMulLog; the closure of the finite-alphabet set is the usual almost-entropic region. IsSemialgebraic (statement lines 57 to 63) is the standard definition, a finite union of sets given by finitely many polynomial equations and strict inequalities over R. It is at least as wide as the source file's version (finite unions of sets 0 <= P), so the disproof also refutes the source's own Statement. No junk value or vacuity found. Prior work checked: arXiv:1510.02658 (Mejia, Montoya, 9 Oct 2015) has the arXiv comment 'The paper has been withdrawn by the authors due to a flaw in the proof of the main result', and v3 no longer serves a PDF. T. Boege, arXiv:2502.20355 (27 Feb 2025), Section 1: 'The question whether H4 is semialgebraic is still open and is the true motivation for this paper.' T. Boege and L. Bouthat, arXiv:2606.23632 (22 Jun 2026), Section 1, on the Gomez-Mejia-Montoya approach: 'Not enough is known about [the functions] yet to reach this conclusion', and 'the semialgebraicity problem is a major open question in the theory of information inequalities'. arXiv full-record searches and a web search found no later proof. So the latest statement in the literature that we could verify (June 2026) says open, five months before the merge on 28 Nov 2026. What the proof does (header: 'DFZ Theorem 10 is proved from finite laws'): it re-proves the infinite family of linear inequalities of Dougherty, Freiling and Zeger (arXiv:1104.3602, 2011, Theorem 10, a published theorem) by induction on conditional copies, and builds explicit uniform distributions (finite tables over ZMod q, progression-free label sets, a Vandermonde step) whose Ingleton violation V = I(A;B) - I(A;B|C) - I(A;B|D) - I(C;D) exceeds z times P = I(A;C|B) + I(B;C|A) + I(A;D|B) + I(B;D|A) for every z (theorem finite_ratio). Pulling the cone back along the polynomial section (x, y) -> weights (1/2, 1, 1, xy/4, y) gives a planar set whose fibre over every x > 0 contains a point with y > 0 but is capped by a bound that is flatter than every power of x, which no semialgebraic planar set allows. This is the strategy of Gomez, Mejia and Montoya (IJICoT 2017), not a new route. Boege (arXiv:2502.20355, Section 2.1) states the missing step as the GMM problem, whether the Ingleton inequality under the four conditions I(A;C|B) = I(B;C|A) = I(A;D|B) = I(B;D|A) = 0 is essentially conditional, and reports that by their Theorem 22 an affirmative answer implies non-semialgebraicity. Matveev and Romashchenko (arXiv:2512.02767v2, 23 Mar 2026, Remark 3) say they do not know whether their bound is tight and that tightness would imply the same. The new content of the merged file is theorem finite_ratio, an affirmative answer to the GMM problem by explicit finite distributions; the remaining step re-proves the published implication from DFZ Theorem 10. We did not read the 2017 paper itself (paywalled) and rely on Boege's description of it. No resolution of the GMM problem before the merge was found (Csirmaz, arXiv:2607.16773, 18 Jul 2026, does not address it). Caveats: the headline problem (an explicit characterization) is not solved, and this result only rules out one kind of description; the source file's status field still reads open. Kaced and Romashchenko's (I4) (arXiv:1207.5742) is the two-condition version; per Matveev and Romashchenko's Remark 3 the four-condition case was open as of March 2026. This answers a named open problem, so an expert should read the proof before any public claim. PR 34235 merged 2026-11-28T18:36:28Z, check SUCCESS, touches only proofs/itp-entropy-region.lean; no banned token in the file."
+  },
+  {
+    "id": "opg-edge-antipodal-colorings-of-cubes",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/opg-edge-antipodal-colorings-of-cubes.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/opg-edge-antipodal-colorings-of-cubes.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32886",
+      "https://web.archive.org/web/20260711045411/https://www.openproblemgarden.org/op/edge_antipodal_colorings_of_cubes",
+      "https://arxiv.org/abs/2607.19276",
+      "https://arxiv.org/abs/2611.16243"
+    ],
+    "note": "The statement is faithful to the Garden conjecture (S. Norine): Q_d on Fin d -> Bool with adjacency at Hamming distance 1, antipode flips every coordinate, phi(antipodal edge) != phi(edge) on every edge, d >= 2, and the conclusion is a path of Q_d from some v to its antipode with all edges of one colour. But a proof was already public before the merge, in two arXiv preprints (neither refereed). H. Wu and N. Yang, arXiv:2607.19276, submitted 21 Jul 2026, abstract: 'We prove Norine's conjecture: every red--blue edge-coloring of the \\(n\\)-dimensional hypercube \\(Q_n\\), \\(n\\geq2\\), in which antipodal edges have opposite colors contains a monochromatic path joining some vertex to its antipode.' V. Djaljapayan, arXiv:2611.16243, submitted 12 Nov 2026, abstract: 'We give a short elementary proof of Norine's antipodal-coloring theorem'. The proof file header (lines 5 to 7) says it follows 'V. Djaljapayan, Antipodal paths: a short proof by counting intersections (arXiv:2611.16243), which reproves the theorem of H. Wu and N. Yang (arXiv:2607.19276)', and the PR body says: 'This formalizes an existing published argument; it is not a new solution of the problem'. PR 32886 merged 2026-11-28T17:42:25Z, check SUCCESS. The site's own data/status_overrides.json already lists this id as 'claimed' with the Wu and Yang preprint ('not refereed, no independent check'); the Lean formalization is now an independent machine check of the theorem, which is worth saying, but it is a formalization of a known result. The live openproblemgarden.org page could not be fetched in this session (its TLS certificate has expired, and certificate checking was not bypassed), so the source text was read from the Internet Archive snapshot listed in the evidence."
+  },
+  {
+    "id": "opg-subdivision-of-a-transitive-tournament-in-digraphs-with-large-outdegree",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/opg-subdivision-of-a-transitive-tournament-in-digraphs-with-large-outdegree.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/opg-subdivision-of-a-transitive-tournament-in-digraphs-with-large-outdegree.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/33351",
+      "https://web.archive.org/web/20260714011714/https://www.openproblemgarden.org/op/subdivision_of_a_transitive_tournament_in_digraphs_with_large_outdegree"
+    ],
+    "note": "Loophole disproof on the empty vertex type; Mader's conjecture is untouched. The statement quantifies over every finite type V ('forall (V : Type) [Fintype V] [DecidableEq V] (D : V -> V -> Prop)', symbols transliterated) with no nonemptiness hypothesis, and the outdegree hypothesis is pointwise in v (f <= number of out-neighbours of v, for all v), so it holds vacuously for V = Empty whatever f is. The conclusion ContainsTTSubdivision D k starts with an existential over b : Fin k -> V, and for k = 1 there is no map Fin 1 -> Empty. The whole proof (540 bytes) is: take k = 1, get f, apply it to Empty with the empty relation, and eliminate 'branch 0'. Its own docstring says so: 'Even a one-vertex subdivision requires a branch vertex, whereas the pointwise outdegree condition holds for every threshold on the empty graph.' Checked by unfolding: for k = 1 and any nonempty V the conclusion is true (one branch vertex, no pairs i < j), so the empty type is the only thing exploited. The Garden page states 'For all k there is an integer f(k) such that every digraph of minimum outdegree at least f(k) contains a subdivision of a transitive tournament of order k', and adds 'It is easy to see that f(1)=0 and f(2)=1. Mader [M3] showed that f(4) = 3. Even the existence of f(5) is not known.' (math markup removed). The formal statement is false already at k = 1, where the source says f(1) = 0, so it does not say what the problem says. Same kind as the site's flagged precedents erdos-149 and opg-vertex-cover-integrality-gap (degenerate empty or trivial graph). Adding [Nonempty V] would repair the statement. PR 33351 merged 2026-11-28T18:00:48Z, check SUCCESS. The live openproblemgarden.org page could not be fetched in this session (its TLS certificate has expired, and certificate checking was not bypassed), so the source text was read from the Internet Archive snapshot listed in the evidence."
+  },
+  {
+    "id": "opg-the-bermond-thomassen-conjecture",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/opg-the-bermond-thomassen-conjecture.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/opg-the-bermond-thomassen-conjecture.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32851",
+      "https://web.archive.org/web/20261019064506/https://www.openproblemgarden.org/op/the_bermond_thomassen_conjecture"
+    ],
+    "note": "Loophole disproof on the empty vertex type; the Bermond-Thomassen conjecture is untouched. The statement quantifies over every finite type V ('forall (V : Type) [Fintype V] (G : Digraph V)', symbols transliterated) with no nonemptiness hypothesis, and both hypotheses are pointwise in v (loopless; '2 * k - 1 <= {w | G.Adj v w}.ncard'), so they hold vacuously for V = Empty. The conclusion asks for k directed cycles c i : Fin (m i) -> V with 2 <= m i, and for k = 1 no map from a nonempty Fin (m 0) into Empty exists. The whole proof (461 bytes) is exactly that: k = 1, V = Empty, then eliminate the vertex c 0 0. Its docstring: 'The pointwise outdegree hypothesis also holds on the empty vertex type.' Checked by unfolding the definitions: IsDirectedCycle requires '2 <= m', so a cycle needs at least two vertices and the empty digraph has none. The Garden page: 'For every positive integer k, every digraph with minimum out-degree at least 2k-1 contains k disjoint cycles. This conjecture is a simple observation when k=1. It was proved by Thomassen [Tho83] in 1983 when k=2, and more recently the case k=3 was settled [LPS07].' (math markup removed). The formal statement is refuted at k = 1, the case the source calls a simple observation, so the disproof says nothing about the conjecture; a digraph with no vertices is not in its scope. Same kind as the site's flagged precedents erdos-149 and opg-vertex-cover-integrality-gap. The rest of the encoding looks right (2-cycles allowed as the docstring explains, vertex-disjointness via ranges); adding [Nonempty V] would repair it. PR 32851 merged 2026-11-28T17:39:13Z, check SUCCESS. The live openproblemgarden.org page could not be fetched in this session (its TLS certificate has expired, and certificate checking was not bypassed), so the source text was read from the Internet Archive snapshot listed in the evidence."
+  },
+  {
+    "id": "arxiv-1805.00840",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-1805.00840.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-1805.00840.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/reductions/arxiv-1805.00840.R1.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32015",
+      "https://arxiv.org/abs/1805.00840",
+      "https://arxiv.org/abs/1810.04473",
+      "https://arxiv.org/abs/1807.08981",
+      "https://github.com/uawl/conjectures/blob/41d365b3a4c360044ebc7073984ecb09c94731db/FHR/original.md"
+    ],
+    "note": "The statement matches Conjecture 2 of Furst, Henning and Rautenbach (arXiv:1805.00840, 2 May 2018, page 2): 'If G is a connected subcubic graph with m edges and b bridges that is distinct from K3,3, then ur(G) >= (m+b)/6.' (formula transliterated from the PDF). Lean: every finite connected G with all degrees <= 3 and not isomorphic to completeBipartiteGraph (Fin 3) (Fin 3) has a subgraph M with IsUniquelyRestricted M and edge count plus bridge count <= 6 * M.edgeSet.ncard. IsUniquelyRestricted is: M is a matching and every matching M' with the same vertex set equals M, which is the paper's definition ('no other matching in G covers the same set of vertices'). All bridges are counted, not only the paper's good bridges, so this is the conjecture and not the paper's Theorem 3. No vacuity: G.Connected forces a nonempty vertex type, and the bound is integer-safe (multiplied out, no division). Hand checks of the inequality: K2 (1 + 1 <= 6), short paths, the star K1,3, and trees in general, where m + b = 2(n - 1) and the bound reduces to matching number >= (n - 1)/3, which is the paper's tight family. The paper does not settle it: it proves only 'the following weakening of Conjecture 2' (Theorem 3, with b the number of good bridges, where 'A bridge in a graph is good if it lies on a path between two vertices of degree at most 2') and states the bound for connected cubic graphs as Theorem 1 ('If G is a connected cubic graph with m edges that is distinct from K3,3'). Later work found: arXiv:1810.04473 (Furst, Rautenbach, 10 Oct 2018) proves the separate (n-1)/3 girth conjecture and mentions bridges only inside its own proofs; arXiv:1807.08981 is on a different question. Semantic Scholar lists 7 citing papers, none on this conjecture by title. arXiv searches found no proof or counterexample. But a public written proof predates the site proof: uawl/conjectures, FHR/original.md (GitHub, committed 2026-07-30T12:51:21Z; the file says 'The conjecture follows unconditionally from the paper's Theorem 3') derives Conjecture 2 from the paper's Theorem 3 by induction over the bridge-block tree. Our independent checker read that argument by hand once and found no gap; it is unrefereed, and its Lean formalization in the same repository is incomplete (sorry placeholders, Theorem 3 assumed as an axiom). The site proof takes a different route and is the first complete formal proof we know of. Labeled known by the site's convention for public prior proofs and for corollaries of the source's own theorems (precedents Erdos18.erdos_18a, oeis-a122226, oeis-a065255); if only refereed literature counts as prior art, this is confirmed. Proof: OMA.solution applies the reduction file's 'main : H1 -> H2 -> statement' (six uniquely restricted matchings so that each bridge is counted twice) and discharges H1 (a residual triangle-free cubic case of the unweighted bound, proved in the proof file, whose header says 'The proof is independent of the published unweighted theorem') and H2 (gluing along a bridge). No banned token in the proof or the reduction file. PR 32015 merged 2026-11-28T17:12:38Z, check SUCCESS, touches only proofs/arxiv-1805.00840.lean; the reduction file was committed to the repo earlier the same day (git log, four commits, 12:56Z to 13:56Z)."
+  },
+  {
+    "id": "arxiv-1911.00555",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-1911.00555.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-1911.00555.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32786",
+      "https://arxiv.org/abs/1911.00555"
+    ],
+    "note": "The catalogue sentence is the abstract's description of the paper's own result: 'It is also proved that, if G is a torsion-free group of nilpotency class 2 and if H is a group such that G(H) is isomorphic to G(G), then G and H have isomorphic directed power graphs, which was an open problem proposed by Cameron, Guerra and Jurina.' The statement's own docstring (lines 32 to 37) says 'Open problem of Cameron, Guerra, and Jurina, resolved in arXiv:1911.00555 (Zahirovic)'. The formal main is that result: the paper proves it as Theorem 21 for the Z-plus-minus power graph (a torsion-free group G of nilpotency class 2 and a group H with isomorphic Z-plus-minus power graphs have isomorphic directed Z-plus-minus power graphs; the proof ends 'groups G and H have isomorphic directed Z-plus-minus power graphs, which proves the theorem'), and Corollary 9 (isomorphism of power graphs, of Z-plus-minus power graphs and of N power graphs are equivalent) transfers the hypothesis to the Definition 1 power graph used in the Lean file; for the conclusion, the directed power graph differs from the directed Z-plus-minus one only by the arcs into the identity, and the abstract states the result directly for the Definition 1 graphs. PowerAdj and DirPowerAdj match the paper's Definition 1 (x not equal to y, y = x^n for some integer n, or x = y^n in the undirected case). NilpotencyClassLeTwo is 'every commutator is central', so the Lean hypothesis is class at most 2 and also covers abelian and trivial G; that is slightly wider than the paper's wording, not narrower, and the proof handles it. The paper is on arXiv since 1 Nov 2019 (v2 18 Nov 2019); the PR merged 28 Nov 2026. By the site's convention a statement that formalizes a theorem the source paper proves is known. The Lean proof is long (147802 bytes, 61 lemmas) with no banned token; it is a formalization of a published theorem, not a new result."
+  },
+  {
+    "id": "arxiv-2005.12115",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2005.12115.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2005.12115.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/14806",
+      "https://arxiv.org/abs/2005.12115"
+    ],
+    "note": "The formal main is the theorem the source proves, not its open conjecture, and the statement file says so (lines 21 to 23): 'main is the result that the abstract announces as proved (Theorem 2 of the source), with the bound 2k rad(n). The abstract also conjectures the stronger bound 2 rad(n) (Conjecture 1 of the source); that conjecture is not asserted here.' Abstract of arXiv:2005.12115 (Zelinsky): 'We prove that there exists an i such that p_i^{a_i+1} < 2k(p_1 p_2 p_3 ... p_k). We conjecture that in fact one can always find an i such that p_i^{a_i+1} < 2 p_1 p_2 p_3 ... p_k.' In the paper (v5), 'We prove the following weaker result' introduces Theorem 2: for a primitive non-deficient n with k distinct prime factors and R = rad(n), 'there is an i such that p_i^{a_i+1} < 2kR'. The Lean statement matches Theorem 2: PrimitiveNonDeficient is positive, not Nat.Deficient, every divisor other than n deficient (the paper: 'non-deficient and also has no non-deficient divisors'); k is n.primeFactors.card, the exponent is n.factorization p, R is the product of the prime factors. The proof header says 'The argument follows the idea of the source ... the Lean proof is our own'. Our exact check of the inequality for all 137 primitive non-deficient n below 20000 found no violation. Conjecture 1 (bound 2R), the open part, is untouched. The paper is on arXiv since 25 May 2020 (v5 3 Jul 2026, comment: 'Now appearing in the Journal of Integer Sequences'); the PR merged 28 Nov 2026. Site convention: a statement that formalizes a theorem the source paper proves is known."
+  },
+  {
+    "id": "arxiv-2007.02618",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2007.02618.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2007.02618.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34418",
+      "https://arxiv.org/abs/2007.02618"
+    ],
+    "note": "The catalogue sentence is the paper's open problem ('A general characterization of the range of t, or the class of matrices, for which the spectral radius is concave in Levinger's homotopy remains an open problem'). The formal main is something else: the general concavity claim that the paper itself refutes, and the docstring says so (lines 15 to 17: 'Levinger spectral radius concavity conjecture (disproved by Altenberg and Cohen, arXiv:2007.02618)'). Abstract: 'It has further been stated that r(t) is concave over t in (0,1). Here we show that the latter claim is false in general through a number of counterexamples'. Section 2 gives them, including irreducible ones: Section 2.1 (the 3 x 3 matrix with entries 1 and 2/5, then 'we can make B(t) irreducible and yet preserve inequality (2) in a neighborhood of t = 1/5 by adding a small enough positive perturbation to each element of A') and Section 2.2 ('The following nonnegative irreducible Toeplitz matrix has a nonconcave Levinger's function'). The Lean disproof uses the Section 2.1 construction, and its docstring names it: 'Altenberg-Cohen perturbation, scaled by 100' with A = [[1, 100, 1], [1, 1, 1], [1, 1, 40]]. We recomputed the witness: r(0.1) = 40.3186, r(0.2) = 42.6775, r(0.3) = 47.7266, so the midpoint of the chord is 44.02 > 42.68; the Lean bounds (403/10, 477/10, 436/10) are consistent with this. The statement is a fair rendering of the refuted claim (spectral radius as the supremum of moduli of complex roots of the characteristic polynomial; irreducible as nonnegative with a positive entry of some power for every index pair). The open characterization problem is untouched. Paper on arXiv 6 Jul 2020, Linear Algebra and its Applications 606 (2020) 201-218; PR merged 28 Nov 2026. Site convention: a counterexample the source itself published is known."
+  },
+  {
+    "id": "arxiv-2102.03030",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2102.03030.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2102.03030.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34718",
+      "https://arxiv.org/abs/2102.03030"
+    ],
+    "note": "The catalogue sentence is the abstract's 'A numerical study suggests the conjecture that for n to infinity the expectation of the scaled gain E[H_n] = E[G_n / sqrt(n)] converges to sqrt(pi/2)'. The next sentence of the same abstract is 'The conjecture is proved by deriving an analytic expression of the expected gain E[G_n].' In the paper, Conjecture 3.1 (Section 3, 'Empirical conjecture') is proved in Section 4 ('Proof of the conjecture'), Proposition 4.2: h(n) ~ sqrt(pi/2) - 1/(3 sqrt(n)), with limit sqrt(pi/2). The statement file says this itself (lines 17 to 19: 'Conjecture 3.1 (from a numerical study) ... The paper then proves it (Proposition 4.2 ...)') and the theorem docstring reads 'Conjecture 3.1 (proved as Proposition 4.2)'. The formalization is faithful: pG n k = (prod_{j=1}^{k-1} (1 - j/n)) k/n equals the paper's Eq. (2.4), p_{k,n} = k (n-1)! / (n^k (n-k)!), and EG n is the sum over k = 1..n of k p_{k,n}. Our numeric check of EG(n)/sqrt(n) gives 1.220996, 1.249991, 1.252981 at n = 10^2, 10^4, 10^6, matching sqrt(pi/2) - 1/(3 sqrt(n)) to 2, 4 and 6 decimals. The Lean proof takes a different route (Abel summation and Gaussian sum comparison instead of the incomplete gamma asymptotics the paper cites), but the result is the paper's. Paper on arXiv 5 Feb 2021, Asian Journal of Probability and Statistics 11(3): 11-20, 2021; PR merged 28 Nov 2026. Site convention: a statement that formalizes a theorem the source paper proves is known."
+  },
+  {
+    "id": "arxiv-2105.06777",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2105.06777.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2105.06777.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32370",
+      "https://arxiv.org/abs/2105.06777"
+    ],
+    "note": "The catalogue sentence is the paper's open problem ('It remains open to characterize graphs for which the blow-up construction can produce betweenness-uniform graphs', Problem 11). The formal main is something else: the universality conjecture restricted to trees, which the paper itself refutes, and the docstring says so (lines 58 to 60: 'Universality conjecture for the blow-up construction (disproved in arXiv:2105.06777 ...)'). Abstract: 'We disprove the conjecture about this procedure's universality by showing that trees with a diameter at least three cannot be transformed into betweenness-uniform by the blow-up construction.' In the paper, Proposition 9 says that for P_k with k at least 4 'there is no blow-up construction resulting in a betweenness-uniform graph', and Theorem 10 says that for a tree G with diameter at least three and n vertices 'there are no graphs H_1, ..., H_n such that G[H_1, ..., H_n] is a betweenness-uniform graph'. The Lean disproof takes G = P_4 and shows no blow-up of it is betweenness-uniform, which is the P_4 case of Proposition 9. One difference to state openly: the paper's Conjecture 1 (Coronicova Hurajova, Gago, Madaras 2013) and Theorem 10 allow arbitrary graphs H_i as blocks, while the Lean blowup allows only cliques or independent sets (isClique : Fin n -> Bool). So what is refuted in Lean is a special case of what the paper refutes (the paper's own argument reduces P_4 to H_1 = K_a, H_2 = I_b, H_3 = I_c, H_4 = K_d by Lemmas 7 and 8 before the final inequality). Betweenness in Lean sums over ordered pairs, twice the paper's unordered sum, which does not affect uniformity. We checked the witness by exact rational computation: none of the 10000 clique or independent blow-ups of P_4 with block sizes 1 to 5 is betweenness-uniform (control: P_3[K_1, I_2, K_1] = C_4 is uniform, as in the paper's Observation 3). The open characterization problem and Conjecture 12 are untouched. Paper on arXiv 14 May 2021; PR merged 28 Nov 2026. Site convention: a counterexample the source itself published is known."
+  },
+  {
+    "id": "arxiv-2202.03713",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2202.03713.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2202.03713.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/31257",
+      "https://arxiv.org/abs/2202.03713",
+      "https://arxiv.org/abs/2603.11129",
+      "https://econpapers.repec.org/RePEc:eee:stapro:v:236:y:2026:i:c:s0167715226001549",
+      "https://ideas.repec.org/a/eee/stapro/v236y2026ics0167715226001549.html",
+      "https://api.crossref.org/works/10.1016/j.spl.2026.110790",
+      "https://api.crossref.org/works/10.2139/ssrn.6447308"
+    ],
+    "note": "The statement is faithful: it is Conjecture 2.5 of Doumas (arXiv:2202.03713, 8 Feb 2022), \"The sequence a_p := pi^2/6 + p w_p - p^2 c_p^2 is decreasing in p\", with c_p and w_p as in the paper's (2.17) and (2.20), p >= 1, read as strictly decreasing (the statement header explains the choice from Remark 2.6). We recomputed a_1..a_40 at 60 digits: strictly decreasing, and a_2 = pi^2/6 - 2 (ln 2)^2 as the header says. The Lean proof is a real argument (a_p is the variance of the log of the maximum of p i.i.d. exponentials, then a comparison of quantile functions), 48.7 KB, scan clean. But the conjecture was already proved in print: Kia Keng Giam, \"Decreasing nature of a sequence related to the Coupon Collector's problem\", Statistics & Probability Letters vol. 236 (September 2026), article 110790, DOI 10.1016/j.spl.2026.110790. The abstract of the SSRN preprint of the same paper (Crossref record 10.2139/ssrn.6447308, created 20 Mar 2026) reads: \"In this letter, we prove that the sequence of alternating binomial sums $a_n = \\frac{\\pi^2}{6} + n w_n - n^2 c_n^2$ governing the asymptotic variance in a multi-player variant of the coupon collector's problem is strictly decreasing in $n$.\" The RePEc record of the journal version carries the same sentence. The Crossref record for that DOI was created 21 Apr 2026 and its reference list holds Doumas 2022 (10.1016/j.spl.2022.109426) and Doumas 2026 (10.1016/j.spl.2026.110735). Just before, Doumas himself (arXiv:2603.11129, 11 Mar 2026) proved only positivity, a_n > 0, by the same variance identity, and closed with: \"In [2], it was conjectured that the sequence pi^2/6 + n w_n - n^2 c_n^2 is decreasing in n. This question remains open.\" (formula retyped from the PDF). PR 31257 was merged 28 Nov 2026, about seven months after Giam's paper appeared. The proof file cites neither paper. We could not read Giam's full text (ScienceDirect and SSRN refuse automated fetches), so the match rests on the abstract, the title and the reference list, and we cannot say whether the Lean argument follows his. The RePEc keywords include 'Harris's inequality', and the Lean proof also uses a monotone covariance inequality, so the routes may be the same."
+  },
+  {
+    "id": "arxiv-2206.06881",
+    "verdict": "confirmed",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2206.06881.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2206.06881.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34323",
+      "https://arxiv.org/abs/2206.06881",
+      "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v30i2p8/pdf/",
+      "https://matroidunion.org/?p=5265",
+      "https://arxiv.org/abs/2307.05005",
+      "https://arxiv.org/abs/2610.01854",
+      "https://arxiv.org/abs/2610.30283",
+      "https://arxiv.org/abs/2410.23932",
+      "https://arxiv.org/abs/2304.08000",
+      "https://hdl.handle.net/10037/29567",
+      "https://hdl.handle.net/10037/29572"
+    ],
+    "note": "The statement is Conjecture 8.4 of arXiv:2206.06881 v3 (Conjecture 43 of the journal version, Electron. J. Combin. 30(2) P2.8, published 7 Apr 2023; both read): \"Let M be a representable matroid with set of circuits C. Then δM ≥ δ_OW(R) for every representation R of M, where the order relation is the weak order on the set of matroids on C.\" We checked each definition against the paper: A_0 = {A : |A| > n(union of A)}, the operations epsilon and up-closure of Definition 4.1 (the intersection is tested against the current collection), A_{i+1} = up(epsilon(A_i)), dependent sets the union of the stages, circuit vectors in the null space of R with support exactly C, and the weak order of Definition 8.3. The paper prints the recursion \"for i ≥ 1\"; the statement reads it as starting at i = 0 and says so in its header, and the authors' Matroid Union post of 5 Feb 2024 repeats the same definition. The abstract's \"conjectures\" also include 8.6 and 8.7, which are not addressed. The disproof takes the Fano matroid with its representation over GF(2) (matrix R, proof lines 34 to 37) and the four circuits W = {013, 0235, 1345, 026}. W is linearly independent as a set of circuit vectors but lies in stage 3: B1 = {0235, 026, 356} and B2 = {1345, 146, 356} are in A_0 and meet in a single circuit, giving D1 = {0235, 1345, 026, 146} at stage 1; with B3 = {0124, 026, 146} this gives D2 = {0124, 0235, 1345, 026} at stage 2; with B4 = {013, 0124, 0235, 1345} in A_0, whose intersection with D2 is the triple {0124, 0235, 1345} (not in stage 2), this gives W. We re-ran the whole construction exactly in Python (all 16383 nonempty sets of the 14 circuits, all pairs at every stage): the memberships above hold stage by stage, the process stabilises at stage 5, 616 sets are dependent in δM but independent in δ_OW, and δ(F7) has rank 3 while δ_OW has rank 4. The paper never computes the Fano matroid (its examples are uniform matroids, the Vamos matroid and M(K4)), and its Lemma 8.1 covers only the case A = A_0. We found no earlier counterexample: the citing papers we read build on the construction or leave this conjecture alone (Raz arXiv:2307.05005, Dewar et al. arXiv:2610.01854, Shin arXiv:2610.30283, Freij-Hollanti and Sapokaite arXiv:2410.23932, Fu, Tang and Wang arXiv:2304.08000). Not a misprint exploit: the 'i >= 1' slip is harmless (no reading of the start index changes the sets), and the failure follows from the matroid dependence axiom itself (D2 and B4 dependent, their intersection independent, so W is dependent), a design choice the paper discusses in Remark 4.4. Under it the triple {0124, 0235, 1345}, which sums to zero over GF(2), stays independent in δM while the 4-set W becomes dependent. Two UiT master's theses on the construction (Knutsen 2023, Bogner 2023) do not contain a counterexample either. The independent checker reproduced the computation with a separate script. PR 34323 merged 2026-11-28T18:39:09Z."
+  },
+  {
+    "id": "arxiv-2307.15996",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2307.15996.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2307.15996.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34900",
+      "https://arxiv.org/abs/2307.15996"
+    ],
+    "note": "The formal statement is: for every m x n grid and every t >= 1, any two t-omino tilings are connected by ReCom moves. Its own docstring says it is \"refuted by locked polyomino tilings in arXiv:2307.15996\", and the catalogue sentence is the abstract's \"The constructions in this paper are counterexamples to the meta-conjecture that ReCom is irreducible on graphs of practical interest.\" So the item is the paper's own result, not an open problem. The paper (Tucker-Foltz, v1 29 Jul 2023, v5 22 Oct 2026) shows a locked 3-omino tiling of the 6 x 6 grid in Figure 2 (\"this tiling is an isolated vertex in M(G(6, 6), 3), proving that the graph is disconnected\") and says in Section 3: \"The smallest nontrivial case that is not covered by this theorem is m = 6 and n = 4. Already here there are locked 3-omino tilings--up to isomorphism, there are 7 distinct tilings.\" The Lean disproof uses exactly that case: a locked 8-tile 3-omino tiling of the 4 x 6 grid (proof lines 127 to 145) against the all-horizontal tiling. We checked the witness by brute force: all 8 tiles are connected 3-ominoes and no pair of tiles has a second split into two 3-ominoes. By the site's convention (a counterexample the source itself published) this is known. The site ruled this id known on 28 Nov 2026 (commit fec5248, 19:54Z, after our selection). The formal statement is the abstract's meta-conjecture made precise for grid tilings; the paper's own open conjectures are different. The paper's actual open conjectures are 1.1 (the n x n grid cut into 3 parts) and 1.2 (k parts, all sufficiently large n); Section 7 says \"We are still quite far from being able to prove Conjectures 1.1 and 1.2\". Neither is touched. PR 34900 merged 28 Nov 2026."
+  },
+  {
+    "id": "arxiv-2412.01494",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2412.01494.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2412.01494.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34904",
+      "https://arxiv.org/abs/2412.01494"
+    ],
+    "note": "The catalogue sentence is the abstract's \"In the present work, we provide counterexamples for the conjecture that any multi-step finite difference scheme has a unique lattice Boltzmann formulation.\" The paper (Kummer and Simonis, 2 Dec 2024, v1 only) proves the non-uniqueness itself: Proposition 3.1 (\"From an FDS of the form (6), the complete matrices A and B for an LBS (4) cannot be uniquely recovered.\"), a trivial example in Remark 3.2 and a D1Q2 family in Remark 3.3; the Conclusions say \"we have proven that, given an FDS of the form (6), its resulting LBS is not unique\". The introduction adds that Bellotti [13] had observed that the reverse action \"is not unique\" and that Dellacherie [14] had indicated it earlier. So the formal statement (uniqueness) is the claim the source refutes, and its docstring says \"addressed in Kummer & Simonis\". Known by the site's convention. The site ruled this id known on 28 Nov 2026 (commit fec5248, 19:54Z, after our selection). The formal statement is not the paper's setting, which is worth saying. It models a scheme as a strictly positive column-stochastic real matrix C with a moment diagonalisation, and \"same finite difference scheme\" as equality of the characteristic polynomial of diag(xi^c_i) C for all xi != 0. The paper works with operator-valued matrices A = T(I - S), B = TS and needs more than equal characteristic polynomials (also equal first rows of B, AB and A^2 B: its conditions (14), (16), (17), (22), (23), (30) to (32)). The 4.1 KB disproof uses one line of linear algebra against the formal criterion (equal characteristic polynomials only): take a doubly stochastic non-symmetric C1 on D1Q3 and C2 = C1 transpose; then charpoly(D C1) = charpoly(C1 D) = charpoly((D C1^T)^T) = charpoly(D C1^T) for every diagonal D (lemma fds_eq), so the hypothesis holds for any velocity set and owes nothing to lattice Boltzmann schemes. We checked C1 by hand: entries positive, rows and columns sum to 1, C1 0 1 = 1/6 and C2 0 1 = 1/12. This is not one of the paper's counterexamples. PR 34904 merged 28 Nov 2026."
+  },
+  {
+    "id": "arxiv-2601.03293",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2601.03293.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2601.03293.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34522",
+      "https://arxiv.org/abs/2601.03293",
+      "https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p2-factory/kills/pandey-parity/WRITEUP.md",
+      "https://github.com/the-omega-institute/trureturing/issues/8619",
+      "https://www.symmetricfunctions.com/realRootedOpenProblems.htm",
+      "https://github.com/anaxia-research/eConjectureGPParity",
+      "https://zenodo.org/records/20673865"
+    ],
+    "note": "The statement is faithful to Conjecture 4.1 of Pandey (arXiv:2601.03293, 5 Jan 2026, v1 only): \"For all integers n ≥ 2k + 1, the independence polynomial I(GP(n, k), x) has only real roots if and only if k is even.\", with Definition 2.1's range n ≥ 3, 1 ≤ k < n/2 and the same edges. The paper is numerical only (k in {1,2,3,4}, 20 ≤ n ≤ 30). The 3.3 KB disproof exploits one thing: GP(7,3) is isomorphic to GP(7,2) by swapping the outer cycle and the inner star with i -> 2i mod 7 (proof lines 49 to 68), so the conjecture asks the same polynomial to be real-rooted (k = 2) and not real-rooted (k = 3). The proof never decides which of the two holds. The source does mean the literal statement, so this is not a loophole, but the conjecture had already been refuted in public, including by the same isomorphic pair GP(7,2) ≅ GP(7,3) (the write-up uses the map u_j to v'_{3j}, the Lean file i to 2i): John Erlbacher's Demonstrandum artifacts, file problems/p2-factory/kills/pandey-parity/WRITEUP.md at commit 94db9ed (commit date 2026-06-13T01:23:03Z, read through the GitHub API; the commit date is author-supplied and is corroborated by Zenodo record 20673865, created 2026-06-13T01:44:12Z, whose zip contains the byte-identical WRITEUP.md, and by GitHub's repository creation time 2026-06-13T00:26:20Z), abstract: \"GP(9,2) has k even but I(GP(9,2),x) = 1 + 18x + 126x² + 438x³ + 801x⁴ + 747x⁵ + 303x⁶ + 27x⁷, which has exactly 5 real roots (exact Sturm count); GP(7,3) and GP(3,1) have k odd but real-rooted independence polynomials. Moreover GP(7,2) ≅ GP(7,3), so the conjectured predicate is not isomorphism-invariant.\" Later public refutations: the-omega-institute/trureturing issue 8619 (opened 18 Sep 2026; its body records that the Demonstrandum note came first), Deep Bhattacharjee's repository (now served as anaxia-research/eConjectureGPParity) \"The parity conjecture for independence polynomials of generalized Petersen graphs contradicts itself\" (created 9 Oct 2026, credits Demonstrandum, includes a Mathlib proof of the same isomorphism argument), and the open-problems page on symmetricfunctions.com (\"The conjecture fails already for\" k = 2, by GP(9,2) only; last modified 27 Nov 2026, so it shows only that the page predates the merge by a day). We recomputed the polynomials exactly: I(GP(7,2)) = I(GP(7,3)) = 1 + 14x + 70x^2 + 154x^3 + 147x^4 + 49x^5 with 5 real roots, I(GP(9,2)) as quoted with 5 real roots out of 7, I(GP(3,1)) = 1 + 6x + 6x^2 real-rooted, so the conjecture fails in both directions. PR 34522 merged 28 Nov 2026, more than five months after the earliest public refutation we found; the proof file cites none of them."
+  },
+  {
+    "id": "arxiv-2606.16828",
+    "verdict": "confirmed",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2606.16828.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2606.16828.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/17107",
+      "https://arxiv.org/abs/2606.16828"
+    ],
+    "note": "The statement is Conjecture 1 of Basic, Gottlieb and Krnc, 'CRIM: A Natural Game on Integer Partitions' (arXiv:2606.16828, v1 of 15 Jun 2026, the only version), Section 5: 'Conjecture 1 Every P-position is of even rank.' The abstract ends 'We conjecture that every losing partition has even rank', which is the catalogue sentence. The paper establishes it only for special families and by computation ('For partitions of order at most 50 and partitions which are (melds of) rectairs, (thick) hooks, OAE-partitions, EAO-partitions, 2- and 3-part partitions, even rank is a necessary condition for a partition being in P.'). The Lean statement (statement file lines 20 to 30) is faithful: a partition is a multiset of positive parts, a row move erases one part, a column move with 1 <= j <= largest part lowers every part >= j by one and drops zeros, IsPSet is the normal-play recursion (l is in P iff no move leads into P), and Even(card + sup) is the parity of Dyson's rank |r - lambda_1| as defined in Section 2.1. The P-set exists and is unique because every move lowers cells plus parts, so the universal quantifier over P is not vacuous; the positivity hypothesis only excludes junk multisets containing 0. This is the full conjecture, not a special case. The proof (55,646 bytes, PR 17107, merged 2026-11-28T17:51:04Z, check SUCCESS) recodes a partition as its Ferrers boundary word and proves a complete classification (losing_classification, proof file line 895): a position is losing iff the word has even length and an explicit end-run 'score' is even; the conjecture is the first half. We checked both by exhaustive exact computation using the Lean move rule: over all partitions of n <= 35 there are 23,017 P-positions and none has odd rank, and the classification agrees with the game recursion on all 28,629 partitions of n <= 30. No earlier settlement found: arXiv API title, abstract and author searches return only the source paper and the authors' older papers; Semantic Scholar lists 0 citations; two web searches and GitHub code search found no proof; a third-party research log dated 2026-08-06 records it as open. The trureturing project has formal results on other items of the same paper (Conjectures 2 and 3 refuted, Question 1 answered for four parts), none on Conjecture 1. Caveat: the classification is much stronger than anything in the paper and is new as far as we can find, so it deserves a human read. Kernel acceptance is taken from the merged PR; we did not compile."
+  },
+  {
+    "id": "arxiv-2607.15305",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2607.15305.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2607.15305.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32391",
+      "https://arxiv.org/abs/2607.15305"
+    ],
+    "note": "The statement is Thakur's suggestion that in odd characteristic every Carlitz-Wieferich prime has degree divisible by p, and its own docstring (statement file lines 17 to 19) says 'disproved in arXiv:2607.15305'. The encoding is faithful (rho_T(x) = T x + x^q with q = |K|, rho_P(1) = 1 mod P^2, P monic irreducible, p odd). The source paper is the disproof: D. Niedbala Giraudin, v1 14 Jul 2026, v2 22 Jul 2026, abstract: 'We show that it is false', and Theorem 1.1 gives an explicit irreducible c-Wieferich prime P of degree 5 over F_{19^3} = F_19[c], c^3 = 8c^2 + 4c + 11. The arXiv comment field adds 'Counterexample verified independently by D. Thakur in Magma'. The Lean witness is P0 = X^5 + 13 X^3 + 3 X^2 + 10 X + 15 over F_{19^3} (proof file lines 13 to 16). We computed in exact arithmetic that P(T + s) = P0 for s = 13 + 8c + 2c^2, that is, P0 is the translate P(T - a) with a = 6 + 11c + 17c^2, so the Lean witness is one of the 6859 translates P(T - a) that the paper itself lists as c-Wieferich primes (Lemma 2.4, Theorem 4.1(a)). We also recomputed rho_{P0}(1) mod P0^2 with q = 6859 from the Lean definition and got 1, and confirmed P0 is irreducible over F_19 (hence over F_{19^3}, since gcd(5, 3) = 1). The catalogue sentence is a different claim (the paper's Conjecture 4.2, gcd([5], M_5) = G), which the statement does not address. PR 32391 merged 2026-11-28T17:23:41Z, more than four months after the paper. Known from the source."
+  },
+  {
+    "id": "arxiv-2607.23462",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2607.23462.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2607.23462.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/31549",
+      "https://arxiv.org/abs/2607.23462"
+    ],
+    "note": "The statement is the first formulation of Kardos's Problem 4.1 with the prism excluded (every connected diamond-free claw-free cubic simple graph other than the triangular prism is strongly 6-edge-colorable), and its docstring (statement file lines 46 to 48) says 'disproved in arXiv:2607.23462'. The definitions are faithful (claw-free, diamond-free as no edge in two triangles, strong coloring as induced-matching color classes). The source paper (K. R. Tanwar, v1 26 Jul 2026) is the disproof: 'Theorem 1. There exists a connected, simple, diamond-free, claw-free cubic graph H on 18 vertices that is not the triangular prism and satisfies chi'_s(H) = 7.' The Lean witness (proof file lines 8 to 24: six triangles plus the edges 0-3, 1-4, 2-6, 5-7, 8-17, 9-12, 10-13, 11-15, 14-16) is the paper's H: we checked an explicit vertex bijection onto Constructions 1 and 2 (two copies of the nine-vertex gadget Q joined by a bridge) that maps the 27 edges exactly, and recomputed by exhaustive search that the 13-edge gadget has no strong 6-edge-coloring while H has a strong 7-edge-coloring. The Lean argument is the paper's as well (one lobe already needs 7 colors). The catalogue sentence is a different question: 'The narrower version restricted to truncations of simple base graphs remains open.' The paper says of that version 'Our counterexample does not settle this restricted version', and the Lean statement does not address it either (H is the truncation of a multigraph with parallel edges). So the open question is untouched and the formalized claim was published four months before the merge (PR 31549, merged 2026-11-28T16:56:09Z). Known, by the site's convention for a counterexample the source itself published (same treatment as arxiv-2604.05395 and arxiv-2107.09327); the open question in the catalogue row is untouched."
+  },
+  {
+    "id": "arxiv-2608.00825",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2608.00825.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2608.00825.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32774",
+      "https://arxiv.org/abs/2608.00825"
+    ],
+    "note": "The statement is a conjunction of six theorems that the source paper itself proves, and its docstring says so (statement file lines 65 to 79: 'Penev-Stein-Trujillo-Negrete (arXiv:2608.00825), resolving Spiro's three questions', then Theorems 1.2, 1.3, 1.6, 1.7, 1.9 and 1.8; the file writes the first hyphens as en dashes). We compared each conjunct with the paper (I. Penev, M. Stein, A. Trujillo-Negrete, 'Small q-kernels in digraphs', v1 1 Aug 2026): Theorem 1.2 (q >= 2, l > q(q+1), a strongly connected non-bipartite digraph of directed girth l whose every q-kernel exceeds the maximum over cycle lengths), Theorem 1.3 (density > 1/q - eps), Theorem 1.6 (source-free bipartite with an out-branching, odd q >= 3, |Q| <= |V|/(q+1) + 1), Theorem 1.7 in the explicit form of its proof (n = r(5q+4)+1, L(D) = {2(q+1)}), Theorem 1.9 and Theorem 1.8. They match; no weakening found. So this formalizes published theorems, not an open problem. The catalogue sentence points at what the paper leaves open: '(the case when the digraph is bipartite and q is even remains open)', and in the text 'We do not know whether Theorem 1.6 also holds if q is even.' The statement does not include that case (conjunct 3 assumes Odd q). A 121 KB formalization of a 10-page paper is real work, but it is a formalization of results already proved in the source: known (PR 32774, merged 2026-11-28T17:37:17Z)."
+  },
+  {
+    "id": "arxiv-2608.07262",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2608.07262.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2608.07262.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/32405",
+      "https://arxiv.org/abs/2608.07262",
+      "https://arxiv.org/abs/2608.07262v1"
+    ],
+    "note": "The statement is Conjecture 1.2 of the source paper, which is Conjecture 9.1 of Awasthi and Sharma (a primitive polynomial x^3 + x^2 + x + lambda over F_{q^2} with lambda primitive), and its docstring (statement file lines 11 to 15) says 'disproved in arXiv:2608.07262'. The source paper (A. K. Sharma, v1 7 Aug 2026, v3 18 Oct 2026) is the disproof. In v3: 'Corollary 3.1. Let q = 3 and n = 2. Then, the polynomial x^3 + x^2 + x + lambda is not primitive over F_{3^2}, for any primitive lambda in F_{3^2}. In particular, Conjecture 1.2 of Ambrish Awasthi and Rajendra K. Sharma is not true for q = 3 and n = 2.' In v1, Section 4 ('A counterexample to disprove Conjecture 1.2'): 'Since each of these polynomials has a root in F_{3^2}, it is not irreducible, and hence it cannot be a primitive polynomial over F_{3^2}. Hence, Conjecture 1.2 is not true for q = 3.' (Formulas in both quotes are transliterated to ASCII.) The Lean disproof takes K = F_9 (p = 3, r = 1) and shows, case by case, that each of the four primitive constants gives a cubic with a root in F_9: the v1 argument, in the same field. We recomputed it: for each of the 4 elements of order 8 in F_9 the cubic has a root in F_9. One wording difference does not matter here: the Lean statement quantifies over prime powers q = p^r (v1 words the conjecture 'for all q', v3 'for every prime q'), and the counterexample uses the prime q = 3. The catalogue sentence is a different claim (the paper's own new conjecture on x^p + x + lambda, Conjecture 4.1), which the statement does not address. PR 32405 merged 2026-11-28T17:23:54Z, more than three months after v1. Known from the source."
+  },
+  {
+    "id": "arxiv-2608.17045",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2608.17045.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2608.17045.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/31939",
+      "https://arxiv.org/abs/2608.17045",
+      "https://arxiv.org/pdf/2608.17045v1",
+      "https://wwwhomes.uni-bielefeld.de/achim/HCN/",
+      "https://wwwhomes.uni-bielefeld.de/achim/HCN/HCNs.gz",
+      "https://zenodo.org/records/21983543",
+      "https://oeis.org/A108602/b108602.txt"
+    ],
+    "note": "Known under the site's convention: the source's own Corollary 4.5 excludes capacity 1/2 when two primes disappear, and public data (Flammenkamp's table, entries 5856 and 5857; the OEIS A108602 b-file, a(5856) = 113, a(5857) = 111) shows such a pair. The paper did not draw the conclusion because its census stops at 10^70. Closest site precedents: opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid, oeis-a006530, oeis-a065255 (all known). The statement is the conjunction of Conjectures 9.1 and 9.2 of Mantovanelli, arXiv:2608.17045v1 (17 Aug 2026, only version): for consecutive highly composite numbers H < H' the geodesic capacity is at least 1/2, and it equals 1/2 exactly when the support shrinks. The definitions match Section 2 of the paper: strict divisor records (IsRecord), directed unit moves toward the target exponent (Move), the exponent box (InBox via gcd and lcm), the ceiling z <= H' on every vertex, the bottleneck as the best path minimum of the divisor count including both endpoints (Nat.findGreatest over thresholds t <= tau H), capacity = bottleneck / tau(H). The paper's abstract says these statements \"remain open beyond the proved strata and the verified range\" (exact check of 888 transitions up to 10^70). The disproof takes the pair of 280-digit numbers that are entries 5856 and 5857 of Flammenkamp's table of highly composite numbers; the first has 113 prime factors (up to 617), the second 111 (up to 607), so two primes, 613 and 617, disappear. We rebuilt both integers and both divisor counts from the table's exponent profiles and they equal the Lean constants recordH, recordK, countH, countK exactly. In that table (124260 entries; 889 of them below 10^70, the paper's count) this is the first transition where the number of primes drops by two or more, which is why the paper's census saw only changes of -1, 0, +1 (Exact computation 8.3). Caveat, stated openly: the mechanism is the source's own Corollary 4.5 (\"In particular, no half-safe geodesic can accommodate two disappearing prime coordinates\"), which rests on its Corollary 4.3 and Theorem 4.2; the Lean lemmas retained_prime and two_lost_primes (proof lines 692 to 733) are that argument, and consecutive_box_gap is headed \"Theorem 4.2 of the source follows by reflecting a putative interior state\". So the disproof is the paper's proved obstruction plus a pair read off a public table; the paper does not mention that such a pair exists. The new formal content is the kernel-checked certificate (decide +kernel, no native_decide) that the two numbers are consecutive records. Both conjuncts fail at this pair (capacity < 1/2, and the support shrinks without equality); the final theorem uses the first. We found no earlier publication of this counterexample: the arXiv listing has one version, the Zenodo archive has one version (1.0.0), arXiv and GitHub code searches return only the paper, this repository and unrelated formalizations of the shape lemma. The statement credit and the proof are by the same handle (pmaster). PR 31939 merged 28 Nov 2026 17:08:21Z, check passed."
+  },
+  {
+    "id": "arxiv-2608.20875",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2608.20875.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2608.20875.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34387",
+      "https://arxiv.org/abs/2608.20875",
+      "https://arxiv.org/pdf/2608.20875v1"
+    ],
+    "note": "The statement is the symmetric-maximizer conjecture itself (Conjecture 1 of the paper): for every n >= 1 and real A, the Frobenius operator norm of X -> AX + XA^T is attained at a nonzero symmetric matrix. It is faithful, and its own docstring says \"disproved in arXiv:2608.20875\". Kressner and Vandereycken (arXiv:2608.20875v1, 21 Aug 2026) disprove exactly this: Theorem 2 gives an integer 7 x 7 matrix whose symmetric restricted norm squared is below 1196 and whose skew-symmetric restricted norm squared is above 1196 (\"In particular, A is a counterexample to Conjecture 1\"), and Corollary 4 reads \"Conjecture 1 is false for every n >= 7\" (the PDF prints the inequality sign). The catalogue row's quoted sentence is about the remaining case n = 6, which the formal statement does not isolate. The Lean disproof also works at n = 7 with the same certificate shape (a separator t between the symmetric and the skew restricted norms, a positive semidefinite certificate on the 28-dimensional symmetric block, an explicit skew matrix K), but with a different witness: a dense quasi upper triangular integer matrix with entries up to 5 * 10^6 and t = 130550654419869, not the paper's sparse matrix (4) and not a rescaled or rotated copy of it (the paper's matrix is singular, the Lean matrix is not). We checked the Lean witness: exact integers give ||L_A(K)||_F^2 = 83860008723974016259530 > t * ||K||_F^2 = 83860008181189577991948, and floating point gives symmetric norm squared about 1.305506535749e14 < t < skew norm squared about 1.305506557033e14. So the result was published three months before the merge (PR 34387, 28 Nov 2026 18:43:06Z); only the particular matrix is new."
+  },
+  {
+    "id": "arxiv-2608.22635",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2608.22635.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2608.22635.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/31530",
+      "https://arxiv.org/abs/2608.22635",
+      "https://arxiv.org/pdf/2608.22635v2",
+      "https://arxiv.org/pdf/2608.22635v1"
+    ],
+    "note": "The statement is Dujella's conjecture (Conjecture 1.4.5 of his 2024 monograph, as quoted in the paper): for a Diophantine triple {a, b, c} every integral point on y^2 = (ax+1)(bx+1)(cx+1) has x in {0, d-, d+}, plus -1 when the triple contains 1. It is faithful, with no loophole: positive distinct a, b, c, the three square conditions with natural r, s, t, and integer x, y. The catalogue sentence is the paper's description of the conjecture that the paper itself refutes. Jurasic and Jurasic (arXiv:2608.22635, v1 23 Aug 2026, v2 10 Sep 2026) construct triples {5, 115, c_k}; Corollary 3.2: \"Consequently, Problem 4.8 in [4] has a negative answer and Conjecture 1.4.5 in [1] is false.\" The 620-byte Lean proof exploits nothing in the encoding. It plugs in the paper's Section 4 (\"The least member of the family\") digit for digit: a = 5, b = 115, c = c_15 = 19726599787079129775103071759543738099950374011720, r = 24, s = S_15 = 9931414749943516928215699, t = T_15 = 47629391928872028421837349, x = x_15 = 34307130064485443087135776973119544521652824368 (paper equation (27) and the lines around it, present in v1 and v2), and lets norm_num check the arithmetic. We recomputed in exact integers: the three square identities hold, y^2 equals the cubic at x_15 for the Lean y, x_15 is none of 0, d- = 8569332541111894343538801554602513003703076192, d+ = 45410624140523615630392927651668130503572757271903488, -1, and none of the three factors is a square. The paper adds that this is \"the explicit counterexample recorded in Dujella's Errata and addenda [3]\". Published three months before the merge (PR 31530, 28 Nov 2026 16:55:01Z)."
+  },
+  {
+    "id": "arxiv-2610.18636",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2610.18636.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2610.18636.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/31588",
+      "https://arxiv.org/abs/2610.18636",
+      "https://arxiv.org/pdf/2610.18636v2",
+      "https://arxiv.org/pdf/2610.18636v1"
+    ],
+    "note": "The statement is the pair of Abdollahi and Zakeri conjectures (Conjectures 1 and 2 in the paper, [4, Conjectures 3.9 and 3.10]): for n >= 4, among graphs on 3n vertices not isomorphic to K_{n,n,n}, the l1 and l2 spectral distances to K_{n,n,n} are minimized at K_{n-1,n,n+1}. The docstring says \"disproved in arXiv:2610.18636\". The encoding is sound (ordered real spectra via the characteristic polynomial, part sizes n-1, n, n+1 for completeTripartite3 n (n - 1) n); it states only the minimality half of the \"if and only if\" and joins p = 1 and p = 2 with \"and\", which is the part the paper refutes. The catalogue row's quoted sentence is about the paper's new Conjecture 20 and Problem 21, which the formal statement does not touch. Jovanovic, Sedlar and Skrekovski (arXiv:2610.18636, v1 13 Oct 2026, v2 2 Nov 2026) write \"Hence both conjectures above are false already for n = 4\" (introduction) and, in Remark 16 of v2, that both Conjectures 1 and 2 are false for every n >= 4, using H_n = (n - 1)K_1 join (K_1 union K_{n,n}). The Lean witness is that graph at n = 4: proof lines 8 to 10 describe it as the counterexample graph H_4 = 3 K_1 join (K_1 union K_{4,4}) on Fin 12, and the disproof uses the l1 inequality. We recomputed the n = 4 spectra numerically: l1 distance 1.2780 for K_{3,4,5} against 1.1588 for H_4, and squared l2 distance 0.6983 against 0.5380. Published six weeks before the merge (PR 31588, 28 Nov 2026 16:58:32Z)."
+  },
+  {
+    "id": "arxiv-2610.39051",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/statements/arxiv-2610.39051.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/66d7b0e712c8ca1db25483e0cd576be7c1200938/proofs/arxiv-2610.39051.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/34538",
+      "https://arxiv.org/abs/2610.39051",
+      "https://arxiv.org/pdf/2610.39051v1"
+    ],
+    "note": "The statement is the unrestricted Fasi and Higham positivity conjecture (Conjecture 1 in the paper, [SIAM J. Matrix Anal. Appl. 40 (2019), Conjecture 3.2]): for every k and every odd m all Taylor coefficients of 1/q_{k,m}(z) are positive. The docstring says \"disproved in arXiv:2610.39051\". The encoding is sound: qPade is the standard denominator with coefficients (k+m-j)! m! / ((k+m)! (m-j)! j!) (-1)^j, the reciprocal is any power series c over Q with q c = 1 (unique, since the constant term is 1), and positivity is strict. The catalogue row's quoted sentence is about the diagonal case k = m, which the formal statement does not isolate. Scardino (arXiv:2610.39051v1, 28 Oct 2026) proves \"Theorem 8.5. Conjecture 1 is false. In exact rational arithmetic, c38(66, 5) < 0, c37(44, 7) < 0, c42(45, 9) < 0.\" The Lean disproof instantiates k = 66, m = 5, n = 38, the first of those three, and verifies it through the order 5 recurrence with denominators cleared (D = 390597270). We recomputed in exact rationals: for (66, 5) the only nonpositive coefficient among n <= 45 is n = 38, and its value equals aSeq 38 / D^38 from the proof file. Published one month before the merge (PR 34538, 28 Nov 2026 18:47:47Z)."
+  }
+]
