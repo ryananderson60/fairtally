@@ -3,58 +3,288 @@
   "$id": "fairtally-queue/1",
   "title": "Fairtally task queue",
   "type": "object",
-  "required": ["format_version", "tasks"],
+  "required": [
+    "format_version",
+    "tasks"
+  ],
   "properties": {
-    "format_version": {"const": 1},
-    "_note": {"type": "string"},
-    "tasks": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/task"}}
+    "format_version": {
+      "const": 1
+    },
+    "_note": {
+      "type": "string"
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    }
   },
   "$defs": {
     "task": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "kind", "batch", "title", "status", "library"],
+      "required": [
+        "id",
+        "kind",
+        "batch",
+        "title",
+        "status",
+        "library"
+      ],
       "properties": {
-        "id": {"type": "string", "pattern": "^[a-z0-9-]{1,64}$"},
-        "kind": {"enum": ["cpu-probe", "static-scan", "agent"]},
-        "batch": {"type": "string", "pattern": "^[a-z0-9-]{1,40}$"},
-        "title": {"type": "string"},
-        "status": {"type": "string"},
-        "status_note": {"type": "string"},
-        "library": {"type": "string"},
-        "target_def": {"type": "string"},
-        "target_file": {"type": "string"},
-        "expected": {"type": "string"},
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,64}$"
+        },
+        "kind": {
+          "enum": [
+            "cpu-probe",
+            "static-scan",
+            "agent",
+            "library-scan",
+            "statement-review",
+            "lemma"
+          ]
+        },
+        "batch": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]{1,40}$"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "status_note": {
+          "type": "string"
+        },
+        "library": {
+          "type": "string"
+        },
+        "target_def": {
+          "type": "string"
+        },
+        "target_file": {
+          "type": "string"
+        },
+        "expected": {
+          "type": "string"
+        },
         "probe": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["header", "sha256", "label", "expr", "sizes", "timeout_s", "mem_mb", "build_modules"],
+          "required": [
+            "header",
+            "sha256",
+            "label",
+            "expr",
+            "sizes",
+            "timeout_s",
+            "mem_mb",
+            "build_modules"
+          ],
           "properties": {
-            "header": {"type": "string", "pattern": "^tasks/probes/[A-Za-z0-9_]+\\.lean$"},
-            "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-            "label": {"type": "string", "pattern": "^[A-Za-z0-9_]{1,64}$"},
-            "expr": {"type": "string", "pattern": "\\{n\\}"},
-            "sizes": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0, "maximum": 10000}},
-            "timeout_s": {"type": "integer", "minimum": 1, "maximum": 3600},
-            "mem_mb": {"type": "integer", "minimum": 256, "maximum": 65536},
-            "build_modules": {"type": "array", "items": {"type": "string"}}
+            "header": {
+              "type": "string",
+              "pattern": "^tasks/probes/[A-Za-z0-9_]+\\.lean$"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "label": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_]{1,64}$"
+            },
+            "expr": {
+              "type": "string",
+              "pattern": "\\{n\\}"
+            },
+            "sizes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              }
+            },
+            "timeout_s": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3600
+            },
+            "mem_mb": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 65536
+            },
+            "build_modules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         "scan": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "args": {"type": "array", "items": {"enum": ["--dag"]}},
-            "top": {"type": "integer", "minimum": 1, "maximum": 500},
-            "timeout_s": {"type": "integer", "minimum": 1}
+            "args": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "--dag"
+                ]
+              }
+            },
+            "top": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "timeout_s": {
+              "type": "integer",
+              "minimum": 1
+            }
           }
         },
-        "source": {"type": "string"},
-        "statement": {"type": "string"},
-        "check_decls": {"type": "array", "items": {"type": "string", "pattern": "^Fairtally\\.[A-Za-z0-9_.']+$"}},
-        "acceptance": {"type": "array", "items": {"type": "string"}},
-        "upstream_plan": {"type": "string"},
-        "estimate": {"type": "string"}
+        "source": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        },
+        "check_decls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^Fairtally\\.[A-Za-z0-9_.']+$"
+          }
+        },
+        "acceptance": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "upstream_plan": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": "string"
+        },
+        "track": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "maintainer"
+          ],
+          "description": "Menu letter in join.txt: A runtime probe, B library scan, C statement review, D foundation lemma; maintainer = not open to outside contributors"
+        },
+        "claim": {
+          "enum": [
+            "none",
+            "issue"
+          ],
+          "description": "none: run any time, no claim; issue: open a GitHub issue titled 'claim: <task-id>' first"
+        },
+        "judge": {
+          "type": "string",
+          "description": "Who or what decides acceptance, stated plainly"
+        },
+        "credit": {
+          "type": "string"
+        },
+        "scan_target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "src"
+          ],
+          "properties": {
+            "src": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_][A-Za-z0-9_./-]*$"
+              }
+            },
+            "probe_timeout_s": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 600
+            },
+            "probe_mem_mb": {
+              "type": "integer",
+              "minimum": 256,
+              "maximum": 65536
+            },
+            "build_note": {
+              "type": "string"
+            }
+          }
+        },
+        "review": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "files"
+          ],
+          "properties": {
+            "decls": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "lines": {
+                    "type": "string",
+                    "pattern": "^[0-9]+(-[0-9]+)?$"
+                  }
+                }
+              }
+            },
+            "sources": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "prior_review": {
+              "type": "string"
+            }
+          }
+        },
+        "statement_file": {
+          "type": "string",
+          "pattern": "^tasks/statements/[a-z0-9-]+\\.lean$"
+        },
+        "statement_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
       }
     }
   }

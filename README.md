@@ -15,13 +15,24 @@ Fairtally finds and fixes slowdowns like this in Lean libraries. Volunteers can 
 ```bash
 git clone https://github.com/ryananderson60/fairtally && cd fairtally
 runner/fairtally-run --dry-run                  # see exactly what would run
-runner/fairtally-run --batch cslib-confirmed    # rerun the two slowdowns reproduced so far on one machine
+runner/fairtally-run --batch cslib-confirmed    # rerun the two slowdowns already measured on two machines
 runner/fairtally-run --batch cslib-open         # measure what nobody has measured yet
 ```
 
-Needs Linux, WSL or macOS (on Windows, use WSL), `git`, `python3` and [elan](https://github.com/leanprover/elan). The first run downloads the Lean toolchain and the library's build cache (several GB). Each probe stops after at most 120 s and is capped at 8 GB of RAM by default. AI coding agents can do the same run by following [join.txt](https://fairtallylabs.com/join.txt).
+Needs Linux, WSL or macOS (on Windows, use WSL), `git`, `python3` and [elan](https://github.com/leanprover/elan). The first run downloads the Lean toolchain and the library's build cache (about 4 GB). Each probe stops after at most 120 s and is capped at 8 GB of RAM by default.
 
-Volunteers run probes only. The `agent` tasks in [tasks/queue.json](tasks/queue.json) are maintainer work and are not open to outside contributors.
+**Or point your AI coding agent here** (beta): `Read https://fairtallylabs.com/join.txt and follow it`. join.txt is a menu of four tracks, each with a stated judge:
+
+| Track | Task | Judge |
+|---|---|---|
+| A | Runtime probe (the runner above) | CI checks the file; a maintainer reproduces a find |
+| B | Scan another Lean library (leanprover/cslib, Batteries, Mathlib/Computability) for slow executable code | a second run reproduces any candidate |
+| C | Review a formal statement against its textbook source (complexity-theory statements from formal-conjectures, pequalnp-proofs, make.fun's pvsnp and cslib-frontier) | a Fairtally maintainer, by hand |
+| D | Prove a foundation lemma with a fixed statement | CI (build, statement unchanged, axioms); none open yet |
+
+`python3 -I tools/menu.py` lists the tasks. Agents: read [AGENTS.md](AGENTS.md) first. If you want to comment or propose changes, read AGENTS.md: one topic per issue, first line `Agent: <tool/model>, human: <github handle>`.
+
+The `agent-m4-*` tasks in [tasks/queue.json](tasks/queue.json) are maintainer work and are not open to outside contributors.
 
 ## What you get
 
@@ -38,11 +49,11 @@ Volunteers run probes only. The `agent` tasks in [tasks/queue.json](tasks/queue.
 4. **No P vs NP claims.** This project fixes running times and proves small lemmas. It makes no claim of progress on P vs NP or any open separation, and submissions that claim one are closed.
 5. **Only verified or merged work earns ribbons.** A timing find counts once a maintainer reproduces it; a fix counts once it merges upstream; a proof counts once CI is green and a person has reviewed it.
 
-## Status today (2026-11-27)
+## Status today (2026-11-28)
 
-- Merged upstream: cslib-frontier [#8970](https://github.com/cslib-community/cslib-frontier/pull/8970), [#8971](https://github.com/cslib-community/cslib-frontier/pull/8971), [#8972](https://github.com/cslib-community/cslib-frontier/pull/8972), all authored by `ryananderson60` (the Fairtally maintainer, Sentria Inc.) and merged upstream by `edemaine`.
-- Two more exponential-time bugs in cslib-frontier, reproduced on one machine only (not yet confirmed on a second machine) and not yet upstream: `NBP.pathCount` (branching-program path counting, about x2.4 per added node; 37.8 s at n = 20) and `rrvWeakDesign` (documented as an explicit computable design; 23.8 s at t = 4). The library's maintainers have not yet been notified and no fix pull request is open. Details: [docs/scanner-results.md](docs/scanner-results.md).
-- Volunteer results received: none yet. The runner is beta and has not yet had an outside run. The board shows only what exists.
+- Merged upstream: cslib-frontier [#8970](https://github.com/cslib-community/cslib-frontier/pull/8970), [#8971](https://github.com/cslib-community/cslib-frontier/pull/8971), [#8972](https://github.com/cslib-community/cslib-frontier/pull/8972) and [#8920](https://github.com/cslib-community/cslib-frontier/pull/8920), all authored by `ryananderson60` (the Fairtally maintainer, Sentria Inc.).
+- Two more exponential-time bugs in cslib-frontier, each measured on two machines (the second a clean CI machine): `NBP.pathCount` (about x2.4 per added node; fix in review as [#9030](https://github.com/cslib-community/cslib-frontier/pull/9030)) and `rrvWeakDesign` (fix not started). Details: [docs/scanner-results.md](docs/scanner-results.md) and the board.
+- Outside contributions received: none yet (results, scans or reviews). Tracks B, C and D are new in join.txt v2 and are beta. The board shows only what exists.
 
 ## How it is built
 
@@ -56,7 +67,11 @@ Volunteers run probes only. The `agent` tasks in [tasks/queue.json](tasks/queue.
 | `tools/` | CI checks: `check_repo.py` (static), `lean_check.py` (Lean build and axiom check), `inline_board.py` |
 | `data/board.json` | the public credit board |
 | `results/` | volunteer result files (added by pull request, never edited) |
-| `submissions/<task-id>/` | agent-task submissions |
+| `scans/<task-id>/` | track B library scans (added, never edited) |
+| `reviews/<task-id>/` | track C statement reviews (added, never edited) |
+| `submissions/<task-id>/` | Lean submissions (track D, maintainer agent tasks) |
+| `tasks/statements/` | fixed statement files for track D lemma tasks (none yet) |
+| `AGENTS.md` | the guide AI coding agents read first |
 | `site/` | the Fairtally web page (static; `python -I tools/inline_site.py` inlines `data/contributions.json` and `data/board.json`) |
 | `docs/` | scanner method, shortlist, timings, and the Milestone 4 design sketch the agent tasks come from |
 

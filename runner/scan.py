@@ -9,7 +9,12 @@ With `--dag`, keep only definitions whose signature or body mentions a shared (D
 structure: `Program`, `Wire`, `Line`, branching programs, `Fin.lastCases`/`Fin.snoc` prefix
 tables. Tree recursion (formulas, syntax) is linear and is not the #8970 shape.
 
-Usage: python -I scan.py <repo-root> [--dag] > candidates.tsv
+Usage: python -I scan.py <repo-root> [--dag] [--src DIR ...] > candidates.tsv
+
+`--src DIR` (repeatable) names the source folders to scan, relative to <repo-root>. The default is
+`CslibFrontier`. For another library pass its own folders, for example `--src Mathlib/Computability`
+or `--src Batteries`. Without `--dag` the scan is not limited to the #8970 DAG shapes, which is the
+right setting for libraries other than cslib-frontier.
 """
 import os
 import re
@@ -19,6 +24,12 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 root = sys.argv[1]
 dag_only = '--dag' in sys.argv
+src_dirs = [sys.argv[i + 1] for i, a in enumerate(sys.argv[:-1]) if a == '--src'] or ['CslibFrontier']
+for d in src_dirs:
+    if os.path.isabs(d) or '..' in d.replace(chr(92), '/').split('/'):
+        sys.exit('scan.py: --src must be a folder inside the repo root: ' + d)
+    if not os.path.isdir(os.path.join(root, d)):
+        sys.exit('scan.py: --src folder not found (check the spelling): ' + os.path.join(root, d))
 
 DEF_RE = re.compile(
     r"^(?:@\[[^\]]*\]\s*)?(?:private |protected )*(noncomputable )?(?:partial )?def\s+([\w.']+)",
@@ -34,7 +45,7 @@ CSIMP_RE = re.compile(r"@\[csimp\]\s*(?:private )?theorem\s+[\w.']+\s*:\s*@([\w.
 
 files = []
 csimp_targets = set()
-for dirpath, _, names in os.walk(os.path.join(root, 'CslibFrontier')):
+for dirpath, _, names in (w for d in src_dirs for w in os.walk(os.path.join(root, d))):
     for name in names:
         if name.endswith('.lean'):
             path = os.path.join(dirpath, name)

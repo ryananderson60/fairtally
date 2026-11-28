@@ -1,5 +1,5 @@
 {
-  "_note": "Pinned target libraries. The runner and CI read this file. Changing a pin is a maintainer change: probes must be re-reviewed at the new commit.",
+  "_note": "Pinned target libraries. The runner and CI read this file. Changing a pin is a maintainer change: probes must be re-reviewed at the new commit. Only cslib-frontier is cloned by the CPU runner and CI; the other entries pin what library-scan and statement-review tasks read.",
   "libraries": {
     "cslib-frontier": {
       "repo": "https://github.com/cslib-community/cslib-frontier",
@@ -7,10 +7,79 @@
       "toolchain": "leanprover/lean4:v4.36.0-rc2",
       "source_root": "CslibFrontier",
       "cache_steps": [
-        ["scripts/cache/ensure.sh"],
-        ["lake", "exe", "cache", "get"]
+        [
+          "scripts/cache/ensure.sh"
+        ],
+        [
+          "lake",
+          "exe",
+          "cache",
+          "get"
+        ]
       ],
       "pinned_because": "The scanner probes in tasks/probes were measured at this commit (merge of #8972, 2026-11-27)."
+    },
+    "cslib": {
+      "repo": "https://github.com/leanprover/cslib",
+      "commit": "18852ce9cdcbfdcf13c30603238b560c8abc0639",
+      "toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "source_root": "Cslib",
+      "cache_steps": [
+        [
+          "lake",
+          "exe",
+          "cache",
+          "get"
+        ]
+      ],
+      "pinned_because": "Scan target for task b-scan-cslib (main on 2026-11-28). Used by library-scan tasks only; the CPU runner never clones it."
+    },
+    "batteries": {
+      "repo": "https://github.com/leanprover-community/batteries",
+      "commit": "d7e28851f146ea178ce7ed224a58be255df7b9a6",
+      "toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "source_root": "Batteries",
+      "cache_steps": [],
+      "pinned_because": "Scan target for task b-scan-batteries (main on 2026-11-28). Used by library-scan tasks only."
+    },
+    "mathlib": {
+      "repo": "https://github.com/leanprover-community/mathlib4",
+      "commit": "2dc7c52a612156bc7b283c0c429483a9529a5d29",
+      "toolchain": "leanprover/lean4:v4.37.0-rc1",
+      "source_root": "Mathlib",
+      "cache_steps": [
+        [
+          "lake",
+          "exe",
+          "cache",
+          "get"
+        ]
+      ],
+      "pinned_because": "Scan target for task b-scan-mathlib-computability (master on 2026-11-28). Used by library-scan tasks only."
+    },
+    "formal-conjectures": {
+      "repo": "https://github.com/google-deepmind/formal-conjectures",
+      "commit": "f606af160664c5a10952e9a957b100a1cd45bbeb",
+      "toolchain": "leanprover/lean4:v4.33.1",
+      "source_root": "FormalConjectures",
+      "cache_steps": [],
+      "pinned_because": "Statements read by statement-review tasks (main on 2026-11-28). Read only; nothing is built or run from it."
+    },
+    "pequalnp-proofs": {
+      "repo": "https://github.com/open-goat/pequalnp-proofs",
+      "commit": "67d4bf5da6b3a9d591cb715420947d09d742cf0f",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source_root": "lean/PEqualNP",
+      "cache_steps": [],
+      "pinned_because": "Statements read by statement-review tasks (main on 2026-11-28). Read only."
+    },
+    "makedotfun-pvsnp": {
+      "repo": "https://github.com/makedotfun/pvsnp",
+      "commit": "30f2aa495513a4fbd3b6da916e25740f1261db5f",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "source_root": "PvsNP",
+      "cache_steps": [],
+      "pinned_because": "Definitions read by statement-review tasks (main on 2026-11-28). Read only."
     }
   }
 }

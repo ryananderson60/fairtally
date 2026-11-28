@@ -12,6 +12,22 @@ than propext, Classical.choice and Quot.sound.
 
 The axiom messages are matched by the line numbers of the appended commands, so a submission
 cannot fake them by printing text.
+
+Lemma tasks (kind "lemma", track D) have a fixed statement file tasks/statements/<task>.lean:
+imports, then CI-owned definitions `Fairtally.Stmt.<x> : Prop`, then the marker line
+`-- fairtally: targets below`, then `theorem Fairtally.D.<x> : Fairtally.Stmt.<x> := by sorry`.
+A submission is one .lean file that starts as an exact copy of the statement file down to the
+marker, including exactly the same imports, with each `sorry` replaced by a proof. It may not use
+`variable`, `include` or `omit` (they could add hypotheses to the check theorem below), and every
+import line must be exactly `import Module.Name`. This script checks that the
+part above the marker is unchanged, then appends, for each `Fairtally.D.<x>` in check_decls,
+
+    theorem _root_.Fairtally.Check.<x> : _root_.Fairtally.Stmt.<x> := _root_.Fairtally.D.<x>
+
+and checks the axioms of `Fairtally.Check.<x>`. Because the imports and the text above the marker
+are identical to the statement file, the statement definitions elaborate exactly as in the
+reviewed file, before any submitted code; with no `variable` in scope, the appended theorem has
+exactly the stated type, so it fails unless the proof does too.
 """
 import argparse
 import glob
@@ -25,6 +41,46 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+STATEMENT_MARKER = "-- fairtally: targets below"
+IMPORT_RE = re.compile(r"^\s*import\s")
+
+
+def statement_prefix(lines):
+    """Non-import lines above the marker, or None if there is no marker line."""
+    if STATEMENT_MARKER not in lines:
+        return None
+    return [ln.rstrip() for ln in lines[:lines.index(STATEMENT_MARKER)] if not IMPORT_RE.match(ln)]
+
+
+def check_lemma_shape(task, files):
+    """Return a list of problems with a lemma submission's shape (empty when fine)."""
+    if len(files) != 1:
+        return ["a lemma submission is exactly one .lean file (found %d)" % len(files)]
+    stmt = open(os.path.join(ROOT, task["statement_file"]), encoding="utf-8").read().replace("\r\n", "\n").splitlines()
+    sub = open(files[0], encoding="utf-8").read().replace("\r\n", "\n").splitlines()
+    want, got = statement_prefix(stmt), statement_prefix(sub)
+    problems = []
+    if want is None:
+        problems.append("statement file has no marker line (maintainer error)")
+    elif got is None:
+        problems.append("submission has no line '%s'; copy the statement file and keep it" % STATEMENT_MARKER)
+    elif got != want:
+        problems.append("the part above '%s' differs from %s; the statement may not change"
+                        % (STATEMENT_MARKER, task["statement_file"]))
+    stmt_imports = [ln.rstrip() for ln in stmt if IMPORT_RE.match(ln)]
+    sub_imports = [ln.rstrip() for ln in sub if IMPORT_RE.match(ln)]
+    for ln in sub_imports:
+        if not re.match(r"^import [\w.]+$", ln):
+            problems.append("import line must be exactly 'import Module.Name': %r" % ln)
+    if sorted(set(sub_imports)) != sorted(set(stmt_imports)):
+        problems.append("a lemma submission must have exactly the statement file's imports %s" % stmt_imports)
+    for i, ln in enumerate(sub, 1):
+        if re.match(r"^\s*(?:variable|include|omit)\b", ln):
+            problems.append("line %d: 'variable', 'include' and 'omit' are not allowed in lemma submissions" % i)
+    for name in task["check_decls"]:
+        if not name.startswith("Fairtally.D."):
+            problems.append("lemma check_decls must be Fairtally.D.<x> (maintainer error): " + name)
+    return problems
 
 
 def imports_of(path):
@@ -65,14 +121,20 @@ def axioms_in(text):
 
 def check(lib_dir, task_id, timeout):
     queue = json.load(open(os.path.join(ROOT, "tasks", "queue.json"), encoding="utf-8"))
-    task = next((t for t in queue["tasks"] if t["id"] == task_id and t["kind"] == "agent"), None)
+    task = next((t for t in queue["tasks"] if t["id"] == task_id and t["kind"] in ("agent", "lemma")), None)
     if not task:
-        print("FAIL unknown agent task " + task_id)
+        print("FAIL unknown agent or lemma task " + task_id)
         return 1
     files = sorted(glob.glob(os.path.join(ROOT, "submissions", task_id, "*.lean")))
     if not files:
         print("FAIL no .lean files in submissions/" + task_id)
         return 1
+    if task["kind"] == "lemma":
+        problems = check_lemma_shape(task, files)
+        for pr in problems:
+            print("FAIL " + pr)
+        if problems:
+            return 1
     # All files of a submission are concatenated in name order into one checked file, so the
     # check_decls can live in any of them. Imports are hoisted to the top.
     imports, bodies = [], []
@@ -85,6 +147,10 @@ def check(lib_dir, task_id, timeout):
     lines = imports + [""] + bodies + [""]
     probe_lines = {}
     for name in task["check_decls"]:
+        if task["kind"] == "lemma":
+            x = name[len("Fairtally.D."):]
+            lines.append("theorem _root_.Fairtally.Check.%s : _root_.Fairtally.Stmt.%s := _root_.Fairtally.D.%s" % (x, x, x))
+            name = "Fairtally.Check." + x
         lines.append("#print axioms " + name)
         probe_lines[len(lines)] = name
     tmp = tempfile.mkdtemp(prefix="fairtally-check-")

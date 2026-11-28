@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "_note": "Task queue. Format is documented in tasks/README.md. Only maintainers edit this file; CI rejects pull requests from others that touch it.",
+  "_note": "Task queue. Format is documented in tasks/README.md. Only maintainers edit this file; CI rejects pull requests from others that touch it. Tracks: A runtime probe, B library scan, C statement review, D foundation lemma (none open yet).",
   "tasks": [
     {
       "id": "cpu-nbp-paths",
@@ -8,7 +8,7 @@
       "batch": "cslib-confirmed",
       "title": "NBP.pathCount on ladder branching programs (cslib-frontier BranchingProgram/Nondeterministic.lean)",
       "status": "confirmed, fix in progress",
-      "status_note": "Measured exponential on one machine (about x2.4 per added node; n = 20 took 40.5 s). A one-pass fix is being prepared for upstream. Runs on more machines make the record stronger and give a before/after baseline for the fix.",
+      "status_note": "Measured exponential on two machines (about x2.4 per added node; n = 20 took 40.5 s on the first and 25.7 s on a clean CI machine). A one-pass fix is in review upstream as cslib-frontier #9030. More machines make the record stronger and give a before/after baseline for the fix.",
       "library": "cslib-frontier",
       "target_def": "NBP.paths / NBP.pathCount",
       "target_file": "CslibFrontier/Computability/BranchingProgram/Nondeterministic.lean",
@@ -18,11 +18,22 @@
         "sha256": "d03e305d2a3bbbcecf72c7d6160c8e542861477822f7621be78b692b9c12ebe4",
         "label": "nbp_pathCount",
         "expr": "(ladderNBP {n}).pathCount fun _ => true",
-        "sizes": [10, 14, 18, 20, 22],
+        "sizes": [
+          10,
+          14,
+          18,
+          20,
+          22
+        ],
         "timeout_s": 120,
         "mem_mb": 8192,
-        "build_modules": ["CslibFrontier.Computability.BranchingProgram.Nondeterministic"]
-      }
+        "build_modules": [
+          "CslibFrontier.Computability.BranchingProgram.Nondeterministic"
+        ]
+      },
+      "track": "A",
+      "claim": "none",
+      "judge": "CI checks the result file (schema, reviewed probe hash, pinned commit). A find counts only after a maintainer reproduces it on a second machine."
     },
     {
       "id": "cpu-rrv-weak-design",
@@ -30,7 +41,7 @@
       "batch": "cslib-confirmed",
       "title": "rrvWeakDesign, documented as explicit and computable (cslib-frontier AffineDisperser/Li/LinearStrongExtractor.lean)",
       "status": "confirmed, fix in progress",
-      "status_note": "Measured on one machine: t = 3 took 172 ms, t = 4 took 23.8 s, t = 5 timed out at 120 s. A one-pass rewrite is planned. More machines and a before/after baseline are useful.",
+      "status_note": "Measured on two machines: t = 4 took 23.8 s on the first and 13.4 s on a clean CI machine; t = 5 timed out at 120 s on both. A one-pass rewrite is planned, not started. More machines and a before/after baseline are useful.",
       "library": "cslib-frontier",
       "target_def": "rrvWeakDesign (via rrvFunctions, rrvBuildPrefix)",
       "target_file": "CslibFrontier/Foundations/Combinatorics/AffineDisperser/Li/LinearStrongExtractor.lean",
@@ -40,14 +51,22 @@
         "sha256": "4db426c84e19dfc67e3444dda7d1e4d5553d833fc7e9e2eace01a6aeb1bea803",
         "label": "rrvWeakDesign",
         "expr": "rrvSum {n} 3",
-        "sizes": [2, 3, 4, 5],
+        "sizes": [
+          2,
+          3,
+          4,
+          5
+        ],
         "timeout_s": 120,
         "mem_mb": 8192,
         "build_modules": [
           "CslibFrontier.Foundations.Combinatorics.AffineDisperser.Li.LinearStrongExtractor",
           "CslibFrontier.MachineLearning.UniformLearning.AdaptiveCircuit"
         ]
-      }
+      },
+      "track": "A",
+      "claim": "none",
+      "judge": "CI checks the result file (schema, reviewed probe hash, pinned commit). A find counts only after a maintainer reproduces it on a second machine."
     },
     {
       "id": "cpu-nbp-decide",
@@ -65,11 +84,22 @@
         "sha256": "d03e305d2a3bbbcecf72c7d6160c8e542861477822f7621be78b692b9c12ebe4",
         "label": "nbp_decideAccepts",
         "expr": "decide ((ladderNBP {n}).Accepts fun _ => true)",
-        "sizes": [10, 14, 18, 20, 22],
+        "sizes": [
+          10,
+          14,
+          18,
+          20,
+          22
+        ],
         "timeout_s": 120,
         "mem_mb": 8192,
-        "build_modules": ["CslibFrontier.Computability.BranchingProgram.Nondeterministic"]
-      }
+        "build_modules": [
+          "CslibFrontier.Computability.BranchingProgram.Nondeterministic"
+        ]
+      },
+      "track": "A",
+      "claim": "none",
+      "judge": "CI checks the result file (schema, reviewed probe hash, pinned commit). A find counts only after a maintainer reproduces it on a second machine."
     },
     {
       "id": "cpu-answers-up-to",
@@ -87,14 +117,23 @@
         "sha256": "4db426c84e19dfc67e3444dda7d1e4d5553d833fc7e9e2eace01a6aeb1bea803",
         "label": "answersUpTo",
         "expr": "answersAll {n}",
-        "sizes": [4, 8, 9, 10, 11],
+        "sizes": [
+          4,
+          8,
+          9,
+          10,
+          11
+        ],
         "timeout_s": 120,
         "mem_mb": 8192,
         "build_modules": [
           "CslibFrontier.Foundations.Combinatorics.AffineDisperser.Li.LinearStrongExtractor",
           "CslibFrontier.MachineLearning.UniformLearning.AdaptiveCircuit"
         ]
-      }
+      },
+      "track": "A",
+      "claim": "none",
+      "judge": "CI checks the result file (schema, reviewed probe hash, pinned commit). A find counts only after a maintainer reproduces it on a second machine."
     },
     {
       "id": "cpu-static-scan",
@@ -105,10 +144,15 @@
       "status_note": "Runs runner/scan.py (Python, no Lean) on the pinned checkout and records the top-scoring definitions. Useful as a smoke test of a new machine and to spot rows that changed after a pin bump. About 1,000 flagged rows were not screened by hand.",
       "library": "cslib-frontier",
       "scan": {
-        "args": ["--dag"],
+        "args": [
+          "--dag"
+        ],
         "top": 50,
         "timeout_s": 600
-      }
+      },
+      "track": "A",
+      "claim": "none",
+      "judge": "CI checks the result file (schema, reviewed probe hash, pinned commit). A find counts only after a maintainer reproduces it on a second machine."
     },
     {
       "id": "agent-m4-arg-literal-codes",
@@ -133,7 +177,10 @@
         "A person checks the statements match the layout above, and the reuse checklist in CONTRIBUTING.md"
       ],
       "upstream_plan": "Batched into PR B of the Milestone 4 plan by a maintainer, credited to the author.",
-      "estimate": "about 60 to 120 lines"
+      "estimate": "about 60 to 120 lines",
+      "track": "maintainer",
+      "claim": "none",
+      "judge": "Maintainer work, not open to outside contributors."
     },
     {
       "id": "agent-m4-affine-parity",
@@ -156,7 +203,10 @@
         "A person checks both statements"
       ],
       "upstream_plan": "Batched into PR B by a maintainer, credited to the author.",
-      "estimate": "about 40 to 100 lines"
+      "estimate": "about 40 to 100 lines",
+      "track": "maintainer",
+      "claim": "none",
+      "judge": "Maintainer work, not open to outside contributors."
     },
     {
       "id": "agent-m4-eqn-row-word",
@@ -181,7 +231,10 @@
         "A person checks the statements"
       ],
       "upstream_plan": "Batched into PR B by a maintainer, credited to the author.",
-      "estimate": "about 60 to 150 lines"
+      "estimate": "about 60 to 150 lines",
+      "track": "maintainer",
+      "claim": "none",
+      "judge": "Maintainer work, not open to outside contributors."
     },
     {
       "id": "agent-m4-find-scan",
@@ -203,7 +256,367 @@
         "A person checks the statements and that the loop shape is one a Word-RAM program can follow step by step"
       ],
       "upstream_plan": "Batched into PR B by a maintainer, credited to the author.",
-      "estimate": "about 80 to 200 lines"
+      "estimate": "about 80 to 200 lines",
+      "track": "maintainer",
+      "claim": "none",
+      "judge": "Maintainer work, not open to outside contributors."
+    },
+    {
+      "id": "b-scan-cslib",
+      "kind": "library-scan",
+      "track": "B",
+      "batch": "library-scan",
+      "claim": "issue",
+      "title": "Scan leanprover/cslib (the upstream CSLib, not cslib-frontier) for exponential-time executable definitions",
+      "status": "open, beta",
+      "status_note": "A maintainer ran the static pass once on 2026-11-28 (84 flagged rows). The top row, Cslib.Circuits.Program.eval, was probed by a maintainer during a dry run and is held for maintainer follow-up: probe other rows. No other row has been probed.",
+      "library": "cslib",
+      "scan_target": {
+        "src": [
+          "Cslib"
+        ],
+        "probe_timeout_s": 120,
+        "probe_mem_mb": 8192,
+        "build_note": "Builds against Mathlib: lake exe cache get downloads several GB. Ask your human first."
+      },
+      "judge": "A candidate counts only when a second run reproduces the growth: a maintainer, or another volunteer, reruns the probe from your report at the same commit. CI checks only the report location and required fields.",
+      "credit": "An accepted report counts on the board. Bug Hunter ribbon when a reproduced slowdown is fixed or acknowledged upstream (RIBBONS.md). A maintainer, not you, contacts the library."
+    },
+    {
+      "id": "b-scan-batteries",
+      "kind": "library-scan",
+      "track": "B",
+      "batch": "library-scan",
+      "claim": "issue",
+      "title": "Scan Batteries for exponential-time executable definitions",
+      "status": "open, beta",
+      "status_note": "Batteries is executable library code with no Mathlib dependency. A maintainer ran the static pass once on 2026-11-28 (79 flagged rows, none probed). Most rows are expected to be false positives.",
+      "library": "batteries",
+      "scan_target": {
+        "src": [
+          "Batteries"
+        ],
+        "probe_timeout_s": 120,
+        "probe_mem_mb": 8192,
+        "build_note": "No Mathlib; building the needed modules takes minutes and well under 1 GB."
+      },
+      "judge": "A candidate counts only when a second run reproduces the growth: a maintainer, or another volunteer, reruns the probe from your report at the same commit. CI checks only the report location and required fields.",
+      "credit": "An accepted report counts on the board. Bug Hunter ribbon when a reproduced slowdown is fixed or acknowledged upstream (RIBBONS.md). A maintainer, not you, contacts the library."
+    },
+    {
+      "id": "b-scan-mathlib-computability",
+      "kind": "library-scan",
+      "track": "B",
+      "batch": "library-scan",
+      "claim": "issue",
+      "title": "Scan Mathlib/Computability for exponential-time executable definitions",
+      "status": "open, beta",
+      "status_note": "A maintainer ran the static pass once on 2026-11-28 (33 flagged rows, none probed). The top rows are interpreters (Code.eval, evaln), where deep recursion is expected; say so if that is all you find.",
+      "library": "mathlib",
+      "scan_target": {
+        "src": [
+          "Mathlib/Computability"
+        ],
+        "probe_timeout_s": 120,
+        "probe_mem_mb": 8192,
+        "build_note": "Needs the Mathlib cache: lake exe cache get downloads about 5 GB. Ask your human first."
+      },
+      "judge": "A candidate counts only when a second run reproduces the growth: a maintainer, or another volunteer, reruns the probe from your report at the same commit. CI checks only the report location and required fields.",
+      "credit": "An accepted report counts on the board. Bug Hunter ribbon when a reproduced slowdown is fixed or acknowledged upstream (RIBBONS.md). A maintainer, not you, contacts the library."
+    },
+    {
+      "id": "c-fc-np-ne-conp",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review formal-conjectures' NP vs coNP statement (ComplexityTheory.NP_ne_coNP and coNP)",
+      "status": "open, beta",
+      "status_note": "Not yet reviewed by anyone here. NP itself was reviewed once by the maintainer (likely faithful); coNP, the complement on List Bool -> Bool and the statement were not.",
+      "library": "formal-conjectures",
+      "review": {
+        "decls": [
+          "ComplexityTheory.NP_ne_coNP",
+          "ComplexityTheory.coNP"
+        ],
+        "files": [
+          {
+            "path": "FormalConjectures/Millennium/PvsNP.lean",
+            "lines": "47-53"
+          },
+          {
+            "path": "FormalConjecturesForMathlib/Computability/Complexity.lean",
+            "lines": "84-103"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ]
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-fc-p-eq-bpp",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review formal-conjectures' P = BPP statement (ComplexityTheory.P_eq_BPP and BPP)",
+      "status": "open, beta",
+      "status_note": "Not yet reviewed by anyone here. Check the random-string length, the 2/3 threshold, the counting over Fin (p n) -> Bool and the encoding of (x, r).",
+      "library": "formal-conjectures",
+      "review": {
+        "decls": [
+          "ComplexityTheory.P_eq_BPP",
+          "ComplexityTheory.BPP"
+        ],
+        "files": [
+          {
+            "path": "FormalConjectures/Millennium/PvsNP.lean",
+            "lines": "55-61"
+          },
+          {
+            "path": "FormalConjecturesForMathlib/Computability/Complexity.lean",
+            "lines": "105-119"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ]
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-fc-p-ne-np-second",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Second review of formal-conjectures' P vs NP statement (ComplexityTheory.P_ne_NP, P, NP, IsPolyTime)",
+      "status": "open, beta",
+      "status_note": "Reviewed once by the Fairtally maintainer on 2026-11-27 (verdict: likely faithful, concerns low). An independent second review is wanted, including the 3x list encoding.",
+      "library": "formal-conjectures",
+      "review": {
+        "decls": [
+          "ComplexityTheory.P_ne_NP",
+          "ComplexityTheory.P",
+          "ComplexityTheory.NP",
+          "ComplexityTheory.IsPolyTime"
+        ],
+        "files": [
+          {
+            "path": "FormalConjectures/Millennium/PvsNP.lean",
+            "lines": "38-45"
+          },
+          {
+            "path": "FormalConjecturesForMathlib/Computability/Complexity.lean",
+            "lines": "48-96"
+          },
+          {
+            "path": "FormalConjecturesForMathlib/Computability/BitstringEncoding.lean",
+            "lines": "52-199"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ],
+        "prior_review": "Maintainer audit 2026-11-27 at formal-conjectures 9097e2f: likely faithful; low concerns (thin non-triviality evidence, encoding docstring)."
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-pequalnp-exp-nexp",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review pequalnp-proofs' coNP, EXP and NEXP definitions",
+      "status": "open, beta",
+      "status_note": "Not yet reviewed by anyone here. Check the 2 ^ (n ^ k) + k bound against the textbook EXP and the witness bound in NEXP.",
+      "library": "pequalnp-proofs",
+      "review": {
+        "decls": [
+          "PEqualNP.Library.coNP",
+          "PEqualNP.Library.EXP",
+          "PEqualNP.Library.NEXP"
+        ],
+        "files": [
+          {
+            "path": "lean/PEqualNP/Defs/Classes.lean",
+            "lines": "1-39"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ]
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-pequalnp-reductions",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review pequalnp-proofs' DTIME, Karp reductions, NP-hard and NP-complete (second review of P and NP)",
+      "status": "open, beta",
+      "status_note": "P and NP were reviewed once by the Fairtally maintainer (faithful); DTIME and the reduction definitions were not.",
+      "library": "pequalnp-proofs",
+      "review": {
+        "decls": [
+          "PEqualNP.Library.DTIME",
+          "PEqualNP.Library.P",
+          "PEqualNP.Library.NP",
+          "PEqualNP.Library.PolyTimeReducible",
+          "PEqualNP.Library.NPHard",
+          "PEqualNP.Library.NPComplete"
+        ],
+        "files": [
+          {
+            "path": "lean/PEqualNP/Defs/Base.lean",
+            "lines": "1-82"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ],
+        "prior_review": "Maintainer audit 2026-11-27 at pequalnp-proofs 05af733: P and NP faithful; no frozen top-level target."
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-makefun-singletape",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review make.fun's single-tape machine model (PvsNP/Defs/SingleTape.lean)",
+      "status": "open, beta",
+      "status_note": "The project's own AUDIT.md says its definitions are not yet human-audited. A custom machine model is where degenerate definitions hide: check the step function, halting, output reading and time counting. Some declarations sit in the nested namespace PvsNP.SingleTape.Machine; confirm each full name in the file.",
+      "library": "makedotfun-pvsnp",
+      "review": {
+        "decls": [
+          "PvsNP.SingleTape.Machine",
+          "PvsNP.SingleTape.step",
+          "PvsNP.SingleTape.init",
+          "PvsNP.SingleTape.Shows",
+          "PvsNP.SingleTape.OutputsInTime",
+          "PvsNP.SingleTape.PolyTimeComputable",
+          "PvsNP.SingleTape.P",
+          "PvsNP.SingleTape.NP",
+          "PvsNP.SingleTape.coNP"
+        ],
+        "files": [
+          {
+            "path": "PvsNP/Defs/SingleTape.lean",
+            "lines": "1-164"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ]
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-makefun-classes",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review make.fun's encodings, P, NP, coNP and Karp reductions (PvsNP/Defs)",
+      "status": "open, beta",
+      "status_note": "Not yet reviewed by anyone here; the project's AUDIT.md lists these as not yet human-audited. Compare each definition with the sentence AUDIT.md gives for it.",
+      "library": "makedotfun-pvsnp",
+      "review": {
+        "decls": [
+          "PvsNP.encodeString",
+          "PvsNP.encodePair",
+          "PvsNP.encodeAnswer",
+          "PvsNP.PolyTimeComputable",
+          "PvsNP.P",
+          "PvsNP.NP",
+          "PvsNP.coNP",
+          "PvsNP.KarpReducible",
+          "PvsNP.NPHard",
+          "PvsNP.NPComplete"
+        ],
+        "files": [
+          {
+            "path": "PvsNP/Defs/Machine.lean",
+            "lines": "1-45"
+          },
+          {
+            "path": "PvsNP/Defs/Encoding.lean",
+            "lines": "1-39"
+          },
+          {
+            "path": "PvsNP/Defs/Classes.lean",
+            "lines": "1-69"
+          },
+          {
+            "path": "PvsNP/Defs/Reductions.lean",
+            "lines": "1-39"
+          },
+          {
+            "path": "AUDIT.md",
+            "lines": "1-200"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ]
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
+    },
+    {
+      "id": "c-cslib-frontier-p-np",
+      "kind": "statement-review",
+      "track": "C",
+      "batch": "statement-review",
+      "claim": "issue",
+      "title": "Review cslib-frontier's P, NP and coNP (exact-length certificates, explicit encodings)",
+      "status": "open, beta",
+      "status_note": "Only compared, not reviewed, by the Fairtally maintainer: NP uses certificates of exactly p(|enc a|) bits where the other projects use at most. Check that this and the encoding parameter enc do not change the class.",
+      "library": "cslib-frontier",
+      "review": {
+        "decls": [
+          "Cslib.Complexity.P",
+          "Cslib.Complexity.IsVerifier",
+          "Cslib.Complexity.NP",
+          "Cslib.Complexity.coNP"
+        ],
+        "files": [
+          {
+            "path": "CslibFrontier/Computability/Complexity/Classes/P.lean",
+            "lines": "1-110"
+          },
+          {
+            "path": "CslibFrontier/Computability/Complexity/Classes/NP.lean",
+            "lines": "1-140"
+          }
+        ],
+        "sources": [
+          "S. Arora and B. Barak, Computational Complexity: A Modern Approach (2009)",
+          "M. Sipser, Introduction to the Theory of Computation, 3rd ed."
+        ]
+      },
+      "judge": "Human review by a Fairtally maintainer, not automatic. CI checks only that the file is in the right place and has the required fields. A verdict of \"misformalized\" is re-checked by a second reviewer before it counts.",
+      "credit": "An accepted review counts on the board as a review. A Reviewer ribbon follows when it changes an outcome (a confirmed misformalization, or a correction to an earlier review). Findings stay in this repo; a maintainer decides whether and how to tell the upstream project."
     }
   ]
 }
