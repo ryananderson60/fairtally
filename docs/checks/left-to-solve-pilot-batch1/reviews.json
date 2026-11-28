@@ -1,0 +1,328 @@
+[
+  {
+    "id": "wpc-schur-number-6",
+    "verdict": "flagged",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wpc-schur-number-6.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wpc-schur-number-6.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/25337",
+      "https://en.wikipedia.org/wiki/Schur%27s_theorem"
+    ],
+    "note": "The catalogue problem is 'Determine S(6)' (known bounds 537 <= S(6) <= 1836 in the catalogue's convention, largest sum-free n with S(5) = 160; the Lean file and Wikipedia use the other convention, one higher). The formal statement main is only 'there exists S > 0 such that every 6-colouring of {1..S} has a monochromatic x + y = z', and its own docstring says so (\"This is exactly the source's guarantee that the Schur number `S(6)` is well-defined.\"). That is Schur's 1916 theorem, not the value of S(6). The proof is the classical induction on the number of colours. The statement file defines schurNumber but main never uses it. The open question is untouched."
+  },
+  {
+    "id": "opg-3-accessibility-of-fibonacci-numbers",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-3-accessibility-of-fibonacci-numbers.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-3-accessibility-of-fibonacci-numbers.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28927",
+      "https://www.openproblemgarden.org/op/3_accessibility_of_fibonacci_numbers",
+      "https://arxiv.org/abs/2609.33744",
+      "https://arxiv.org/abs/2211.05167"
+    ],
+    "note": "Statement is faithful (3-colourings of the positive integers, differences in {1,2,3,5,8,...}, every k >= 2), and the disproof gives a 3-colouring with no monochromatic 20-term Fibonacci diffsequence. But the question was already settled: W. J. Wesley, 'The Fibonacci numbers are not 3-accessible', arXiv:2609.33744, submitted 27 Sep 2026 ('resolving an open problem of Landman and Robertson from 2007'). PR 28927 was merged 28 Nov 2026. The proof file does not cite the paper, but it uses Wesley's construction (constants 184 + 8 phi, modulus 232)."
+  },
+  {
+    "id": "opg-blatter-specker-theorem-for-ternary-relations",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-blatter-specker-theorem-for-ternary-relations.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-blatter-specker-theorem-for-ternary-relations.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/15611",
+      "https://www.openproblemgarden.org/op/blatter_specker_theorem_for_ternary_relations",
+      "https://arxiv.org/abs/2206.12135"
+    ],
+    "note": "Statement is a reasonable encoding (MSO over one ternary relation, counting labelled structures, ultimate periodicity mod m), and the disproof uses m = 2. The proof file opens with 'The iterated matching construction of Fischer and Makowsky, arXiv:2206.12135'. That 2022 paper states: 'The Specker-Blatter Theorem does not hold already for C with one ternary relation definable in First Order Logic. This was left open since 1983.' So the Garden entry (posted 2012) has been settled in the literature since 2022."
+  },
+  {
+    "id": "opg-decomposition-of-completions-of-reloids",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-decomposition-of-completions-of-reloids.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-decomposition-of-completions-of-reloids.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/29103",
+      "https://www.openproblemgarden.org/op/decomposition_of_completions_of_reloids",
+      "https://math.portonvictor.org/binaries/volume-1.pdf",
+      "https://math.portonvictor.org/binaries/volume-1-texmacs.pdf"
+    ],
+    "note": "The statement copies the five clauses of the Garden page (Porton's Conjecture 1081 in the current book) as one conjunction, and the disproof refutes only clause 1, 'Compl(g o f) = (Compl g) o f if f is co-complete', with f the full principal reloid from a point to N and g the cofinite reloid from N to a point. That clause fails for a principal f and equally for funcoids, so it is a slip in the source, not the intended conjecture: the Garden page says the conjecture copies 'a proven fact' for funcoids, but the funcoid result in the current book (Proposition 993) reads 'CoCompl(g o f) = (CoCompl g) o f if f is co-complete' and 'Compl(f o g) = f o Compl g if f is complete', and the older TeXmacs edition marks that proposition 'Errors in this theorem, corrected in the LyX version'. The reloid conjecture still carries the uncorrected Compl/CoCompl pairing. Clauses 3, 4, 5 (the Garden page calls the entry 'three separate problems') and the corrected form of clauses 1 and 2 are not addressed. Lean proof is valid for what is written."
+  },
+  {
+    "id": "opg-forcing-a-2-regular-minor",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-forcing-a-2-regular-minor.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-forcing-a-2-regular-minor.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28823",
+      "https://www.openproblemgarden.org/op/forcing_a_2_regular_minor",
+      "https://arxiv.org/abs/1509.01185"
+    ],
+    "note": "Statement is faithful (finite simple nonempty G, average degree 2|E|/|V| >= (4/3)t - 2, every 2-regular H on t vertices is a minor, standard branch-set minor). The proof file says 'Density splitting follows Csoka, Lo, Norin, Wu and Yepremyan, The extremal function for disconnected minors, Theorems 1 and 7, arXiv:1509.01185'. That paper (2015, JCTB 2017) proves c(H) <= (|V(H)| + comp(H))/2 - 1 for unions of cycles, 'verifying conjectures of Reed and Wood, and Harvey and Wood'. The Garden page itself lists it under 'recent progress'. A formalization of a published theorem."
+  },
+  {
+    "id": "opg-generalized-path-connectedness-in-proximity-spaces",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-generalized-path-connectedness-in-proximity-spaces.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-generalized-path-connectedness-in-proximity-spaces.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/14234",
+      "https://www.openproblemgarden.org/op/generalized_path_connectedness_in_proximity_spaces",
+      "https://math.portonvictor.org/binaries/volume-1.pdf",
+      "https://math.portonvictor.org/binaries/volume-1-texmacs.pdf"
+    ],
+    "note": "Definition mismatch that the disproof depends on. The source defines connectedness by: for all nonempty X, Y with X u Y = A, X [mu] Y (Garden page; book Definition 11.24 and Proposition 11.25 of the TeXmacs edition, Conjecture 1230, Definition 843, Proposition 1221 and Theorem 1213 in the current one). Since X and Y are interchangeable there, both X [mu] Y and Y [mu] X are required. The formal ConnectedRegarding instead asks only 'mu.rel X Y OR mu.rel Y X' (and only for disjoint X, Y). The counterexample is the one-directional funcoid on Bool (X related to Y iff false in X and true in Y) with U = univ. Under the source definition, X = {true}, Y = {false} gives {true} [mu] {false} = False, so U is not connected, both sides of the conjectured equivalence are false, and nothing is refuted. The Lean proof is valid only for the weakened definition."
+  },
+  {
+    "id": "opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/13931",
+      "https://www.openproblemgarden.org/op/infinite_distributivity_of_meet_over_join_for_a_principal_funcoid",
+      "https://math.portonvictor.org/binaries/volume-1.pdf",
+      "https://math.portonvictor.org/binaries/volume-1-texmacs.pdf"
+    ],
+    "note": "Statement is faithful: funcoids as relations on sets (Porton's characterisation), join = union of relations, meet = join of common lower bounds, principal funcoid of a relation, claim f meet (join S) = join {f meet g : g in S}. Disproof: f = identity on N, S = all off-diagonal point funcoids. join S is the principal funcoid of the off-diagonal relation, its meet with the identity is nonzero (it contains 'X and Y share infinitely many points'), while every f meet g is zero. Known: the counterexample is already in Porton's own book. In the proof of Example 1349 (current edition; TeXmacs Example 14.14) the join of all c with c meet 1 = 0 has a nonzero meet with 1, which is a failure of the conjectured identity for a principal f. Porton did not state the conclusion, but the counterexample is published. This matches your own review's verdict."
+  },
+  {
+    "id": "opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/23315",
+      "https://www.openproblemgarden.org/op/large_acyclic_induced_subdigraph_in_a_planar_oriented_graph",
+      "https://arxiv.org/abs/1504.06726"
+    ],
+    "note": "Statement is faithful (oriented, planar via a plane drawing of the underlying graph, acyclic induced set X with 3|V| <= 5|X|). The proof file says it uses 'the 7-vertex oriented planar graph D3 from Knauer, Valicov and Wenger, Planar digraphs without large acyclic sets (arXiv:1504.06726)'. That 2015 note states: 'This disproves a conjecture of Harutyunyan'. Known since 2015; the Lean proof is a finite check of that 7-vertex example (largest acyclic set 4 < 21/5)."
+  },
+  {
+    "id": "opg-outward-reloid-of-composition-vs-composition-of-outward-reloids",
+    "verdict": "confirmed",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-outward-reloid-of-composition-vs-composition-of-outward-reloids.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-outward-reloid-of-composition-vs-composition-of-outward-reloids.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/14753",
+      "https://www.openproblemgarden.org/op/outward_reloid_of_composition_vs_composition_of_outward_reloids",
+      "https://math.portonvictor.org/binaries/volume-1.pdf",
+      "https://www.scilag.net/problem/P-181201.3"
+    ],
+    "note": "Statement is faithful: funcoids as set relations, funcoid composition X [g o f] Z iff for all Y, X [f] Y^c or Y [g] Z (unfolds Porton's definition), reloids as filters on the product with Porton's order = Mathlib's <=, reloid composition generated by relational composites, (RLD)out f = filter generated by up f, and the conjectured direction (RLD)out g o (RLD)out f <= (RLD)out(g o f) matches the Garden page and Conjecture 1355. Disproof: f = cofinite x {pt} from N to a point, g = {pt} x cofinite back to N. Then g o f relates exactly pairs of infinite sets, and its (RLD)out contains the off-diagonal relation (independent check: it also contains {x < z} and {x > z}, so it is the zero reloid), while (RLD)out g o (RLD)out f lies above cofinite x cofinite, which is nonzero and does not contain the off-diagonal. We checked each definition against the book by hand. No prior solution found: the Garden page (2016) has no comments, scilag lists no solution, and the current book (file dated 27 Nov 2026) still lists Conjecture 1355 as open, next to Example 1354 which only settles the equality version. A short explicit counterexample, marked routine in the site's sense. Caveat: the book already shows (RLD)out(A x_FCD B) can be strictly below A x_RLD B (Proposition 1157, Examples 1366 and 1367); this disproof is that fact factored through a one-point set. We found no prior statement of the refutation itself, but you may judge it known by the same standard as Conjecture 953."
+  },
+  {
+    "id": "Erdos552.erdos_552.parts.i",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos552.erdos_552.parts.i.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/29175",
+      "https://www.erdosproblems.com/552",
+      "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/552.lean"
+    ],
+    "note": "Tautological answer. The problem is 'Determine R(C4, S_n)' (the $100 prize is attached to the problem's second question; only n + sqrt(n) - 6 n^(11/40) <= R <= n + ceil(sqrt n) + 1 is known). Upstream leaves erdos_552.parts.i.answer as a placeholder to be supplied. The submission defines OMA.answer n as a search for the least N <= 2n + 2 such that every graph on N vertices contains a 4-cycle or has a vertex with n non-neighbours, i.e. the definition of the Ramsey number restated as a finite search, and then proves graphRamsey = OMA.answer. No formula, bound or asymptotic is obtained. This is the same situation the site already flagged for Erdos691 (answer satisfied by a restatement). The open problem is not solved."
+  },
+  {
+    "id": "arxiv-2012.00808",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2012.00808.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2012.00808.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/27954",
+      "https://arxiv.org/abs/2012.00808",
+      "https://arxiv.org/abs/0906.1238",
+      "https://arxiv.org/abs/2309.07089",
+      "https://arxiv.org/abs/2412.21021"
+    ],
+    "note": "Statement is faithful (k-token graph, algebraic connectivity as the minimum Rayleigh quotient on mean-zero unit vectors, 1 <= k <= n - 1). The conjecture of Dalfo et al. (Dec 2020) follows from Aldous' spectral gap conjecture, proved by Caputo, Liggett and Richthammer in 2010 (arXiv:0906.1238). The same group later says so: arXiv:2309.07089 'It is a known result that the algebraic connectivity of F_k(G) equals the algebraic connectivity of G', arXiv:2412.21021 'Using the theory of Markov chains of random walks and the interchange process, it was proved that the algebraic connectivities of G and F_k(G) coincide'. The Lean proof follows that route (it contains 'Cesi's Quartic Octopus Inequality' and an electric-network reduction) without citing it. A substantial formalization of a known theorem."
+  },
+  {
+    "id": "arxiv-2111.11820",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2111.11820.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2111.11820.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/27993",
+      "https://arxiv.org/abs/2111.11820",
+      "https://arxiv.org/abs/2209.13776"
+    ],
+    "note": "Statement is a fair reading (for all large n, the fan K1 join P_(n-1) has maximum spread among outerplanar graphs, outerplanar = no K4 or K2,3 minor), and the disproof uses K1 join (P_(6k^2) + (3k^2 - 1) K1) on 9k^2 vertices. Already settled: Li, Linz, Lu and Wang, arXiv:2209.13776 (Sep 2022): 'we disprove this conjecture by showing that the extremal graph is the graph obtained by joining a vertex to a path on ceil((2n-1)/3) vertices and floor((n-2)/3) isolated vertices'. The Lean counterexample is that same family (path on 2n/3 of the vertices). The proof file does not cite it."
+  },
+  {
+    "id": "arxiv-2302.08394",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2302.08394.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2302.08394.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/16507",
+      "https://arxiv.org/abs/2302.08394"
+    ],
+    "note": "Not the open question. The catalogue sentence is 'For A, we provide counterexamples showing that it is not complete, although that question remains open for the trivariate invariant M'. The open question is completeness of M. The formal main states that A is not complete, which the paper itself proves (Remark 16), and the statement file says so: 'main is the result that the abstract announces ... nothing about M is asserted here'. The proof checks the paper's two nine-vertex trees. Faithful to what it says it states, but it is a result already proved in the source, about a different invariant. Label: known rather than flagged, because the formal statement is the paper's own published result (not the open question), consistent with your ruling on its twin entry."
+  },
+  {
+    "id": "arxiv-2311.12318",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2311.12318.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2311.12318.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/15717",
+      "https://arxiv.org/abs/2311.12318"
+    ],
+    "note": "Not the open question. The paper's conjecture is that every d-cube-free subset of Z_N has size less than (d-1)N/d when d divides N. The formal main is the d = 3 case (upper bound 2N/3 for 3-cube-free subsets of Z_N, and tightness when 3 | N), which the paper proves (Theorems 2.1 and 3.1). The statement file says so: 'main is the result that the abstract announces as proved ... that conjecture is not asserted here'. A special case already proved in the source; the conjecture for general d is untouched. Label: known rather than flagged, because the formal statement is the paper's own published result (not the open question), consistent with your ruling on its twin entry."
+  },
+  {
+    "id": "arxiv-2507.08483",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2507.08483.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2507.08483.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28067",
+      "https://arxiv.org/abs/2507.08483"
+    ],
+    "note": "The catalogue sentence comes from the abstract of a paper that solves the problem: 'we give a minimal forbidden induced subgraph characterization of word-representable split graphs with an independent set of size 4, which is an open problem posed by Kitaev and Pyatkin'. The formal main is that characterization, and its docstring attributes it: 'Roy-Hariharasubramanian (arXiv:2507.08483, Theorem 3.1), solving the open problem of Kitaev and Pyatkin'. So this is a formalization of the paper's theorem (July 2025). Not checked by us: that the nine encoded graphs T1..T8, D1 equal the paper's figures; that would matter for 'faithful formalization of Theorem 3.1', not for the verdict."
+  },
+  {
+    "id": "arxiv-2512.20878",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2512.20878.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2512.20878.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28018",
+      "https://arxiv.org/abs/2512.20878"
+    ],
+    "note": "The catalogue sentence ('it still remains an open question to determine the total chromatic numbers of C_n(1,3)') is the motivation line of a paper whose abstract continues: 'we ... determine their total chromatic numbers. Our results show that the total chromatic numbers of C_n(1,3) are 6 for n = 7, 8, 12, 13, 17, and 5 for all others'. The formal main is exactly that result for n >= 7. A formalization of the paper's theorem (Dec 2025), not an open problem."
+  },
+  {
+    "id": "arxiv-2603.17029",
+    "verdict": "known",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2603.17029.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2603.17029.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28039",
+      "https://arxiv.org/abs/2603.17029"
+    ],
+    "note": "The catalogue sentence ('It was an open problem whether Neumaier graphs can exist with exactly five eigenvalues') is from the abstract of the paper that answers it: the authors exhibit 1063 Neumaier graphs with parameters (48,14,2;1,4), 'among which 25 have exactly five eigenvalues'. The formal main asserts existence of such a graph and the proof verifies one explicit 48-vertex graph. Settled by the source paper (March 2026)."
+  },
+  {
+    "id": "erdos-415",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/erdos-415.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/erdos-415.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28657",
+      "https://www.erdosproblems.com/415",
+      "https://www.pollack-math.net/MonotonePhi.pdf"
+    ],
+    "note": "Only the first of the three questions of Problem 415 is formalized, in negated form: there is no c > 0 with F(n)/log log log n -> c. The problem page says this was already answered: Pollack, Pomerance and Trevino (2013) show the longest monotone run of phi below n is ~ log log log n / log log log log log log n, and 'Since F(n) <= G(n) trivially, this answers the first question in the negative'. The statement file and the proof file both say the same. The parts of 415 that are still open (which pattern fails first, whether the natural ordering is the most likely) are not formalized. A formalization of a known negative answer."
+  },
+  {
+    "id": "wp-conjecture",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wp-conjecture.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wp-conjecture.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/13600",
+      "https://en.wikipedia.org/wiki/Eternal_dominating_set#Open_questions",
+      "https://arxiv.org/abs/2609.11500",
+      "https://github.com/tadamcz/gamma-theta"
+    ],
+    "note": "Statement is a reasonable encoding of the gamma-theta question (domination number, eternal domination via a closed family of guard configurations, clique cover number). The proof file says: 'The construction is the complement of the 243-vertex ternary Golay graph used by Adamczewski and Klostermeyer, A Counterexample to an Eternal Domination Conjecture (arXiv:2609.11500)'. That paper (10 Sep 2026) states: 'A graph G with 243 vertices is shown having gamma(G) = gamma_infinity(G) < theta(G), disproving the Gamma-Theta conjecture'. A formalization of a published result."
+  },
+  {
+    "id": "wp-woodin",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wp-woodin.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wp-woodin.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/14782",
+      "https://en.wikipedia.org/wiki/List_of_unsolved_problems_in_mathematics#Set_theory",
+      "https://en.wikipedia.org/wiki/W._Hugh_Woodin"
+    ],
+    "note": "Vacuous hypothesis. StronglyCompact kappa requires every kappa-complete filter on every type to extend to a kappa-complete ultrafilter, but 'filter' is Mathlib's Filter, which includes the improper filter (bottom). Bottom is trivially kappa-complete and no ultrafilter lies below it, so no cardinal is strongly compact in this sense and main holds for no reason. The proof (four tactic lines) does exactly this and says so in its header ('The hypothesis StronglyCompact kappa is never satisfied as formalized ... Hence main holds vacuously'). The definition needs 'proper filter' (F.NeBot). Woodin's question is untouched."
+  },
+  {
+    "id": "Erdos332.erdos_332",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos332.erdos_332.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/10136",
+      "https://www.erdosproblems.com/332",
+      "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/332.lean"
+    ],
+    "note": "Open-ended upstream statement ('what conditions on A are sufficient'), with the condition left as a placeholder. The submission supplies 'A has positive upper density' and proves it implies D(A) has bounded gaps. The problem page already records this: 'Prikry, Tijdeman, Stewart, and others ... have shown that a sufficient condition is that A has positive density', and the proof file credits them ('positive upper density is sufficient (Prikry, Stewart, Tijdeman)'). A formalization of the classical sufficient condition, not a new answer."
+  },
+  {
+    "id": "Erdos573.erdos_573",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos573.erdos_573.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/10173",
+      "https://www.erdosproblems.com/573",
+      "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/573.lean",
+      "https://hexagonmath.org/2611.00749v1",
+      "https://github.com/Ghuffy1/erdos-573/tree/75b87c642d5800f5ce45564236ecf065820c9eb1"
+    ],
+    "note": "Upstream statement is the question verbatim (ex(n; {C3, C4}) ~ (n/2)^(3/2)) and this is a disproof. The proof file says: 'The construction is due to Will Howe, Grant Huffman, Jensen Kohlmeyer, and Liam Kruer' and links hexagonmath.org/2611.00749v1, 'A counterexample to the Erdos triangle-four-cycle asymptotic' (v1 dated 20 Nov 2026), which gives graphs on n_q = (1307/659) q^2 - q vertices, q = 659^h, beating the conjectured leading term by a factor about 1.0000452, with its own Lean proof. The constants 1307 and 659 in the submission match the preprint. So it is a port of an external result made public eight days before the merge. erdosproblems.com/573 still shows the problem as open (page last edited 18 Jan 2026, forum posting suspended); we did not review the preprint's mathematics."
+  },
+  {
+    "id": "Erdos944.erdos_944",
+    "verdict": "known",
+    "routine": false,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos944.erdos_944.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/16263",
+      "https://www.erdosproblems.com/944",
+      "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/944.lean",
+      "https://conjectures.io/results/e7afff2c-bb07-4fa8-92b6-67a530aaad70",
+      "https://arxiv.org/abs/2508.08703",
+      "https://github.com/lefttosolve2/open-math-agents/actions/runs/46117825068/job/140895486087"
+    ],
+    "note": "Upstream statement is the question verbatim (for all k >= 4, r >= 1 a k-vertex-critical graph with every critical edge set larger than r). The proof file says: 'Adapted from the Lean proof of Erdos Problem 944 by Liam Kruer and Jensen Kohlmeyer ... The higher-color construction formalizes work of Ema Skottova and Raphael Steiner' and links a conjectures.io result page, which shows the same statement proved and certified on 16 Sep 2026. k >= 5 was already Skottova and Steiner (arXiv:2508.08703). So this is a port of an external proof. Separate observation: the only check run shown on PR 16263 has conclusion CANCELLED (run 46117825068), yet the PR is merged; the file is 468 KB and we did not compile it, so we cannot point to a green check for this file."
+  },
+  {
+    "id": "mo-309993",
+    "verdict": "flagged",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/mo-309993.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/mo-309993.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/28382",
+      "https://mathoverflow.net/questions/309993"
+    ],
+    "note": "The disproof breaks the easy direction with a huge abelian group and does not touch the open question. It takes G = the unit group of C(X) (abelian, so virtually abelian) acting on C(X), an infinite-dimensional simple CG-module, so 'virtually abelian implies all simple modules finite-dimensional' fails. The question asks about the converse (Steinberg: 'I believe it was long ago an open question whether the converse is true'), and it ends 'I am primarily interested in the case of a countable group'. The loophole is already on the page: A. Djament's comments (23 May 2024 and 4 Feb 2026: 'A free abelian group with rank higher than continuum has an infinite-dimensional irreducible complex representation') and Steinberg's reply (23 May 2024: 'I guess I probably want the group to be countable'). For countable groups the forward direction is true and the converse is still open. The formal statement has no countability hypothesis."
+  },
+  {
+    "id": "mo-114101",
+    "verdict": "uncertain",
+    "routine": true,
+    "evidence": [
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/mo-114101.lean",
+      "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/mo-114101.lean",
+      "https://github.com/lefttosolve2/open-math-agents/pull/27214",
+      "https://mathoverflow.net/questions/114101"
+    ],
+    "note": "Statement is faithful (real vectors with |entries| < 1, 1 <= k <= n, M_k = [1 / e_k(1 - x^i o x^j)], claim: some M_k is not positive semidefinite). The witness is m = 256, n = 8, k = 2 with all sign vectors scaled by 1/2; the parity vector gives a negative quadratic form. We recomputed the key sum in exact rational arithmetic: sum over s in {+1,-1}^8 of prod(s) / e_2(1 - s/4) is about -1.79e-7 < 0, which agrees with the Lean lemma row_negative. What we cannot settle is novelty: the asker commented on 28 Oct 2014 \"Unfortunately, this question has seems to have a negative answer (as proved to me very recently by one of the mathematicians with whom I discussed it; will update this question once I get a chance.)\". No proof, witness or reference was ever posted, the question has no answers, and we found no paper. So the negative answer was announced in 2014 but never published. Missing: whether an announced, unpublished answer makes this 'known'. If it does not, this is confirmed."
+  }
+]
