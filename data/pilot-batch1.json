@@ -1,0 +1,147 @@
+{
+  "updated": "2026-11-28",
+  "source": "docs/checks/left-to-solve-pilot-batch1/reviews.json",
+  "readme_url": "https://github.com/ryananderson60/fairtally/tree/main/docs/checks/left-to-solve-pilot-batch1",
+  "reviews_url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/left-to-solve-pilot-batch1/reviews.json",
+  "method_url": "https://github.com/ryananderson60/fairtally/blob/main/docs/method.md",
+  "expected": {
+    "total": 25,
+    "verdicts": {
+      "confirmed": 1,
+      "known": 17,
+      "flagged": 6,
+      "uncertain": 1
+    },
+    "site": {
+      "matched": 16,
+      "adopted": 2,
+      "unreviewed": 7
+    }
+  },
+  "verdicts": [
+    {
+      "key": "known",
+      "label": "already known",
+      "def": "The result was already established, in the literature or in the source paper itself. The Lean proof formalizes a known result; that is not an error, it is just not a new solve. This includes two claims whose formal statement is the source paper's own proved result, not its open question.",
+      "head": "already known",
+      "tile": "already known",
+      "short": "A Lean proof of a result that was already established."
+    },
+    {
+      "key": "flagged",
+      "label": "flagged",
+      "def": "The formal statement misses the open question: a definition mismatch, a vacuous hypothesis, a tautological answer, or only an easy part.",
+      "head": "miss the open question",
+      "tile": "flagged: misses the open question",
+      "short": "The formal statement misses the open question."
+    },
+    {
+      "key": "confirmed",
+      "label": "confirmed",
+      "def": "The formal statement matches the open question and we found no earlier solution.",
+      "head": "looks new",
+      "tile": "confirmed: no earlier solution found",
+      "short": "Statement matches the open question; no earlier solution found."
+    },
+    {
+      "key": "uncertain",
+      "label": "uncertain",
+      "def": "We could not settle the verdict; the note says what is missing.",
+      "head": "unsettled",
+      "tile": "uncertain: unsettled",
+      "short": "We could not settle the verdict; the note says what is missing."
+    }
+  ],
+  "site_states": [
+    {
+      "key": "matched",
+      "label": "matched the site's ruling",
+      "def": "The site's own second review ruled on the claim and our independent verdict was the same.",
+      "short": "The site's second review ruled, and our verdict was the same.",
+      "sentence": "The site's own second review ruled the same way."
+    },
+    {
+      "key": "adopted",
+      "label": "we adopted the site's label",
+      "def": "Our first label differed. We re-checked and adopted the site's label, as the batch README records.",
+      "short": "Our first label differed; we re-checked and took the site's.",
+      "sentence": "We adopted the site's label here."
+    },
+    {
+      "key": "unreviewed",
+      "label": "not yet reviewed by the site",
+      "def": "The site's second review had not ruled on the claim at the commit we compared against.",
+      "short": "No ruling from the site's second review at the compared commit.",
+      "sentence": "The site's second review had not ruled on it at the compared commit."
+    }
+  ],
+  "site_adopted": [
+    "opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid",
+    "arxiv-2311.12318"
+  ],
+  "site_unreviewed": [
+    "opg-blatter-specker-theorem-for-ternary-relations",
+    "opg-generalized-path-connectedness-in-proximity-spaces",
+    "opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph",
+    "opg-outward-reloid-of-composition-vs-composition-of-outward-reloids",
+    "arxiv-2302.08394",
+    "Erdos332.erdos_332",
+    "mo-114101"
+  ],
+  "reasons": {
+    "wpc-schur-number-6": "Proves only that S(6) exists (Schur's 1916 theorem), not its value. The open question is untouched.",
+    "opg-3-accessibility-of-fibonacci-numbers": "Statement is faithful, but the question was already settled by Wesley, arXiv:2609.33744 (27 Sep 2026).",
+    "opg-blatter-specker-theorem-for-ternary-relations": "Settled in the literature since 2022 (Fischer and Makowsky, arXiv:2206.12135), which the proof file itself cites.",
+    "opg-decomposition-of-completions-of-reloids": "Refutes only clause 1 of five, and that clause is a slip in the source, not the intended conjecture.",
+    "opg-forcing-a-2-regular-minor": "A formalization of a published theorem (Csoka, Lo, Norin, Wu and Yepremyan, arXiv:1509.01185).",
+    "opg-generalized-path-connectedness-in-proximity-spaces": "The formal definition of connectedness is weaker than the source's, and the disproof depends on that difference.",
+    "opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid": "Statement is faithful, but the counterexample is already in Porton's own book (proof of Example 1349).",
+    "opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph": "Known since 2015: a finite check of the 7-vertex example of Knauer, Valicov and Wenger (arXiv:1504.06726).",
+    "opg-outward-reloid-of-composition-vs-composition-of-outward-reloids": "Statement is faithful, a short explicit counterexample, and we found no prior solution. The note records one caveat.",
+    "Erdos552.erdos_552.parts.i": "Tautological answer: it restates the definition of the Ramsey number as a finite search. No formula or bound is obtained.",
+    "arxiv-2012.00808": "Follows from Aldous' spectral gap conjecture, proved in 2010 (Caputo, Liggett and Richthammer, arXiv:0906.1238).",
+    "arxiv-2111.11820": "Already disproved by Li, Linz, Lu and Wang (arXiv:2209.13776, Sep 2022); the Lean counterexample is the same family.",
+    "arxiv-2302.08394": "The formal statement is a result the source paper itself proves (Remark 16), not the open question about the invariant M.",
+    "arxiv-2311.12318": "The formal statement is the d = 3 case, which the source paper proves. The conjecture for general d is untouched.",
+    "arxiv-2507.08483": "A formalization of the source paper's own theorem (Theorem 3.1, July 2025).",
+    "arxiv-2512.20878": "A formalization of the source paper's own result (Dec 2025), not an open problem.",
+    "arxiv-2603.17029": "Settled by the source paper (March 2026); the proof verifies one explicit 48-vertex graph.",
+    "erdos-415": "A formalization of a known negative answer (Pollack, Pomerance and Trevino, 2013). The open parts of Problem 415 are not formalized.",
+    "wp-conjecture": "A formalization of a published counterexample (Adamczewski and Klostermeyer, arXiv:2609.11500, Sep 2026).",
+    "wp-woodin": "Vacuous hypothesis: as formalized, no cardinal is strongly compact, so the statement holds for no reason.",
+    "Erdos332.erdos_332": "Formalizes the classical sufficient condition; the problem page already records that positive density suffices.",
+    "Erdos573.erdos_573": "A port of an external preprint made public eight days before the merge. We did not review the preprint's mathematics.",
+    "Erdos944.erdos_944": "A port of an external Lean proof certified on 16 Sep 2026. Separately, the only check run shown on PR 16263 is CANCELLED.",
+    "mo-309993": "Breaks only the easy direction, with a huge abelian group. The open question (the converse, for countable groups) is untouched.",
+    "mo-114101": "Statement is faithful and the key sum, recomputed exactly, agrees with the Lean lemma. Unsettled: whether an answer announced in 2014 but never published makes it known."
+  },
+  "repo": {
+    "name": "lefttosolve2/open-math-agents",
+    "url": "https://github.com/lefttosolve2/open-math-agents",
+    "pin": "e4cb99a2ec7551ff7c6de1505245664dbcb580aa"
+  },
+  "hero": {
+    "kicker": "Left to Solve review pilot, batch 1",
+    "lede": "A free pilot review for Left to Solve. For each claim we compared the formal Lean statement with the open question as posed and searched for earlier solutions.",
+    "context": "All 25 had the status pending on the site when we fetched them: it had not yet ruled whether each was a new solve. \"Already known\" is not an error. It means a Lean proof of a result that someone had already established.",
+    "limits": "Limits: no Lean was compiled for the verdicts; kernel acceptance is taken from the merged pull requests. We compiled 5 of the 25 proofs afterwards. For the largest proof files we read the header, the outline and the final theorem, not every line."
+  },
+  "featured": {
+    "id": "wpc-schur-number-6",
+    "title": "One example: the Schur number S(6)",
+    "ask_label": "The catalogue asks for the value",
+    "ask_quote": "Determine S(6); known bounds are 537 ≤ S(6) ≤ 1836 (lower bound 536 by Fredricksen and Sweet, 2000, raised to 537 in 2026, arXiv:2610.31362).",
+    "ask_source": {
+      "label": "data/extra2.json, row wpc-schur-number-6",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/data/extra2.json"
+    },
+    "got_label": "The Lean statement only says that some S exists",
+    "got_code": "theorem main : ∃ S : ℕ, 0 < S ∧ IsSchur 6 S",
+    "got_doc": "This is exactly the source's guarantee that the Schur number `S(6)` is well-defined.",
+    "got_source": {
+      "label": "statements/wpc-schur-number-6.lean",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wpc-schur-number-6.lean"
+    },
+    "so": "That is Schur's 1916 theorem for 6 colours. The value of S(6), the open question, is untouched."
+  }
+}

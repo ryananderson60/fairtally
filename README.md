@@ -90,6 +90,17 @@ The script deploys committed files only (via `git archive`), adds the Vercel Web
 
 The `gh-pages` branch (GitHub Pages) is kept as a fallback until DNS has moved to Vercel; once it has, publish with the script instead of updating `gh-pages`.
 
+### Generated visual pages
+
+Two pages are rendered from data files by standard-library scripts. Each script rewrites only the block between its markers and has a `--check` mode that fails when the page is stale.
+
+```bash
+python -I tools/build_m4_map.py    # data/m4-map.json -> site/m4.html (Milestone 4 proof map)
+python -I tools/build_pilot.py     # docs/checks/left-to-solve-pilot-batch1/reviews.json + data/pilot-batch1.json -> site/pilot.html
+```
+
+To refresh the proof map after a milestone: edit `data/m4-map.json` (a block's `status`, `bounds`, `links`, and the `updated` date), run the script, and commit the data file and the page together. The script refuses a merged or in-review block without a pull request link, a local block with a link, and a bound on a block that is not proved yet. Shared styles for both pages are in `site/viz.css`.
+
 ## Safety of the CPU runner
 
 - It runs only probe files from `tasks/probes/` in this repository. Each must be tracked by git, unmodified, and match the sha256 in the queue. It never runs code from `submissions/` or `results/`.
