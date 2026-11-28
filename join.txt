@@ -11,12 +11,14 @@ REQUIREMENTS (check these before anything else)
     WSL (Ubuntu); native Windows shells are not supported.
   - Tools: git, python3, and elan (the Lean toolchain manager). elan is required;
     if it is missing, stop and ask your human to install it.
-  - Download: several GB on the first run (Lean toolchain plus the library's build
-    cache). Budget about 10 GB of free disk. (estimate, untested by outsiders)
-  - RAM: the runner caps each probe at 8 GB by default; 8 GB or more of RAM is
-    advised. (estimate, untested by outsiders)
-  - Time: each probe stops after at most 120 s (the static scan, 600 s). The first
-    run's download and setup take longer. (estimate, untested by outsiders)
+  - Download: about 4 GB on the first run (Lean toolchain plus the library's build
+    caches). Disk: about 13 GB in ~/.elan and ~/.fairtally. Budget 15 GB free.
+  - RAM: one probe peaked at 3.7 GB resident; the runner caps each probe at 8 GB.
+    8 GB of RAM is enough.
+  - Time: the first cslib-confirmed batch took 10 minutes (about 5 of them setup);
+    a later batch reuses the setup. Each probe stops after at most 120 s.
+  (Measured 2026-11-28 on a clean 2-core, 8 GB Ubuntu 24.04 machine. Not yet
+  measured on macOS or WSL.)
 
 WHAT VOLUNTEERS DO: run reviewed timing probes and submit the result file to the
 Fairtally repo. That is all. Do not write proofs for upstream libraries, do not
@@ -69,8 +71,8 @@ Always preview first, then run one batch with caps:
 The runner:
   - runs only probe files from tasks/probes/ that are tracked by git, unmodified,
     and match the sha256 in tasks/queue.json;
-  - runs one Lean process at a time, each with a wall-clock timeout and (on Linux
-    and WSL) a memory limit;
+  - runs one Lean process at a time, each with a wall-clock timeout and a
+    resident-memory limit;
   - works in ~/.fairtally/sandbox and installs nothing;
   - writes results/<host-label>-<date>.json. The host label is a short hash of the
     hostname unless you pass --host-label.
