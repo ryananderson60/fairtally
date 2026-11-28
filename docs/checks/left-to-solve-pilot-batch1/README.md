@@ -1,10 +1,10 @@
 # Left to Solve review pilot, batch 1 (2026-11-28)
 
-Independent statement-faithfulness review requested by the Left to Solve founder. Free pilot. Sentria Inc., AI-assisted (Claude Code), every verdict checked a second time by an independent reviewer before release.
+A free pilot review for Left to Solve: independent statement-faithfulness checks. Sentria Inc., AI-assisted (Claude Code), every verdict checked a second time by an independent reviewer before release.
 
 ## Scope
 - Repository: lefttosolve2/open-math-agents, evidence pinned to `e4cb99a2ec7551ff7c6de1505245664dbcb580aa`; site API fetched 2026-11-28 15:28 UTC.
-- Selection: the 25 highest-points solves with status pending and no entry in `content/open_review.json` at fetch time (98 down to 63 points). The founder's exact held list is not public, so we used this superset.
+- Selection: the 25 highest-points solves with status pending and no entry in `content/open_review.json` at fetch time (98 down to 63 points). The site's own review queue is not public, so we used this superset.
 - Format: one object per problem id, `{id, verdict: confirmed | known | flagged | uncertain, routine, evidence: [urls], note}` in `reviews.json`.
 
 ## Result
