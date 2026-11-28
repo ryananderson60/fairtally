@@ -124,7 +124,7 @@
     "kicker": "Left to Solve review pilot, batch 1",
     "lede": "A free pilot review for Left to Solve. For each claim we compared the formal Lean statement with the open question as posed and searched for earlier solutions.",
     "context": "All 25 had the status pending on the site when we fetched them: it had not yet ruled whether each was a new solve. \"Already known\" is not an error. It means a Lean proof of a result that someone had already established.",
-    "limits": "Limits: no Lean was compiled for the verdicts; kernel acceptance is taken from the merged pull requests. We compiled 5 of the 25 proofs afterwards. For the largest proof files we read the header, the outline and the final theorem, not every line."
+    "limits": "Limits: no Lean was compiled for the verdicts; kernel acceptance is taken from the merged pull requests. Afterwards we compiled all 25 proofs against their pinned statements: 5 on two machines, the other 20 on one machine so far. For the largest proof files we read the header, the outline and the final theorem, not every line."
   },
   "featured": {
     "id": "wpc-schur-number-6",
@@ -151,6 +151,32 @@
     "mo-114101",
     "Erdos944.erdos_944"
   ],
+  "compiled_one_machine": [
+    "wpc-schur-number-6",
+    "opg-3-accessibility-of-fibonacci-numbers",
+    "opg-blatter-specker-theorem-for-ternary-relations",
+    "opg-decomposition-of-completions-of-reloids",
+    "opg-forcing-a-2-regular-minor",
+    "opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid",
+    "opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph",
+    "opg-outward-reloid-of-composition-vs-composition-of-outward-reloids",
+    "Erdos552.erdos_552.parts.i",
+    "arxiv-2012.00808",
+    "arxiv-2111.11820",
+    "arxiv-2302.08394",
+    "arxiv-2311.12318",
+    "arxiv-2507.08483",
+    "arxiv-2512.20878",
+    "arxiv-2603.17029",
+    "erdos-415",
+    "wp-conjecture",
+    "Erdos332.erdos_332",
+    "Erdos573.erdos_573"
+  ],
+  "compiled_placeholder": [
+    "Erdos332.erdos_332",
+    "Erdos552.erdos_552.parts.i"
+  ],
   "outlook": {
     "title": "What happens next",
     "cards": [
@@ -158,14 +184,15 @@
         "h": "Happening now",
         "li": [
           "Batch 1 is published: {total} claims, each with a verdict and its evidence.",
-          "We compiled {compiled} of the {total} proofs afterwards, on two machines. The other {rest} are not compiled by us."
+          "Afterwards we compiled all {total} proofs against their pinned statements: {compiled} on two machines with byte-identical check output, the other {one_machine} on one machine so far.",
+          "For {clean} of the {total}, the target theorem uses only the three standard Lean axioms, or fewer. For the other {placeholder}, the axiom report also lists sorryAx, which comes only from an answer placeholder in the upstream problem file, not from the submitted proof."
         ]
       },
       {
         "h": "Next",
         "li": [
+          "Confirm the {one_machine} single-machine compiles of batch 1 on a second machine.",
           "Batch 2: claims further down the site's pending list. Planned, no date.",
-          "Compile more of batch 1.",
           "The {uncertain} uncertain claim stays open until it is settled whether an answer announced in 2014 but never published counts as already known."
         ]
       },

@@ -117,6 +117,18 @@ def load():
             errs.append("compiled: unknown id %s" % i)
     if len(set(x["compiled"])) != len(x["compiled"]):
         errs.append("compiled: duplicate ids")
+    # "compiled" = confirmed on two machines; "compiled_one_machine" = one machine so far;
+    # "compiled_placeholder" = compiled, but the plain axiom report lists the upstream answer placeholder.
+    for k in ("compiled_one_machine", "compiled_placeholder"):
+        for i in x[k]:
+            if i not in ids:
+                errs.append("%s: unknown id %s" % (k, i))
+        if len(set(x[k])) != len(x[k]):
+            errs.append("%s: duplicate ids" % k)
+    if set(x["compiled"]) & set(x["compiled_one_machine"]):
+        errs.append("an id is both in compiled and compiled_one_machine")
+    if not set(x["compiled_placeholder"]) <= set(x["compiled"]) | set(x["compiled_one_machine"]):
+        errs.append("compiled_placeholder: an id is not in a compiled list")
     if set(x["site_adopted"]) & set(x["site_unreviewed"]):
         errs.append("an id is both adopted and unreviewed")
     for g in x["verdicts"] + x["site_states"]:
@@ -333,7 +345,10 @@ def render(claims, x):
     for v in x["verdicts"]:
         o.append('<div class="tile"><b>%d</b><small>%s%s</small></div>' % (vc[v["key"]], sw(v["key"]), e(v["tile"])))
     o.append("</div>")
-    nums = {"total": total, "compiled": len(x["compiled"]), "rest": total - len(x["compiled"]), "uncertain": vc["uncertain"],
+    nums = {"total": total, "compiled": len(x["compiled"]), "rest": total - len(x["compiled"]), "one_machine": len(x["compiled_one_machine"]),
+            "placeholder": len(x["compiled_placeholder"]),
+            "clean": len(x["compiled"]) + len(x["compiled_one_machine"]) - len(x["compiled_placeholder"]),
+            "uncertain": vc["uncertain"],
             "ruled": ruled, "matched": sc["matched"], "adopted": sc["adopted"]}
     o.append(outlook_html(x, nums))
 
