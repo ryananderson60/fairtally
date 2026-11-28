@@ -11,8 +11,15 @@
   },
   "local": {
     "branch": "m4-block2",
-    "head": "abb92af8",
-    "note": "Names and bounds of the proved blocks were read at this commit. The branch has since moved on with the dispatch work in progress. It is a local branch: not pushed, not a pull request, not reviewed upstream."
+    "head": "48e76361",
+    "wip": {
+      "repo": "ryananderson60/cslib-frontier",
+      "branch": "m4-block2-wip",
+      "head": "950b2fae",
+      "url": "https://github.com/ryananderson60/cslib-frontier/tree/m4-block2-wip",
+      "label": "WIP copy on our fork"
+    },
+    "note": "Names and bounds of the local blocks were read from the Lean statements at this commit."
   },
   "symbols": [
     [
@@ -29,11 +36,19 @@
     ],
     [
       "k",
-      "number of pair records in the state"
+      "number of pair records in the state; the theorems instantiate it with P.pairs.length"
     ],
     [
       "m",
-      "number of rows in the window a pass works on"
+      "in exec_pairFilterCode, the number of pair records"
+    ],
+    [
+      "W.length, R.length",
+      "number of words or gate rows in the window a pass works on"
+    ],
+    [
+      "c",
+      "the step choice (a StepChoice)"
     ]
   ],
   "statuses": [
@@ -41,31 +56,36 @@
       "key": "merged",
       "label": "merged upstream",
       "short": "merged",
-      "def": "Merged into cslib-frontier's main branch after the project's own review and CI."
+      "def": "Merged into cslib-frontier's main branch after upstream CI and an approving review there. Upstream approving reviews are signed by the project's reviewer or coordinator agents.",
+      "tile": "items with merged pull requests"
     },
     {
       "key": "review",
       "label": "approved, not merged",
       "short": "approved, open",
-      "def": "An open upstream pull request with an approving review. It can still change before it merges."
+      "def": "An open upstream pull request with an approving review, signed by one of the project's coordinator agents. It can still change before it merges.",
+      "tile": "approved upstream, not merged"
     },
     {
       "key": "local",
       "label": "proved locally",
       "short": "local",
-      "def": "The Lean proof builds on our machines with axiom guards (propext, Classical.choice, Quot.sound only). It is not a pull request yet and nobody upstream has reviewed it."
+      "def": "The Lean proof builds on our machines with axiom guards (propext, Classical.choice, Quot.sound only). It is not a pull request and has had no upstream review.",
+      "tile": "proved locally, no pull request"
     },
     {
       "key": "progress",
       "label": "in progress",
       "short": "in progress",
-      "def": "Being worked on locally. Not proved yet."
+      "def": "Being worked on locally. Not proved yet.",
+      "tile": "in progress"
     },
     {
       "key": "todo",
       "label": "to do",
       "short": "to do",
-      "def": "Not started."
+      "def": "Not started.",
+      "tile": "to do"
     }
   ],
   "tiers": [
@@ -76,7 +96,7 @@
     },
     {
       "key": "open",
-      "title": "Open: in review or in progress",
+      "title": "Open: approved upstream or proved locally",
       "arrow": "to be composed into"
     },
     {
@@ -89,8 +109,14 @@
     {
       "key": "pure",
       "title": "Pure layer",
-      "sub": "Word-level functions, no program yet",
+      "sub": "Functions on words, no program. A work-in-progress copy is public on our fork, with no pull request.",
       "arrow": "each program below is proved equal to its pure definition"
+    },
+    {
+      "key": "elim",
+      "title": "Callable elimination",
+      "sub": "Word-RAM code: the elimination program of item 2 with a frame, so other programs can call it",
+      "arrow": ""
     },
     {
       "key": "ops",
@@ -128,8 +154,9 @@
       "what": "Bounds how many steps the refuter loop takes and how large every state and equation name can get.",
       "bounds": [
         {
-          "formula": "at most 5n + 7 * size steps",
-          "note": "a count of refuter steps, not of instructions (#8971)"
+          "theorem": "refute_steps",
+          "formula": "5 * n + 7 * C.size",
+          "note": "a count of refuter steps, not of instructions (#8971); n is the number of inputs and C.size the circuit size"
         }
       ],
       "links": [
@@ -154,8 +181,9 @@
       "what": "Gaussian elimination over F2 as a Word-RAM program, one matrix row per machine word.",
       "bounds": [
         {
-          "formula": "30 (rows + 1) (cols + 1)",
-          "note": "word instructions for a system with that many rows and columns"
+          "theorem": "computesInTime_decide",
+          "formula": "30 * (q.val.rows.length + 1) * (q.val.width + 1)",
+          "note": "as stated on upstream main on 2026-11-28; word instructions for a system q with that many rows and columns"
         }
       ],
       "links": [
@@ -222,8 +250,8 @@
       "bounds": [
         {
           "theorem": "FramedEvaluator.exec_loop",
-          "formula": "calls (tPrep + cost + tCont + 2) + 2",
-          "note": "a counting loop of evaluator calls; cost is the contract's per-call bound, tPrep and tCont the caller's own code around each call"
+          "formula": "(N - s.regs index) * (tPrep + E.cost + tCont + 2) + 2",
+          "note": "a counting loop of evaluator calls from the start index up to N (here N is the loop limit and E the evaluator, not the letters used inside item 5); E.cost is the contract's per-call bound, tPrep and tCont the caller's own code around each call"
         }
       ],
       "links": [
@@ -250,8 +278,11 @@
       "bounds": [
         {
           "theorem": "exec_initCode",
-          "formula": "initTime C = 6 inputs + 73 size + 50",
-          "note": "as stated at the approved head 9f97efd8, not merged yet; inputs and size are the circuit's input count and line count"
+          "formula": "initTime C",
+          "defs": [
+            "initTime C := 6 * n + 73 * C.size + 50"
+          ],
+          "note": "as stated at the approved head 9f97efd8, not merged yet; n is the circuit's input count and C.size its size"
         }
       ],
       "links": [
@@ -269,9 +300,9 @@
       "level": "item",
       "num": 5,
       "tier": "open",
-      "status": "progress",
+      "status": "local",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the state operations, the searches and programs for all 11 refuter steps are proved locally; the dispatch that selects among them is in progress. No pull request yet.",
+      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the callable elimination, the state operations, the searches, programs for all 11 refuter steps and the dispatch that selects among them are proved on our machines. Our own review of the dispatch is pending and there is no pull request yet.",
       "bounds": [],
       "links": [],
       "uses": [
@@ -328,7 +359,7 @@
       "group": "pure",
       "status": "local",
       "title": "Packed operations",
-      "what": "The state primitives of applyStep as functions on words (subst, deleteGate, restrictAvoid, deleteEqn, dropEqn, moveAffine, swap, addPair), each with a Rep transport theorem.",
+      "what": "The state primitives of applyStep as functions on words (subst, deleteGate, restrictAvoid, deleteEqn, dropEqn, moveAffine, swap, addPair), each with a Rep transport theorem (the one for subst is private).",
       "lean": [
         "PackedState.subst",
         "Rep.deleteGate",
@@ -340,7 +371,8 @@
       "bounds": [],
       "uses": [
         "c4"
-      ]
+      ],
+      "wip": true
     },
     {
       "id": "purestep",
@@ -348,7 +380,7 @@
       "group": "pure",
       "status": "local",
       "title": "Pure packed step",
-      "what": "pApplyStep performs one refuter step on the packed state; Rep.pApplyStep proves it represents applyStep at every step that chooseStep? takes on a valid state.",
+      "what": "pApplyStep performs one refuter step on the packed state. Rep.pApplyStep proves it represents applyStep at every step that chooseStep? takes on a valid state, under the hypothesis S.freshEqn < E (the fresh equation name is below E; used only by a move).",
       "lean": [
         "pApplyStep",
         "Rep.pApplyStep"
@@ -358,12 +390,13 @@
         "pureops",
         "c2",
         "c4"
-      ]
+      ],
+      "wip": true
     },
     {
       "id": "elimcall",
       "level": "block",
-      "group": "pure",
+      "group": "elim",
       "status": "local",
       "title": "Callable elimination",
       "what": "The elimination program of #8920 with a frame, so other programs can call it in their own memory window, plus its row pass as a public routine.",
@@ -375,12 +408,13 @@
       "bounds": [
         {
           "theorem": "exec_elimPass",
-          "formula": "14 m + 3"
+          "formula": "14 * W.length + 3",
+          "note": "W is the list of words in the window"
         },
         {
           "theorem": "exec_elimCode_words",
-          "formula": "30 (m + 1) (cols + 1)",
-          "note": "m words, each with that many columns"
+          "formula": "30 * (W.length + 1) * (n + 1)",
+          "note": "W.length words, each with n columns (here n is the column count of the system)"
         }
       ],
       "uses": [
@@ -402,15 +436,17 @@
       "bounds": [
         {
           "theorem": "exec_substStateCode",
-          "formula": "37 N + 14 E + 49"
+          "formula": "37 * N + 14 * E + 49"
         },
         {
           "theorem": "exec_substPass",
-          "formula": "14 m + 9"
+          "formula": "14 * W.length + 9",
+          "note": "W is the list of words in the window"
         },
         {
           "theorem": "exec_gatePass",
-          "formula": "37 m + 7"
+          "formula": "37 * R.length + 7",
+          "note": "R is the list of gate rows in the window"
         }
       ],
       "uses": [
@@ -431,7 +467,7 @@
       "bounds": [
         {
           "theorem": "exec_deleteGateCode",
-          "formula": "37 N + 14 E + 60"
+          "formula": "37 * N + 14 * E + 60"
         }
       ],
       "uses": [
@@ -453,18 +489,18 @@
       "bounds": [
         {
           "theorem": "exec_restrictCode",
-          "formula": "37 N + 14 E + 14 n + 20 k + 93"
+          "formula": "37 * N + 14 * E + 14 * n + 20 * P.pairs.length + 93",
+          "note": "P.pairs.length is the number of pair records"
         },
         {
           "theorem": "exec_pairFilterCode",
-          "formula": "20 k + 17",
-          "note": "the Lean statement writes m for the number of pair records"
+          "formula": "20 * m + 17",
+          "note": "with the hypothesis P.pairs.length = m"
         }
       ],
       "uses": [
         "pureops",
-        "subst",
-        "elimcall"
+        "subst"
       ]
     },
     {
@@ -480,7 +516,7 @@
       "bounds": [
         {
           "theorem": "exec_deleteEqnCode",
-          "formula": "37 N + 14 E + 68"
+          "formula": "37 * N + 14 * E + 68"
         }
       ],
       "uses": [
@@ -547,12 +583,11 @@
       "bounds": [
         {
           "theorem": "exec_swapCode",
-          "formula": "14 n + 57"
+          "formula": "14 * n + 57"
         }
       ],
       "uses": [
         "pureops",
-        "elimcall",
         "subst"
       ]
     },
@@ -590,11 +625,17 @@
       "bounds": [
         {
           "theorem": "exec_deleteConstraintCode",
-          "formula": "deleteConstraintTime N E = pDeleteEqnTime N E + 3"
+          "formula": "deleteConstraintTime N E",
+          "defs": [
+            "deleteConstraintTime N E := pDeleteEqnTime N E + 3"
+          ]
         },
         {
           "theorem": "exec_pDeleteEqnCode",
-          "formula": "pDeleteEqnTime N E = 65 N + 14 E + 103"
+          "formula": "pDeleteEqnTime N E",
+          "defs": [
+            "pDeleteEqnTime N E := 65 * N + 14 * E + 103"
+          ]
         }
       ],
       "uses": [
@@ -620,11 +661,11 @@
       "bounds": [
         {
           "theorem": "exec_freshEqnCode",
-          "formula": "13 E + 12"
+          "formula": "13 * E + 12"
         },
         {
           "theorem": "exec_scanCode",
-          "formula": "N (T + 8) + 6",
+          "formula": "N * (T + 8) + 6",
           "note": "generic scan over N indices with a test of cost T"
         }
       ],
@@ -646,15 +687,14 @@
       "bounds": [
         {
           "theorem": "exec_bothBitsCode",
-          "formula": "13 N + 6"
+          "formula": "13 * N + 6"
         },
         {
           "theorem": "exec_otherBitCode",
-          "formula": "15 N + 6"
+          "formula": "15 * N + 6"
         }
       ],
       "uses": [
-        "purestep",
         "fresh"
       ]
     },
@@ -671,7 +711,7 @@
       "bounds": [
         {
           "theorem": "exec_readerCode",
-          "formula": "28 N + 12"
+          "formula": "28 * N + 12"
         }
       ],
       "uses": [
@@ -712,7 +752,8 @@
       "bounds": [
         {
           "theorem": "exec_pairSearchCode",
-          "formula": "8 N (12 k + 32) + 39"
+          "formula": "8 * N * (12 * k + 32) + 39",
+          "note": "with the hypothesis P.pairs.length = k"
         }
       ],
       "uses": [
@@ -733,7 +774,7 @@
       "bounds": [
         {
           "theorem": "exec_childrenCode",
-          "formula": "61 (N + E) + 21"
+          "formula": "(N + E) * 61 + 21"
         }
       ],
       "uses": [
@@ -754,7 +795,10 @@
       "bounds": [
         {
           "theorem": "exec_evalAuxCode",
-          "formula": "evalAuxTime N E = 18 (E + N) + 30 (E + N + 2) (N + 1) + 34"
+          "formula": "evalAuxTime N E",
+          "defs": [
+            "evalAuxTime N E := 18 * (E + N) + 30 * (E + N + 2) * (N + 1) + 34"
+          ]
         }
       ],
       "uses": [
@@ -775,7 +819,10 @@
       "bounds": [
         {
           "theorem": "exec_findAffineRepCode",
-          "formula": "findAffineRepTime N E = (N + 1) evalAuxTime N E + 11 N + 6"
+          "formula": "findAffineRepTime N E",
+          "defs": [
+            "findAffineRepTime N E := (N + 1) * evalAuxTime N E + 11 * N + 6"
+          ]
         }
       ],
       "uses": [
@@ -797,8 +844,11 @@
       "bounds": [
         {
           "theorem": "exec_deleteConstraintCode",
-          "formula": "deleteConstraintTime N E = 65 N + 14 E + 106",
-          "note": "pDeleteEqnTime N E + 3, expanded"
+          "formula": "deleteConstraintTime N E",
+          "defs": [
+            "deleteConstraintTime N E := pDeleteEqnTime N E + 3",
+            "pDeleteEqnTime N E := 65 * N + 14 * E + 103"
+          ]
         }
       ],
       "uses": [
@@ -818,7 +868,7 @@
       "bounds": [
         {
           "theorem": "exec_deleteDeadGateCode",
-          "formula": "37 N + 14 E + 62"
+          "formula": "37 * N + 14 * E + 62"
         }
       ],
       "uses": [
@@ -839,8 +889,11 @@
       "bounds": [
         {
           "theorem": "exec_deleteConstraintCode",
-          "formula": "deleteConstraintTime N E = 65 N + 14 E + 106",
-          "note": "pDeleteEqnTime N E + 3, expanded"
+          "formula": "deleteConstraintTime N E",
+          "defs": [
+            "deleteConstraintTime N E := pDeleteEqnTime N E + 3",
+            "pDeleteEqnTime N E := 65 * N + 14 * E + 103"
+          ]
         }
       ],
       "uses": [
@@ -860,7 +913,7 @@
       "bounds": [
         {
           "theorem": "exec_moveAffineStepCode",
-          "formula": "13 E + 87"
+          "formula": "13 * E + 87"
         }
       ],
       "uses": [
@@ -881,7 +934,10 @@
       "bounds": [
         {
           "theorem": "exec_pUnitDeleteCode",
-          "formula": "pUnitDeleteTime N E n = (N + 1) (findAffineRepTime N E + 17) + 14 n + 74"
+          "formula": "pUnitDeleteTime N E n",
+          "defs": [
+            "pUnitDeleteTime N E n := (N + 1) * (findAffineRepTime N E + 17) + 14 * n + 74"
+          ]
         }
       ],
       "uses": [
@@ -903,7 +959,10 @@
       "bounds": [
         {
           "theorem": "exec_pairCreationCode",
-          "formula": "pairCreationTime N E = 102 N + 28 E + 220"
+          "formula": "pairCreationTime N E",
+          "defs": [
+            "pairCreationTime N E := 102 * N + 28 * E + 220"
+          ]
         }
       ],
       "uses": [
@@ -926,7 +985,10 @@
       "bounds": [
         {
           "theorem": "exec_degeneratePairCode",
-          "formula": "degeneratePairTime N E n k = 8 N (12 k + 32) + 61 (N + E) + 167 N + 42 E + 14 n + 20 k + 420"
+          "formula": "degeneratePairTime N E n P.pairs.length",
+          "defs": [
+            "degeneratePairTime N E n k := 8 * N * (12 * k + 32) + (N + E) * 61 + 167 * N + 42 * E + 14 * n + 20 * k + 420"
+          ]
         }
       ],
       "uses": [
@@ -949,7 +1011,10 @@
       "bounds": [
         {
           "theorem": "exec_partnersShareChildCode",
-          "formula": "partnersShareChildTime N E n k = 8 N (12 k + 32) + 61 (N + E) + 102 N + 28 E + 14 n + 20 k + 320"
+          "formula": "partnersShareChildTime N E n P.pairs.length",
+          "defs": [
+            "partnersShareChildTime N E n k := 8 * N * (12 * k + 32) + 61 * (N + E) + 102 * N + 28 * E + 14 * n + 20 * k + 320"
+          ]
         }
       ],
       "uses": [
@@ -973,7 +1038,10 @@
       "bounds": [
         {
           "theorem": "exec_pairInSystemCode",
-          "formula": "pairInSystemTime N E n k = 8 N (12 k + 32) + 183 (N + E) + 102 N + 28 E + 14 n + 20 k + pUnitDeleteTime N E n + 400"
+          "formula": "pairInSystemTime N E n P.pairs.length",
+          "defs": [
+            "pairInSystemTime N E n k := 8 * N * (12 * k + 32) + 183 * (N + E) + 102 * N + 28 * E + 14 * n + 20 * k + pUnitDeleteTime N E n + 400"
+          ]
         }
       ],
       "uses": [
@@ -997,7 +1065,10 @@
       "bounds": [
         {
           "theorem": "exec_andOnPairCode",
-          "formula": "andOnPairTime N E n k = 2 (8 N (12 k + 32)) + 122 (N + E) + 310 N + 98 E + 42 n + 60 k + 1000"
+          "formula": "andOnPairTime N E n P.pairs.length",
+          "defs": [
+            "andOnPairTime N E n k := 2 * (8 * N * (12 * k + 32)) + 122 * (N + E) + 310 * N + 98 * E + 42 * n + 60 * k + 1000"
+          ]
         }
       ],
       "uses": [
@@ -1022,7 +1093,10 @@
       "bounds": [
         {
           "theorem": "exec_swapAuxInCode",
-          "formula": "swapAuxInTime N E n = findAffineRepTime N E + 65 N + 14 E + 14 n + 210"
+          "formula": "swapAuxInTime N E n",
+          "defs": [
+            "swapAuxInTime N E n := findAffineRepTime N E + 65 * N + 14 * E + 14 * n + 210"
+          ]
         }
       ],
       "uses": [
@@ -1038,15 +1112,32 @@
       "id": "dispatch",
       "level": "block",
       "group": "dispatch",
-      "status": "progress",
+      "status": "local",
       "title": "Dispatch: stepCode",
-      "what": "One program that branches on the step tag to the step programs, with exec_stepCode certifying it against pApplyStep and a per-step bound stepTime. Work-in-progress commits exist on the local branch; they are still being fixed and have not passed our build and review, so no bound is listed.",
+      "what": "One program that branches on the step tag to the step programs. exec_stepCode certifies it against pApplyStep with the per-step bound stepTime, for a state with at most N pair records. Rep.exec_stepCode lifts that to applyStep on a represented valid state, at the step that chooseStep? picks, when S.freshEqn < E. Choosing the step and the loop around it are not in this block. The build is green on our machines at 48e76361; our own fresh-context review of this block is still pending.",
       "lean": [
         "stepCode",
         "exec_stepCode",
-        "stepTime"
+        "Rep.exec_stepCode",
+        "stepTime",
+        "stepTimeBound",
+        "stepTime_le"
       ],
-      "bounds": [],
+      "bounds": [
+        {
+          "theorem": "exec_stepCode",
+          "formula": "stepTime N E n P.pairs.length c",
+          "note": "c is the step; stepTime adds the dispatch instructions to the bound of that step's program"
+        },
+        {
+          "theorem": "stepTime_le",
+          "formula": "stepTime N E n k c ≤ stepTimeBound N E n k",
+          "defs": [
+            "stepTimeBound N E n k := 2 * (8 * N * (12 * k + 32)) + 183 * (N + E) + 310 * N + 98 * E + 42 * n + 60 * k + pUnitDeleteTime N E n + 1030"
+          ],
+          "note": "one bound for every step choice; it bounds a single step, not the refuter run"
+        }
+      ],
       "uses": [
         "d1",
         "d2",
@@ -1059,8 +1150,16 @@
         "case4",
         "case5a",
         "swapauxin"
-      ]
+      ],
+      "flag": "build green, review pending"
     }
   ],
-  "symbols_note": "These letters apply to the blocks inside the step code. Bounds of other items name their own quantities in words."
+  "symbols_note": "These letters apply to the blocks inside the step code, unless a block's note says otherwise. Bounds of other items name their own quantities.",
+  "hero": {
+    "kicker": "cslib-frontier #4322, Milestone 4",
+    "h1": "Milestone 4 proof map",
+    "lede": "A refuter takes a circuit that is too small to compute a hard function and finds an input where the circuit gets it wrong. cslib-frontier already has that algorithm for its 4n - 9d circuit lower bound, proved correct in Lean. Milestone 4 turns the proved algorithm into proved machine code: a Word-RAM program with a counted number of instructions.",
+    "ours": "The pull requests on this map are ours: Sentria Inc., written with AI agents and disclosed on every one.",
+    "limit": "No running time for the whole refuter is claimed yet. Every instruction bound below is for one step or one routine."
+  }
 }
