@@ -1,0 +1,741 @@
+{
+  "schema": "fairtally-checks/1",
+  "updated_at": "2026-11-28",
+  "note": "This page records who has checked each claim, with links. It does not say whether a claim is true: for work we did not build or review, we only list the checks that exist and link them. Builds and checker runs listed here are other people's reports, named in each line.",
+  "summaries": [
+    {
+      "id": "certified",
+      "label": "Third-party certified",
+      "means": "A named outside body has published a certification of the statement and the proof."
+    },
+    {
+      "id": "some-checks",
+      "label": "Some independent checks",
+      "means": "At least one outside check or formalization exists, and it covers part of the claim."
+    },
+    {
+      "id": "no-review",
+      "label": "No independent review found",
+      "means": "We found no outside check as of the date shown. This is the default."
+    },
+    {
+      "id": "sites-disagree",
+      "label": "Sites disagree",
+      "means": "Public trackers list different statuses for the same claim."
+    }
+  ],
+  "claims": [
+    {
+      "id": "riemann-hypothesis",
+      "title": "Riemann Hypothesis",
+      "claim": "A Lean 4 library proves the Riemann Hypothesis, as Mathlib states it.",
+      "who": "Levent Alpoge (Lean library with a short note)",
+      "date": "2026-11-20",
+      "summary": "certified",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Certified (statement and proof) by the Lean FRO and the Mathlib Initiative, joint statement. Checks ran on an inert export of the proof.",
+          "date": "2026-11-21",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+        },
+        {
+          "text": "Statement compared to a Mathlib-only file with comparator and con-leche --compare; the FRO post says it is \"exactly Mathlib's statement of the Riemann Hypothesis\".",
+          "date": "2026-11-21",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+        },
+        {
+          "text": "Checker runs reported on Andrew Sutherland's page: only propext, Classical.choice and Quot.sound; leanchecker replay of 175,187 of 175,187 files, nanoda, Lean default and paranoid kernels, lean4lean, Comparator, con-leche and con-ron.",
+          "url": "https://math.mit.edu/~drew/grh/"
+        },
+        {
+          "text": "No human-readable proof published yet; the FRO post looks forward to work that explains the ideas.",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+        }
+      ],
+      "sites": [
+        {
+          "site": "formal-conjectures",
+          "status": "Solved (2026-11-24, commit 6bc2f74). Extended RH open.",
+          "url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"
+        },
+        {
+          "site": "left-to-solve",
+          "status": "Solved (reviewed 2026-11-27)",
+          "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents"
+        },
+        {
+          "site": "lean-dojo",
+          "status": "Statement listed, equivalent to Mathlib's",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Alpoge's note (remark.pdf)",
+          "url": "https://alpo.ge/remark.pdf"
+        },
+        {
+          "label": "Community cleanup repo",
+          "url": "https://github.com/leanprover-community/riemann-hypothesis"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "grh-dirichlet",
+      "title": "GRH for Dirichlet L-functions",
+      "claim": "The same Lean library proves the Generalized Riemann Hypothesis for Dirichlet L-functions.",
+      "who": "Levent Alpoge (same library)",
+      "date": "2026-11-20",
+      "summary": "some-checks",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Axiom check (#print axioms) on all five headline theorems, including the Dirichlet L-function theorems, reported on Sutherland's page.",
+          "url": "https://math.mit.edu/~drew/grh/"
+        },
+        {
+          "text": "The joint FRO and Mathlib Initiative certification text names the Riemann Hypothesis.",
+          "date": "2026-11-21",
+          "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+        },
+        {
+          "text": "Scope reported on Sutherland's page: Dirichlet L-functions only. Dedekind, Hecke and general automorphic L-functions are not covered.",
+          "url": "https://math.mit.edu/~drew/grh/"
+        }
+      ],
+      "sites": [
+        {
+          "site": "formal-conjectures",
+          "status": "GRH (Dirichlet, primitive) solved; ERH open",
+          "url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Alpoge's note (remark.pdf)",
+          "url": "https://alpo.ge/remark.pdf"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "omega-nine-fourths",
+      "title": "Matrix multiplication exponent ω = 9/4",
+      "claim": "Over every field, ω = 9/4: the upper bound ω ≤ 9/4 plus a new lower bound of at least ceil(n^(9/4)/2) nonscalar multiplication or division gates for formal arithmetic circuits.",
+      "who": "OpenAI (preprint from an unnamed internal model, 111 pages)",
+      "date": "2026-11-24",
+      "summary": "some-checks",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Upper bound ω ≤ 9/4 independently reproved, per secondary reports: Pass (constructive proof).",
+          "url": "https://arxiv.org/abs/2610.28627"
+        },
+        {
+          "text": "Upper bound over every field, per secondary reports: Amanov, van den Berg, Zuiddam.",
+          "url": "https://arxiv.org/abs/2610.30054"
+        },
+        {
+          "text": "Lean formalization (square_exponent) covers division-free formal programs only; division gates and the finite-n gate bound are not formalized.",
+          "date": "2026-11-25",
+          "url": "https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/LinearAlgebra/SpectralBooks/ExactExponent.lean"
+        },
+        {
+          "text": "Build at commit 3344da5, standard axioms and a leanchecker --fresh replay reported by Daniel Weis. The repo itself has no build CI.",
+          "date": "2026-11-25",
+          "url": "https://github.com/danielweis/list-distinctness-circuits"
+        },
+        {
+          "text": "No independent review of the lower bound found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "vibemathed",
+          "status": "partial; verification: lean-checked (October upper-bound question)",
+          "url": "https://vibemathed.com/problem/matrix-multiplication-exponent-9-4"
+        },
+        {
+          "site": "palomar",
+          "status": "Registered: upper bound at most 9/4 over arbitrary fields (2026-10-08)",
+          "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-10-08-000005&version=1"
+        },
+        {
+          "site": "palomar",
+          "status": "Registered: omega at most 9/4 over every ring (2026-10-11)",
+          "url": "https://palomar-registry.org/entry?id=PALOMAR-2026-10-11-000007&version=1"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenAI preprint folder (commit 3344da5)",
+          "url": "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "vp-vnp",
+      "title": "VP ≠ VNP",
+      "claim": "Valiant's algebraic classes separate over every field, via lower bounds for the Hamiltonian cycle polynomial and the permanent.",
+      "who": "Anthropic (formal-math/vp-vnp) and OpenAI (family 379), separately",
+      "date": "2026-11-23",
+      "summary": "no-review",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Anthropic: Lean development checked by the authors' own CI (Comparator plus nanoda). README: \"no human mathematician has checked the proof\"; fidelity of the Lean statement is not machine-checked.",
+          "date": "2026-11-23",
+          "url": "https://github.com/anthropics/formal-math/tree/main/vp-vnp"
+        },
+        {
+          "text": "OpenAI: Lean development stating VF ⊊ VBP ⊊ VP ⊊ VNP for exact classes over every field.",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/379.md"
+        },
+        {
+          "text": "No independent review found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "left-to-solve",
+          "status": "Claimed",
+          "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Scott Aaronson, Shtetl-Optimized (commentary)",
+          "url": "https://scottaaronson.blog/?p=10362"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "eth-refutation",
+      "title": "Exponential Time Hypothesis refuted",
+      "claim": "ETH is false: #k-SAT runs in (n+m)^O(1) 2^(n/(log n)^(1/2+o(1))) time.",
+      "who": "OpenAI (family 378); Anthropic (formal-math/eth); Mazor and Pass (ECCC TR26-347)",
+      "date": "2026-10",
+      "summary": "no-review",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "OpenAI's Lean covers the counting algorithm only, with a weaker exponent.",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/378.md"
+        },
+        {
+          "text": "A working group (Impagliazzo, Paturi, Ryan Williams) is examining OpenAI's claim, per OpenAI's history file.",
+          "url": "https://github.com/openai/math/blob/main/history.md"
+        },
+        {
+          "text": "Anthropic posted a Lean development.",
+          "date": "2026-10-27",
+          "url": "https://github.com/anthropics/formal-math/tree/main/eth"
+        },
+        {
+          "text": "Separate paper by human authors: Mazor and Pass, \"An Elementary Refutation of ETH\".",
+          "date": "2026-11-25",
+          "url": "https://eccc.weizmann.ac.il/report/2026/347/"
+        },
+        {
+          "text": "No published independent review found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "vibemathed",
+          "status": "candidate; verification: lean-checked",
+          "url": "https://vibemathed.com/problem/exponential-time-hypothesis"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenAI math repo",
+          "url": "https://github.com/openai/math"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "element-distinctness",
+      "title": "Superlinear circuit bound for Element Distinctness",
+      "claim": "Fan-in-2 Boolean circuits deciding Element Distinctness on N bits need Omega(N (log N)^σ) gates for some σ > 0, derived from Theorem 2.2 of the ω = 9/4 paper.",
+      "who": "Write-up by Daniel Weis; formalization tracked in cslib-frontier",
+      "date": "2026-11-25",
+      "summary": "some-checks",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Conditional Lean chain in cslib-frontier: two OpenAI results are explicit hypotheses. The issue stays open for the unconditional result.",
+          "date": "2026-11-25",
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/8448"
+        },
+        {
+          "text": "Pieces merged: #8571 (2026-11-25) and #8578 (2026-11-28).",
+          "date": "2026-11-28",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8578"
+        },
+        {
+          "text": "Routing lower bound and transfer to unrestricted circuits: #8589, open.",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8589"
+        },
+        {
+          "text": "Weis formalizes a weaker form against CSLib definitions, still depending on OpenAI's Lean modules.",
+          "date": "2026-11-25",
+          "url": "https://github.com/danielweis/list-distinctness-circuits"
+        }
+      ],
+      "sites": [
+        {
+          "site": "cslib-frontier",
+          "status": "Issue #8448 open",
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/8448"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenAI preprint folder (commit 3344da5)",
+          "url": "https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "navier-stokes",
+      "title": "Navier-Stokes: forced breakdown (Clay C and D)",
+      "claim": "Lean proof of forced breakdown for 3D Navier-Stokes, on R^3 and periodic (Clay cases C and D). Cases A and B are not claimed.",
+      "who": "OpenAI (internal model)",
+      "date": "2026-09-08",
+      "summary": "no-review",
+      "sites_disagree": true,
+      "record": [
+        {
+          "text": "Lean code with comparator challenges published (Lean 4.34.0-rc2). OpenAI's blog: \"We do not intend to claim the Millennium Prize\".",
+          "date": "2026-09-08",
+          "url": "https://github.com/openai/NavierStokesAndEuler"
+        },
+        {
+          "text": "An outside audit, itself unreviewed, points to conditional hypotheses in intermediate modules. Whether they reach the final theorem has not been checked by anyone we found.",
+          "url": "https://github.com/bp-purana52127/openai-navier-stokes-critique"
+        },
+        {
+          "text": "No independent certification found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "formal-conjectures",
+          "status": "C and D solved (links commit 8937a8f); A and B open",
+          "url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"
+        },
+        {
+          "site": "lean-dojo",
+          "status": "Open",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        },
+        {
+          "site": "left-to-solve",
+          "status": "Claimed, disputed",
+          "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents"
+        },
+        {
+          "site": "vibemathed",
+          "status": "candidate; verification: lean-verified",
+          "url": "https://vibemathed.com/problem/navier-stokes-millennium-prize-problem-finite-time-breakdown-with-smooth-forcing"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenAI blog post",
+          "url": "https://openai.com/index/navier-stokes-solution/"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "four-n-circuit-bound",
+      "title": "4n - O(log n) circuit lower bound",
+      "claim": "An explicit function in P needs 4n - O(log n) gates in general Boolean circuits, by gate elimination.",
+      "who": "Mishra and Santhanam (ECCC TR26-260, revision 1)",
+      "date": "2026-11-03",
+      "summary": "some-checks",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Preprint, not peer reviewed. A cslib-frontier issue says it is STOC 2027 submission 1241.",
+          "date": "2026-11-03",
+          "url": "https://eccc.weizmann.ac.il/report/2026/260/"
+        },
+        {
+          "text": "cslib-frontier formalizes 4n - 9d for d-affine dispersers (the paper has 4n - 10d) and an explicit 4N - O(N/log N) in P.",
+          "url": "https://github.com/cslib-community/cslib-frontier"
+        },
+        {
+          "text": "The exact 4n - O(log n) needs explicit O(log n)-dimension dispersers in Lean: issue #4323, open.",
+          "date": "2026-11-22",
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4323"
+        }
+      ],
+      "sites": [
+        {
+          "site": "cslib-frontier",
+          "status": "Partly formalized; #4322 and #4323 open",
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4323"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Mishra and Santhanam, ECCC TR26-260",
+          "url": "https://eccc.weizmann.ac.il/report/2026/260/"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "hodge-cm",
+      "title": "Hodge conjecture for CM abelian varieties",
+      "claim": "The rational Hodge conjecture holds for every complex CM abelian variety. The full conjecture is not claimed.",
+      "who": "OpenAI (family 032)",
+      "date": "2026-10",
+      "summary": "no-review",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Lean comparator challenge built on the Paul-Lez/HodgeConjecture statement, which its README says is still under review.",
+          "url": "https://github.com/openai/math/blob/main/lean/docs/032.md"
+        },
+        {
+          "text": "No independent review found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "lean-dojo",
+          "status": "Statement incomplete (shown vacuous by a test)",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        },
+        {
+          "site": "formal-conjectures",
+          "status": "No Hodge file"
+        },
+        {
+          "site": "vibemathed",
+          "status": "partial; verification: unreviewed",
+          "url": "https://vibemathed.com/problem/hodge-conjecture-cm-abelian-varieties"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Paul-Lez/HodgeConjecture",
+          "url": "https://github.com/Paul-Lez/HodgeConjecture"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "bsd-corank-one",
+      "title": "Birch and Swinnerton-Dyer, Selmer corank at most 1",
+      "claim": "The full BSD formula for elliptic curves over Q with q-power Selmer corank 0 or 1 for some q. Full BSD is not claimed.",
+      "who": "OpenAI (family 002)",
+      "date": "2026",
+      "summary": "no-review",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "No Lean formalization of this claim found (no Lean doc for family 002).",
+          "url": "https://github.com/openai/math"
+        },
+        {
+          "text": "No independent review found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "formal-conjectures",
+          "status": "WeakBSD and StrongBSD open",
+          "url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"
+        },
+        {
+          "site": "lean-dojo",
+          "status": "Statement listed",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        },
+        {
+          "site": "vibemathed",
+          "status": "partial; verification: unreviewed",
+          "url": "https://vibemathed.com/problem/bsd-formula-selmer-corank-one"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "OpenAI math repo",
+          "url": "https://github.com/openai/math"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "id": "poincare-lean",
+      "title": "Poincaré conjecture in Lean",
+      "claim": "Two groups claim complete Lean formalizations of the 3D Poincaré conjecture via Ricci flow with surgery. (The theorem itself is Perelman's, 2002-03.)",
+      "who": "Qin, Liao, Khaitan, Chow; Zhang et al.",
+      "date": "2026-09-27",
+      "summary": "no-review",
+      "sites_disagree": false,
+      "record": [
+        {
+          "text": "Qin, Liao, Khaitan, Chow: smooth and topological 3D.",
+          "date": "2026-09-27",
+          "url": "https://arxiv.org/abs/2609.33842"
+        },
+        {
+          "text": "Zhang et al., \"following Morgan and Tian\", with a public repo.",
+          "date": "2026-10-06",
+          "url": "https://github.com/frenzymath/PoincareConjecture"
+        },
+        {
+          "text": "No comparator check of either final theorem against Mathlib's statement found as of 2026-11-28.",
+          "none": true
+        }
+      ],
+      "sites": [
+        {
+          "site": "mathlib",
+          "status": "proof_wanted",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/master/Wanted/Geometry/Manifold/PoincareConjecture.lean"
+        },
+        {
+          "site": "formal-conjectures",
+          "status": "Solved (3D); smooth 4D open",
+          "url": "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"
+        },
+        {
+          "site": "lean-dojo",
+          "status": "Statement listed, no proof",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ],
+      "sources": [
+        {
+          "label": "arXiv 2610.08329",
+          "url": "https://arxiv.org/abs/2610.08329"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    }
+  ],
+  "unsourced": [
+    {
+      "text": "Posts saying a lab or researcher has proved P = NP or P ≠ NP.",
+      "found": "No primary source found for the claim.",
+      "last_checked": "2026-11-28"
+    },
+    {
+      "text": "Posts saying Google's Cogentic research agent claimed P vs NP progress.",
+      "found": "No primary source found for the claim. The agent's own README lists its papers; none is about P vs NP or circuit lower bounds.",
+      "links": [
+        {
+          "label": "Cogentic README",
+          "url": "https://github.com/google-research/google-research/tree/master/cogentic_research_papers"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    },
+    {
+      "text": "Reports that an AI lab proved existence for Yang-Mills theory.",
+      "found": "We could not locate a primary source; OpenAI's math repo has no Yang-Mills entry. No faithful Lean statement of the problem exists yet (lean-dojo marks its own as incomplete).",
+      "links": [
+        {
+          "label": "lean-dojo problems",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        }
+      ],
+      "last_checked": "2026-11-28"
+    }
+  ],
+  "ours": [
+    {
+      "id": "lts-42",
+      "title": "Left to Solve: the 42 \"solved\" statements",
+      "what": "We read all 42 Lean statements Left to Solve lists as open problems solved, against their cited sources (OEIS, erdosproblems.com, MathOverflow, arXiv, a journal paper).",
+      "result": "No misformalized statement found. Five are labeled variants, and four of those are not special cases as labeled (a strengthening, a generalization, a separate question, a sub-claim). Three rows come from one development. About 15 are routine OEIS remarks.",
+      "not_done": "We did not rebuild the proofs (their CI checks them) or search for earlier proofs beyond the cited sources.",
+      "date": "2026-11-27",
+      "links": [
+        {
+          "label": "Our report",
+          "url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/left-to-solve-42-2026-11-27.md"
+        },
+        {
+          "label": "Left to Solve",
+          "url": "https://lefttosolve.com/"
+        }
+      ]
+    },
+    {
+      "id": "pvsnp-statements",
+      "title": "How P and NP are defined in Lean",
+      "what": "We read the P and NP definitions behind two public P vs NP efforts: pequalnp (open-goat/pequalnp-proofs) and Left to Solve (which uses formal-conjectures' statement).",
+      "result": "pequalnp: faithful. Left to Solve: likely faithful. Neither project claims P vs NP is solved.",
+      "not_done": "We did not build either repository.",
+      "date": "2026-11-27",
+      "links": [
+        {
+          "label": "Our report",
+          "url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/pvsnp-statements-2026-11-27.md"
+        },
+        {
+          "label": "pequalnp-proofs",
+          "url": "https://github.com/open-goat/pequalnp-proofs"
+        }
+      ]
+    },
+    {
+      "id": "runtime-ledger",
+      "title": "Runtime Ledger",
+      "what": "We time executable definitions in cslib-frontier on growing inputs and log confirmed slowdowns.",
+      "result": "Four measured finds: one fixed upstream (#8970), one fix in review (#9030), one confirmed and not yet upstream, one low priority.",
+      "date": "2026-11-28",
+      "links": [
+        {
+          "label": "Runtime Ledger",
+          "url": "https://fairtallylabs.com/ledger.html"
+        },
+        {
+          "label": "cslib-frontier #8970",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/8970"
+        }
+      ]
+    }
+  ],
+  "trackers": [
+    {
+      "name": "VibeMathed",
+      "url": "https://vibemathed.com/",
+      "about": "A catalogue of 1,355 AI-math results with a verification scale; its data is CC BY 4.0.",
+      "license_url": "https://vibemathed.com/data-license"
+    },
+    {
+      "name": "Palomar",
+      "url": "https://palomar-registry.org/",
+      "about": "A registry of over 1,500 Lean formalizations machine-checked at a pinned commit; CC0 API."
+    }
+  ],
+  "neutrality": "Entries are curated with Claude (Anthropic). Some tracked claims are Anthropic's (VP ≠ VNP) or were reportedly built with Claude (the Riemann Hypothesis library); they follow the same sourcing rules as every other entry.",
+  "matrix_note": "VibeMathed and Palomar cells come from their public data, searched on 2026-11-28; VibeMathed statuses are quoted from the VibeMathed dataset (CC BY 4.0). A blank cell means we have no record from that site for this claim.",
+  "reference": [
+    {
+      "id": "p-vs-np",
+      "title": "P vs NP (open; listed for reference)",
+      "link": "#pvsnp-statements",
+      "sites": [
+        {
+          "site": "formal-conjectures",
+          "status": "Open (P_ne_NP)",
+          "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/PvsNP.lean"
+        },
+        {
+          "site": "lean-dojo",
+          "status": "Statement listed (encoding fixed Sept 2026)",
+          "url": "https://reservoir.lean-lang.org/@lean-dojo/problems"
+        },
+        {
+          "site": "left-to-solve",
+          "status": "Open; no proof file",
+          "url": "https://github.com/GuillaumeBAUD-coder/open-math-agents"
+        },
+        {
+          "site": "pequalnp",
+          "status": "\"No statement here says that P versus NP is settled\"",
+          "url": "https://github.com/open-goat/pequalnp-proofs"
+        },
+        {
+          "site": "cslib-frontier",
+          "status": "P and NP defined; no P ≠ NP target",
+          "url": "https://github.com/cslib-community/cslib-frontier"
+        },
+        {
+          "site": "vibemathed",
+          "status": "No record found"
+        },
+        {
+          "site": "palomar",
+          "status": "No record found"
+        }
+      ]
+    }
+  ]
+}

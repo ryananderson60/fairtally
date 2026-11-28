@@ -8,7 +8,8 @@
 pull request may only add files under results/ and add or change files under submissions/<task>/.
 
 Checks:
-  1. tasks/queue.json, data/board.json and results/*.json match the schemas in schema/.
+  1. tasks/queue.json, data/board.json, data/checks.json and results/*.json match the schemas in
+     schema/, and site/checks.html is in sync with data/checks.json (tools/build_checks.py).
   2. Every probe header matches the sha256 recorded in the queue.
   3. Every result file names a known task, the reviewed probe hash and the pinned library commit.
   4. Submissions live in submissions/<agent-task-id>/ and contain no banned constructs.
@@ -25,6 +26,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import schema_check  # noqa: E402
+import build_checks  # noqa: E402
 
 # Banned anywhere in a submitted .lean file, comments included (strict on purpose).
 BANNED = [
@@ -59,6 +61,7 @@ def sha256_normalized(path):
 def check_schemas(errs):
     errs += schema_check.check_file(os.path.join(ROOT, "schema/queue.schema.json"), os.path.join(ROOT, "tasks/queue.json"))
     errs += schema_check.check_file(os.path.join(ROOT, "schema/board.schema.json"), os.path.join(ROOT, "data/board.json"))
+    errs += schema_check.check_file(os.path.join(ROOT, "schema/checks.schema.json"), os.path.join(ROOT, "data/checks.json"))
     for p in sorted(glob.glob(os.path.join(ROOT, "results", "*.json"))):
         errs += schema_check.check_file(os.path.join(ROOT, "schema/result.schema.json"), p)
 
@@ -138,6 +141,22 @@ def check_submissions(queue, errs):
             errs.append("submissions/%s: DISCLOSURE.md (AI use) is required, see CONTRIBUTING.md" % tid)
 
 
+def check_checks_page(errs):
+    """site/checks.html must be the rendering of data/checks.json."""
+    try:
+        with open(build_checks.DATA, encoding="utf-8") as f:
+            data = json.load(f)
+        with open(build_checks.PAGE, encoding="utf-8") as f:
+            page = f.read()
+    except (OSError, ValueError):
+        return  # the schema check already reports unreadable JSON
+    m = build_checks.BLOCK.search(page)
+    if not m:
+        errs.append("site/checks.html: no checks:begin/end block")
+    elif m.group(2) != "\n" + build_checks.render(data) + "\n":
+        errs.append("site/checks.html is stale: run python -I tools/build_checks.py")
+
+
 def check_changes(changes_path, maintainer, errs):
     for line in open(changes_path, encoding="utf-8"):
         cells = line.rstrip("\n").split("\t")
@@ -165,6 +184,7 @@ def main():
     check_queue(queue, libraries, errs)
     check_results(queue, libraries, errs)
     check_submissions(queue, errs)
+    check_checks_page(errs)
     if args.changed:
         check_changes(args.changed, args.maintainer, errs)
     for e in errs:
