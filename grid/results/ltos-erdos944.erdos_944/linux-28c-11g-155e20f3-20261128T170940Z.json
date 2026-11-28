@@ -1,0 +1,110 @@
+{
+ "axioms": {
+  "OMA.solution": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "check_output_sha256": "24fe5e35e2b15ef3e5d725ea99a5e18d0323eb858614e9baf133ecd78289172b",
+ "duration_s": 201.8,
+ "exit_code": 0,
+ "expected_verdict": "pass",
+ "inputs_verified": {
+  "files": [
+   {
+    "git_blob_sha1": "d13f0867a183fc483cdf63dde14d01a01b08c1be",
+    "path": "VerifyGridProof.lean",
+    "role": "proof",
+    "sha256": "cedbe8c34d815b2a28a608025afea4608053be814ce635388c1854d27f2ed43d"
+   }
+  ],
+  "workspace_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ },
+ "log_sha256": "41aae4bc49d2417de3cf8925d0a3614e88fdf0f0da8bd9818e85406a232df027",
+ "log_tail": ")\n✔ [8948/8987] Built FormalConjecturesForMathlib.RingTheory.MvPolynomial.LexPlusPowers (3.9s)\n✔ [8949/8987] Built FormalConjecturesForMathlib.RingTheory.SystemOfParameters (4.1s)\n✔ [8950/8987] Built FormalConjecturesForMathlib.Topology.Discrete (2.6s)\n✔ [8951/8987] Built FormalConjecturesForMathlib.NumberTheory.RiemannZetaZeros (6.5s)\n✔ [8952/8987] Built FormalConjecturesForMathlib.Topology.Homogeneous (2.2s)\n✔ [8953/8987] Built FormalConjecturesUtil.Linters.CopyrightLinter (1.3s)\n✔ [8954/8987] Built FormalConjecturesUtil.Linters.ExistsImplicationLinter (1.3s)\n✔ [8955/8987] Built FormalConjecturesForMathlib.NumberTheory.WallSunSunPrimes (5.4s)\n✔ [8956/8987] Built FormalConjecturesForMathlib.Topology.Algebra.InfiniteSum.Real (3.1s)\n✔ [8957/8987] Built FormalConjecturesForMathlib.Topology.CardinalInvariants (3.1s)\n✔ [8958/8987] Built FormalConjecturesForMathlib.Topology.GDelta (2.4s)\n✔ [8959/8987] Built FormalConjecturesForMathlib.RingTheory.IntersectionMultiplicity (4.4s)\n✔ [8960/8987] Built FormalConjecturesForMathlib.Topology.LebesgueCoveringDimension (2.2s)\n✔ [8961/8987] Built FormalConjecturesUtil.Linters.NamespaceLinter (943ms)\n✔ [8962/8987] Built FormalConjecturesUtil.Linters.StubLinter (992ms)\n✔ [8963/8987] Built FormalConjecturesForMathlib.RingTheory.Ideal.Basic (2.3s)\n✔ [8964/8987] Built FormalConjecturesForMathlib.RingTheory.Noetherian.Defs (2.4s)\n✔ [8965/8987] Built FormalConjecturesForMathlib.Topology.MetricSpace.MetricSeparated (2.4s)\n✔ [8966/8987] Built FormalConjecturesUtil.Linters.ImportLinter (1.7s)\n✔ [8967/8987] Built FormalConjecturesForMathlib.NumberTheory.Carmichael (11s)\n✔ [8968/8987] Built FormalConjecturesForMathlib.RingTheory.Valuation.LocalUniformization (4.7s)\n✔ [8969/8987] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.LieDeriv (12s)\n✔ [8970/8987] Built FormalConjecturesForMathlib.SetTheory.Ordinal.PartitionRelation (1.8s)\n✔ [8971/8987] Built FormalConjecturesUtil.Linters.LatexDocstringLinter (1.0s)\n✔ [8972/8987] Built FormalConjecturesUtil.Linters.ModuleDocstringLinter (1.9s)\n✔ [8973/8987] Built FormalConjecturesForMathlib.RingTheory.Ideal.Maximal (1.1s)\n✔ [8974/8987] Built FormalConjecturesUtil.Attributes.AMS (2.0s)\n✔ [8975/8987] Built FormalConjecturesForMathlib.RingTheory.CohenMacaulayModule (1.8s)\n✔ [8976/8987] Built FormalConjecturesForMathlib.RingTheory.Bialgebra.Cohomology (2.8s)\n✔ [8977/8987] Built FormalConjecturesForMathlib.Geometry.OrdinaryLines (18s)\n✔ [8978/8987] Built FormalConjecturesUtil.Attributes.Basic (2.6s)\n✔ [8979/8987] Built FormalConjecturesUtil.Linters.CategoryDocstringLinter (752ms)\n✔ [8980/8987] Built FormalConjecturesUtil.Linters.CategoryLinter (1000ms)\n✔ [8981/8987] Built FormalConjecturesUtil.Linters.FormalProofLinter (1000ms)\n✔ [8982/8987] Built FormalConjecturesUtil.Linters.AMSLinter (1.2s)\n✔ [8983/8987] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet.CenterAction (10s)\n✔ [8984/8987] Built FormalConjecturesForMathlib.NumberTheory.AutomorphicForm.BorelJacquet (3.4s)\n✔ [8985/8987] Built FormalConjecturesForMathlib (2.8s)\n✔ [8986/8987] Built FormalConjecturesUtil (3.2s)\n✔ [8987/8987] Built FormalConjectures.ErdosProblems.«944» (3.2s)\nBuild completed successfully (8987 jobs).\n\n===== build: exit 0 =====\n\n===== proof: lake env lean -o .lake/build/lib/lean/VerifyGridProof.olean VerifyGridProof.lean =====\nVerifyGridProof.lean:14:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n\n===== proof: exit 0 =====\n\n===== check: lake env lean VerifyGridCheck.lean =====\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\nVerifyGridCheck.lean:7:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\n\n===== check: exit 0 =====\n",
+ "machine": {
+  "arch": "x86_64",
+  "cpu_count": 28,
+  "id": "linux-28c-11g-155e20f3",
+  "os": "Linux",
+  "os_release": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_gb": 11,
+  "wsl": true
+ },
+ "matches_expected": true,
+ "reasons": [],
+ "runner_version": "0.0.2",
+ "scan": {
+  "files_scanned": 1,
+  "hits": []
+ },
+ "schema": "verify-grid-result/0",
+ "started_at": "2026-11-28T17:06:15Z",
+ "steps": [
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false init -q .",
+   "duration_s": 0.0,
+   "exit_code": 0,
+   "name": "git-init",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+   "duration_s": 1.8,
+   "exit_code": 0,
+   "name": "git-fetch",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
+   "duration_s": 0.2,
+   "exit_code": 0,
+   "name": "git-checkout",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean --version",
+   "duration_s": 41.6,
+   "exit_code": 0,
+   "name": "lean-version",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake exe cache get",
+   "duration_s": 29.4,
+   "exit_code": 0,
+   "name": "cache-get",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake build FormalConjectures.ErdosProblems.«944»",
+   "duration_s": 64.7,
+   "exit_code": 0,
+   "name": "build",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean -o .lake/build/lib/lean/VerifyGridProof.olean VerifyGridProof.lean",
+   "duration_s": 57.4,
+   "exit_code": 0,
+   "name": "proof",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean VerifyGridCheck.lean",
+   "duration_s": 5.8,
+   "exit_code": 0,
+   "name": "check",
+   "timed_out": false
+  }
+ ],
+ "task_id": "ltos-erdos944.erdos_944",
+ "task_sha256": "0e6625d57c3f8acf0a62daeeb517984acc66f6e5a7b040d3603e22a09040ee6b",
+ "task_type": "claimed_solve_recheck",
+ "toolchain": {
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pinned": "leanprover/lean4:v4.33.1"
+ },
+ "verdict": "pass"
+}

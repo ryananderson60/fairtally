@@ -1,0 +1,504 @@
+{
+ "schema": "verify-grid-queue/0",
+ "updated_at": "2026-11-28",
+ "note": "Verify Grid v0, internal dogfooding. Every input is pinned to a commit; fetched files are also pinned by git blob hash. status: open, agreed or disagreed.",
+ "tasks": [
+  {
+   "id": "ltos-wp-woodin",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve wp-woodin: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wp-woodin.lean",
+      "git_blob_sha1": "a8de6f04010e3eb7e5cc8100431ae09d8034b8b6",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wp-woodin.lean",
+      "git_blob_sha1": "c4a0ba28673a04c80184c063dd89eb6878232148",
+      "role": "statement",
+      "dest": "OMAStatements/S_wp_woodin.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_wp_woodin"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_wp_woodin.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "agreed",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/14782 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-mo-309993",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve mo-309993: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/mo-309993.lean",
+      "git_blob_sha1": "90ba887be6f25728d23e67dda558143fd682d711",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/mo-309993.lean",
+      "git_blob_sha1": "0df2b34f4cec81f3d763ab83f47169b9062d9581",
+      "role": "statement",
+      "dest": "OMAStatements/S_mo_309993.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_mo_309993"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_mo_309993.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "agreed",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28382 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-generalized-path-connectedness-in-proximity-spaces",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-generalized-path-connectedness-in-proximity-spaces: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-generalized-path-connectedness-in-proximity-spaces.lean",
+      "git_blob_sha1": "4307c12bea8ba660f46e9177289265c48c689350",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-generalized-path-connectedness-in-proximity-spaces.lean",
+      "git_blob_sha1": "67e5be8b532e4bc25bb41740fbc4416286f2d55e",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_generalized_path_connectedness_in_proximity_spaces.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_generalized_path_connectedness_in_proximity_spaces"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_generalized_path_connectedness_in_proximity_spaces.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "agreed",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/14234 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-mo-114101",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve mo-114101: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/mo-114101.lean",
+      "git_blob_sha1": "7482cedbdb13f21af5692642a1e652b6f4fff41c",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/mo-114101.lean",
+      "git_blob_sha1": "78b0adf81684cd61ee99a054b3fe7f37b31c9d13",
+      "role": "statement",
+      "dest": "OMAStatements/S_mo_114101.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_mo_114101"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_mo_114101.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "agreed",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/27214 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-arxiv-2302.08394",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2302.08394: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2302.08394.lean",
+      "git_blob_sha1": "63caaa2240c1b3efd652f6cbd3f33b83c3bb3627",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2302.08394.lean",
+      "git_blob_sha1": "3fed13f3bfa7d88787abbe16bf34043c290bc55a",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2302_08394.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2302_08394"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2302_08394.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/16507 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-outward-reloid-of-composition-vs-composition-of-outward-reloids",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-outward-reloid-of-composition-vs-composition-of-outward-reloids: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-outward-reloid-of-composition-vs-composition-of-outward-reloids.lean",
+      "git_blob_sha1": "0371cdc76c29c7993c872c8d00d6da2bfc1b89ce",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-outward-reloid-of-composition-vs-composition-of-outward-reloids.lean",
+      "git_blob_sha1": "9006e40293adc711d979f9af313699d645224c4b",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_outward_reloid_of_composition_vs_composition_of_outward_reloids.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_outward_reloid_of_composition_vs_composition_of_outward_reloids"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_outward_reloid_of_composition_vs_composition_of_outward_reloids.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/14753 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid.lean",
+      "git_blob_sha1": "0f13b42380b3b052cc2e444718d47f04432290aa",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-infinite-distributivity-of-meet-over-join-for-a-principal-funcoid.lean",
+      "git_blob_sha1": "c9b7995c744fc5715452aa6bfec127138f681323",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_infinite_distributivity_of_meet_over_join_for_a_principal_funcoid.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_infinite_distributivity_of_meet_over_join_for_a_principal_funcoid"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_infinite_distributivity_of_meet_over_join_for_a_principal_funcoid.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/13931 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-erdos944.erdos_944",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve Erdos944.erdos_944: does the merged 459 KB proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos944.erdos_944.lean",
+      "git_blob_sha1": "d13f0867a183fc483cdf63dde14d01a01b08c1be",
+      "role": "proof"
+     }
+    ],
+    "build_modules": [
+     "FormalConjectures.ErdosProblems.«944»"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.Erdos944.erdos_944 := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 14,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "build_min": 60,
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "agreed",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/16263 (merged; its `check` run concluded CANCELLED, so no CI verdict is on record). This task is our own first compile of it."
+  },
+  {
+   "id": "cslib-frontier-pr8920",
+   "type": "build_replay",
+   "title": "Build replay: cslib-frontier Word-RAM dense XORSAT module at its merge commit",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/cslib-community/cslib-frontier",
+     "commit": "a0c64ae59a94a949a56842fe1fd45266b234f2b3",
+     "toolchain": "leanprover/lean4:v4.36.0-rc2"
+    },
+    "mathlib_cache": true,
+    "build_modules": [
+     "CslibFrontier.Algorithms.WordRAM.XORSATDense"
+    ],
+    "scan_paths": [
+     "CslibFrontier/Algorithms/WordRAM/XORSATDense.lean"
+    ],
+    "target_decls": [
+     "Cslib.Algorithms.WordRAM.XORSATDense.decidesInTime_decide",
+     "Cslib.Algorithms.WordRAM.XORSATDense.uniformDecidableInTime_decide"
+    ]
+   },
+   "needs": {
+    "ram_gb": 10,
+    "disk_gb": 14,
+    "est_minutes": 90,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "build_min": 120,
+    "check_min": 20
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Merge commit of https://github.com/cslib-community/cslib-frontier/pull/8920 (our own merged pull request)."
+  },
+  {
+   "id": "cslib-frontier-pr8970",
+   "type": "build_replay",
+   "title": "Build replay: cslib-frontier SemiCircuit.OfCircuit module at its merge commit",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/cslib-community/cslib-frontier",
+     "commit": "6ee0ad4284fbcc7cfcd17fb0269b05b2de1ce8cd",
+     "toolchain": "leanprover/lean4:v4.36.0-rc2"
+    },
+    "mathlib_cache": true,
+    "build_modules": [
+     "CslibFrontier.Computability.Circuit.Boolean.SemiCircuit.OfCircuit"
+    ],
+    "scan_paths": [
+     "CslibFrontier/Computability/Circuit/Boolean/SemiCircuit/OfCircuit.lean"
+    ],
+    "target_decls": [
+     "Cslib.Circuits.Boolean.SemiCircuit.wellFormed_ofCircuitBinary",
+     "Cslib.Circuits.Boolean.SemiCircuit.out_eval_ofCircuitBinary"
+    ]
+   },
+   "needs": {
+    "ram_gb": 10,
+    "disk_gb": 14,
+    "est_minutes": 15,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "build_min": 120,
+    "check_min": 20
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "agreed",
+   "note": "Merge commit of https://github.com/cslib-community/cslib-frontier/pull/8970 (our own merged pull request)."
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "agree": true,
+ "check_output_identical": true,
+ "checked_at": "2026-11-28T17:11:47Z",
+ "differences": [],
+ "machines": [
+  "linux-16c-23g-92c27003",
+  "linux-28c-11g-155e20f3"
+ ],
+ "matches_expected": true,
+ "results": [
+  "linux-16c-23g-92c27003-20261128T164942Z.json",
+  "linux-28c-11g-155e20f3-20261128T165053Z.json"
+ ],
+ "schema": "verify-grid-agreement/0",
+ "task_id": "ltos-wp-woodin",
+ "task_sha256": "4183173f68e3bd9503fc18275287f8f3ce908968e6f9f189f8ddcfa3db0e3e70",
+ "verdict": "pass"
+}

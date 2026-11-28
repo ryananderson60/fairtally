@@ -1,0 +1,19 @@
+{
+ "agree": true,
+ "check_output_identical": true,
+ "checked_at": "2026-11-28T17:11:47Z",
+ "differences": [],
+ "machines": [
+  "linux-16c-23g-92c27003",
+  "linux-28c-11g-155e20f3"
+ ],
+ "matches_expected": true,
+ "results": [
+  "linux-16c-23g-92c27003-20261128T165345Z.json",
+  "linux-28c-11g-155e20f3-20261128T170432Z.json"
+ ],
+ "schema": "verify-grid-agreement/0",
+ "task_id": "ltos-opg-generalized-path-connectedness-in-proximity-spaces",
+ "task_sha256": "a1d96d9f9fa414aab067c55082611fcc3667e1ba77a9dd01d6c26eb469ca312d",
+ "verdict": "pass"
+}

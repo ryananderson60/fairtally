@@ -1,0 +1,19 @@
+{
+ "agree": true,
+ "check_output_identical": true,
+ "checked_at": "2026-11-28T17:11:47Z",
+ "differences": [],
+ "machines": [
+  "linux-16c-23g-92c27003",
+  "linux-28c-11g-155e20f3"
+ ],
+ "matches_expected": true,
+ "results": [
+  "linux-16c-23g-92c27003-20261128T170039Z.json",
+  "linux-28c-11g-155e20f3-20261128T170940Z.json"
+ ],
+ "schema": "verify-grid-agreement/0",
+ "task_id": "ltos-erdos944.erdos_944",
+ "task_sha256": "0e6625d57c3f8acf0a62daeeb517984acc66f6e5a7b040d3603e22a09040ee6b",
+ "verdict": "pass"
+}
