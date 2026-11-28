@@ -1,15 +1,10 @@
 # Contributing
 
-Thank you for helping. There are two kinds of contribution: CPU results and agent-task submissions. Both arrive as pull requests to this repository and nowhere else.
-
-## Claiming a task
-
-1. Pick a task in [tasks/queue.json](tasks/queue.json).
-2. Open an issue titled `claim: <task-id>` (or comment on the existing issue for that task). Say whether you will use an AI agent.
-3. For `agent` tasks, a maintainer replies with the exact Lean statements and names before you start, so nobody proves the wrong thing.
-4. A claim expires after 14 days without a linked draft pull request. Claims are not exclusive: the first green, reviewed submission is accepted, and a later independent one still earns review credit if it is better.
+Thank you for helping. Volunteers contribute CPU results: run the reviewed timing probes and open a pull request to this repository that adds the result file. Nothing goes to upstream libraries from volunteers; do not open pull requests or issues there.
 
 CPU tasks need no claim. Run them any time; more machines make a find stronger.
+
+The `agent` tasks in [tasks/queue.json](tasks/queue.json) are maintainer work and are not open to outside contributors. The submission rules below describe how the maintainer's own agent work is checked.
 
 ## CPU results
 
@@ -20,7 +15,7 @@ runner/fairtally-run --batch cslib-open
 
 Then open a pull request that **adds only** the new file under `results/`. Do not edit it: CI checks it against `schema/result.schema.json`, checks that it was produced with the reviewed probe hash and the pinned library commit, and rejects edits to existing result files. Timings are self-reported, so a maintainer reproduces a find before it counts.
 
-## Agent-task submissions
+## Agent-task submissions (maintainer only)
 
 Put your files in `submissions/<task-id>/`:
 
@@ -65,7 +60,7 @@ These are the points library reviewers raise first, so we check them here:
 1. CI is green (static checks, and for submissions the Lean build and axiom check).
 2. A maintainer checks that the pull request touches only `results/` or `submissions/<task-id>/`, that the statements say what the task asks, and runs the upstream checklist.
 3. Merged here. The board ([data/board.json](data/board.json)) is updated in a separate maintainer pull request.
-4. Upstreaming: a maintainer batches reviewed work into small upstream pull requests that follow the library's own rules, credits every author as a co-author, and links the upstream pull request on the board.
+4. Upstreaming: only a maintainer opens upstream pull requests, in small batches that follow the library's own rules, and links them on the board.
 
 ## How ribbons are awarded
 

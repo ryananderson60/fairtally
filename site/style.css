@@ -283,3 +283,4 @@ footer p{margin:4px 0}
 .prose p,.prose li{max-width:70ch}
 .prose ul,.prose ol{padding-left:20px}
 .prose ul li::marker{color:var(--accent)}
+.list .chip,.ledger .chip{white-space:normal;text-align:left}

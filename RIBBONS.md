@@ -6,7 +6,7 @@ Ribbons are public credit on the board ([data/board.json](data/board.json), show
 |---|---|---|
 | **Bug Hunter** | A slowdown you reported or measured first is reproduced by a maintainer on a second machine and is either fixed upstream or acknowledged by the library's maintainers (issue or pull request). | Your result file or report here, and the upstream issue or pull request |
 | **Speed Fixer** | A fix you wrote that makes executed library code asymptotically faster merges upstream, with a before/after benchmark. | The merged upstream pull request |
-| **Proof Contributor** | A proof you wrote merges upstream, either directly or batched from a reviewed submission here with you credited as co-author. | The merged upstream pull request (and your submission here, if batched) |
+| **Proof Contributor** | A proof you wrote merges upstream. Proof tasks are not open to outside contributors at present. | The merged upstream pull request |
 | **Reviewer** | A review you wrote here changed the outcome: it caught a wrong statement, a missing reuse, a false timing, or it was the second review that cleared a merge. | The review comment and the change it led to |
 
 ## Rules

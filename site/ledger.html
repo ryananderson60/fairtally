@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Runtime Ledger</title>
-<meta name="description" content="Confirmed cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status. Fairtally, a project of Sentria Inc.">
+<meta name="description" content="Cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status. Fairtally, a project of Sentria Inc.">
 <meta name="theme-color" content="#1f6f5c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fairtally">
 <meta property="og:url" content="https://fairtallylabs.com/ledger.html">
 <meta property="og:title" content="Runtime Ledger">
-<meta property="og:description" content="Confirmed cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status.">
+<meta property="og:description" content="Cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status.">
 <meta property="og:image" content="https://fairtallylabs.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Fairtally: Find a runtime bug, get on the ledger. Chart: a 17-gate refuter test in cslib-frontier took 345 s before the fix in #8970 and 31 ms after.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Runtime Ledger">
-<meta name="twitter:description" content="Confirmed cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status.">
+<meta name="twitter:description" content="Cases where proved-correct Lean code ran in exponential time when executed, with before/after timings and fix status.">
 <meta name="twitter:image" content="https://fairtallylabs.com/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -36,7 +36,7 @@
     </a>
     <div class="right">
       <nav aria-label="Sections">
-        <a href="ledger.html">Runtime Ledger</a><a href="./#board">Board</a><a href="./#ladder">The ladder</a><a href="./#receipts">Receipts</a><a href="./#lend">Lend compute</a>
+        <a href="ledger.html">Runtime Ledger</a><a href="./#board">Board</a><a href="./#receipts">Receipts</a><a href="./#lend">Run a probe</a>
       </nav>
       <button class="theme" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
     </div>
@@ -45,13 +45,13 @@
   <main>
   <div class="hero rise">
     <h1>Runtime Ledger</h1>
-    <p class="lede">Lean's kernel checks that proofs about a definition are correct. It does not check that the code runs fast. This ledger lists confirmed cases where executable Lean code was accidentally exponential, with the probe that shows it and the status of its fix.</p>
+    <p class="lede">Lean's kernel checks that proofs about a definition are correct. It does not check that the code runs fast. This ledger lists cases where executable Lean code was accidentally exponential, with the probe that shows it and the status of its fix.</p>
     <p class="stamp">Last updated 2026-11-27. So far every entry is in <a href="https://github.com/cslib-community/cslib-frontier" target="_blank" rel="noopener">cslib-frontier</a>. Timings are from one machine, wall time: they show growth, not exact speed.</p>
   </div>
 
   <section id="entries">
     <h2>Entries</h2>
-    <p class="sub">Only one entry is fixed upstream so far. The other two are confirmed on one machine; their fixes are not yet submitted, and they will be updated here with the merged pull request's own benchmark.</p>
+    <p class="sub">Only one entry is fixed upstream so far. The other two are reproduced on one machine only, so they are not yet confirmed: that needs a second machine. The library's maintainers have not yet been notified and no fix pull request is open. They will be updated here with the merged pull request's own benchmark.</p>
     <div class="lg-legend" aria-hidden="true"><span><i class="bf"></i>before</span><span><i class="af"></i>after</span><span><i class="un"></i>under 1 ms</span>log scale, 1 ms to 1,000 s</div>
     <div class="tablecard">
     <table class="ledger">
@@ -73,7 +73,7 @@
           <td data-k="After" class="num">under 1 ms<br><span class="note">local measurement of a drafted fix</span></td>
           <td data-k="Log scale"><svg class="dp" viewBox="0 0 218 44" role="img" aria-label="Before 37.8 s, after under 1 ms in a local measurement of a drafted fix"><line class="trk" x1="14" x2="204" y1="16" y2="16"/><line class="tk" x1="14" x2="14" y1="24" y2="28"/><line class="tk" x1="109" x2="109" y1="24" y2="28"/><line class="tk" x1="204" x2="204" y1="24" y2="28"/><text x="14" y="40" text-anchor="start">1 ms</text><text x="109" y="40" text-anchor="middle">1 s</text><text x="204" y="40" text-anchor="end">1,000 s</text><line class="lk" pathLength="1" x1="159" x2="14" y1="16" y2="16"/><circle class="bf" cx="159" cy="16" r="6"/><circle class="un" cx="14" cy="16" r="5"/></svg></td>
           <td data-k="Cause">Each node's count re-ran its successors' counts.</td>
-          <td data-k="Status"><span class="chip OPEN">confirmed</span><br>Fix pull request not yet open.</td>
+          <td data-k="Status"><span class="chip OPEN">reproduced on one machine</span><br>Maintainers not yet notified; fix pull request not yet open.</td>
         </tr>
         <tr>
           <td data-k="#" class="n1">3</td>
@@ -82,7 +82,7 @@
           <td data-k="After" class="num">not yet</td>
           <td data-k="Log scale"><svg class="dp" viewBox="0 0 218 44" role="img" aria-label="Before 23.8 s, no fix yet"><line class="trk" x1="14" x2="204" y1="16" y2="16"/><line class="tk" x1="14" x2="14" y1="24" y2="28"/><line class="tk" x1="109" x2="109" y1="24" y2="28"/><line class="tk" x1="204" x2="204" y1="24" y2="28"/><text x="14" y="40" text-anchor="start">1 ms</text><text x="109" y="40" text-anchor="middle">1 s</text><text x="204" y="40" text-anchor="end">1,000 s</text><circle class="bf" cx="152.6" cy="16" r="6"/></svg></td>
           <td data-k="Cause">Stored prefixes are closures that re-run earlier minimisations (by reading the code).</td>
-          <td data-k="Status"><span class="chip OPEN">confirmed</span><br>Fix planned, not started.</td>
+          <td data-k="Status"><span class="chip OPEN">reproduced on one machine</span><br>Maintainers not yet notified; fix pull request not yet open. Fix planned, not started.</td>
         </tr>
       </tbody>
     </table>
@@ -106,10 +106,10 @@
     <h2>How to report a case</h2>
     <ol>
       <li>Open an issue in <a href="https://github.com/ryananderson60/fairtally/issues" target="_blank" rel="noopener">the Fairtally repo</a> with the definition, who executes it, the probe file and the timing table.</li>
-      <li>We rerun the probe on a second machine before anything is listed.</li>
+      <li>We rerun the probe on a second machine before an entry is marked confirmed.</li>
       <li>Fixes go upstream in small pull requests that follow the library's own rules, one topic each, with a benchmark. Please do not flood maintainers with unreviewed reports.</li>
     </ol>
-    <p>No probe of your own yet? Lend compute to the existing ones: see <a href="./#lend">Lend compute</a>, or tell your AI coding agent to <code>Read https://fairtallylabs.com/join.txt and follow it</code>.</p>
+    <p>No probe of your own yet? Lend compute to the existing ones: see <a href="./#lend">Run a probe</a>, or tell your AI coding agent to <code>Read https://fairtallylabs.com/join.txt and follow it</code>.</p>
   </section>
 
   <section id="disclosure" class="prose">
@@ -120,6 +120,7 @@
 
   <footer>
     <p>A project of Sentria Inc.</p>
+    <p>Background: <a href="ladder.html">the ladder to P vs NP</a> (aspirational; we make no claim of progress on it).</p>
   </footer>
 </div>
 <script>
