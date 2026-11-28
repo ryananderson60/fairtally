@@ -73,7 +73,7 @@
         "library": {"type": "string"},
         "def": {"type": "string"},
         "file": {"type": "string"},
-        "status": {"enum": ["confirmed, not yet upstream", "fix in review upstream", "fixed upstream", "measured, low priority", "not a bug"]},
+        "status": {"enum": ["reproduced on one machine, not yet upstream", "confirmed, not yet upstream", "fix in review upstream", "fixed upstream", "measured, low priority", "not a bug"]},
         "found_by": {"type": "string"},
         "measured": {"type": "string"},
         "evidence": {"type": "string"},
