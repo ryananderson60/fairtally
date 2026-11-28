@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T00:10:27Z",
+  "generated_at": "2026-11-28T03:58:36Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 4,
-    "open": 1,
+    "merged": 5,
+    "open": 2,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 4,
-        "OPEN": 1,
+        "MERGED": 5,
+        "OPEN": 2,
         "CLOSED": 0
       },
       "prs": [
@@ -83,16 +83,46 @@
         {
           "number": 9000,
           "title": "refactor(AffineDisperser4n): one candidate construction for the final search",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-27T21:52:29Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-28T03:07:30Z",
+          "closed": "2026-11-28T03:07:30Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9000",
-          "additions": 86,
+          "additions": 96,
           "deletions": 56,
-          "merged_by": null,
+          "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": "Factors the refuter's final search into one candidate construction and proves it has at most 2^d candidates, one of which exposes the smaller circuit's mistake.",
+          "needs_summary": false
+        },
+        {
+          "number": 9030,
+          "title": "perf(BranchingProgram/Nondeterministic): store path counts in one pass",
+          "state": "OPEN",
+          "created": "2026-11-28T00:52:15Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9030",
+          "additions": 372,
+          "deletions": 2,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "Speeds up counting paths in a nondeterministic branching program: the old recursion can take exponential time; the new code passes counts down once and skips nodes no path reaches.",
+          "needs_summary": false
+        },
+        {
+          "number": 9055,
+          "title": "feat(WordRAM/Refuter4n): packed state of the 4n - 9d refuter and its invariant",
+          "state": "OPEN",
+          "created": "2026-11-28T03:47:09Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9055",
+          "additions": 873,
+          "deletions": 1,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "Packs the refuter's state into machine words (gate table, equations, pairs, substitution rows) and proves the packed state represents the pure one. Block 1 of the Milestone 4 running-time work; no running time claimed yet.",
           "needs_summary": false
         }
       ]
@@ -148,6 +178,11 @@
           "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7230624488",
           "created": "2026-11-28T00:04:21Z",
           "first_line": "Thanks for the guidance on the packed Word-RAM milestone. Before building the remaining blocks, four scoping questions so we don't build on a guessed contract:"
+        },
+        {
+          "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767",
+          "created": "2026-11-28T00:39:29Z",
+          "first_line": "Thanks. Restating your answers as the working checklist for the structured-code milestone, so each PR can point at a line:"
         }
       ]
     }

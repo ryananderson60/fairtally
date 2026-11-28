@@ -1,0 +1,11 @@
+{
+  "_note": "Hand-written one-line summaries, each taken from the PR body. Everything else in contributions.json (numbers, titles, states, dates, URLs) comes from GitHub via tools/build_data.py. A PR with no entry here is shown with summary null and needs_summary true.",
+  "cslib-community/cslib-frontier#8920": "A Word-RAM program for dense XOR-SAT (Gaussian elimination over F2, one row per machine word), proved correct and proved to run in at most 30(m+1)(n+1) word instructions. A step toward the refuter running time.",
+  "cslib-community/cslib-frontier#8970": "Fixes a gate lookup that recomputed every earlier gate, which made building the refuter's initial state take exponential time when executed. It now takes one pass (a 17-gate test went from 345 s to 31 ms on one machine).",
+  "cslib-community/cslib-frontier#8971": "Proves the 4n - 9d refuter loop takes at most 5n + 7 * size steps and bounds the size of every state it visits.",
+  "cslib-community/cslib-frontier#8972": "Proves every equation name used during the refuter run stays below 5n + 7 * size, closing the gap #8971 stated.",
+  "cslib-community/cslib-frontier#9000": "Factors the refuter's final search into one candidate construction and proves it has at most 2^d candidates, one of which exposes the smaller circuit's mistake.",
+  "lacker/complexity#1": "Proposed updates to two matrix-multiplication exponent records with sources. Closed without merging.",
+  "cslib-community/cslib-frontier#9055": "Packs the refuter's state into machine words (gate table, equations, pairs, substitution rows) and proves the packed state represents the pure one. Block 1 of the Milestone 4 running-time work; no running time claimed yet.",
+  "cslib-community/cslib-frontier#9030": "Speeds up counting paths in a nondeterministic branching program: the old recursion can take exponential time; the new code passes counts down once and skips nodes no path reaches."
+}
