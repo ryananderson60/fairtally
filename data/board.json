@@ -81,11 +81,11 @@
       "library": "cslib-frontier",
       "def": "NBP.paths / NBP.pathCount",
       "file": "CslibFrontier/Computability/BranchingProgram/Nondeterministic.lean",
-      "status": "reproduced on one machine, not yet upstream",
+      "status": "fix in review upstream",
       "found_by": "ryananderson60",
-      "measured": "ladder n = 18: 7.0 s, n = 20: 37.8 s and 40.5 s in two measurements, n = 22: over 120 s (one machine)",
+      "measured": "ladder n = 18: 7.0 s, n = 20: 37.8 s and 40.5 s in two measurements, n = 22: over 120 s (one machine); second machine (clean CI): n = 20 in 25.7 s",
       "evidence": "docs/scanner-results.md section 1",
-      "upstream_pr": null,
+      "upstream_pr": "https://github.com/cslib-community/cslib-frontier/pull/9030",
       "task": "cpu-nbp-paths"
     },
     {
@@ -93,9 +93,9 @@
       "library": "cslib-frontier",
       "def": "rrvWeakDesign",
       "file": "CslibFrontier/Foundations/Combinatorics/AffineDisperser/Li/LinearStrongExtractor.lean",
-      "status": "reproduced on one machine, not yet upstream",
+      "status": "confirmed, not yet upstream",
       "found_by": "ryananderson60",
-      "measured": "t = 3: 172 ms, t = 4: 23.8 s, t = 5: over 120 s (one machine)",
+      "measured": "t = 3: 172 ms, t = 4: 23.8 s, t = 5: over 120 s (one machine); second machine (clean CI): t = 4 in 13.4 s",
       "evidence": "docs/scanner-results.md section 2",
       "upstream_pr": null,
       "task": "cpu-rrv-weak-design"
