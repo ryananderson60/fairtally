@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T20:11:06Z",
+  "generated_at": "2026-11-28T23:39:02Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 10,
-    "open": 0,
+    "merged": 11,
+    "open": 1,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 10,
-        "OPEN": 0,
+        "MERGED": 11,
+        "OPEN": 1,
         "CLOSED": 0
       },
       "prs": [
@@ -169,6 +169,36 @@
           "author": "ryananderson60",
           "summary": "A contract for evaluating the target function inside the refuter on the Word-RAM: fixed code, framed workspace, and every call charged. Milestone 4.",
           "needs_summary": false
+        },
+        {
+          "number": 9166,
+          "title": "feat(WordRAM/XORSATDense): callable elimination with framed certificates",
+          "state": "MERGED",
+          "created": "2026-11-28T21:50:00Z",
+          "merged": "2026-11-28T23:24:45Z",
+          "closed": "2026-11-28T23:24:45Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9166",
+          "additions": 414,
+          "deletions": 99,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
+        },
+        {
+          "number": 9167,
+          "title": "feat(WordRAM/Refuter4n): packed primitive operations with `Rep` transport",
+          "state": "OPEN",
+          "created": "2026-11-28T21:50:09Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9167",
+          "additions": 1184,
+          "deletions": 0,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
         }
       ]
     },

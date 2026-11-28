@@ -459,10 +459,12 @@ def render(d):
         o.append("</div>")
         if any(n.get("expand") for n in tn):
             parts = ["%d proved locally" % bcount["local"]]
+            if bcount["merged"]:
+                parts.insert(0, "%d merged upstream" % bcount["merged"])
             if bcount["progress"]:
                 parts.append("%d in progress" % bcount["progress"])
             o.append('<details class="vz-inside" id="inside"><summary>%s<span class="vz-sum-t">Inside item %d: block 2</span>'
-                     '<span class="vz-sum-d">%d parts: %s. All local: none is a pull request and none has had an upstream review.</span>'
+                     '<span class="vz-sum-d">%d parts: %s. The local parts are not merged: each one becomes a pull request in turn.</span>'
                      '<span class="vz-sum-b" data-show="Show the %d parts" data-hide="Hide the parts"></span></summary>'
                      % (CHEV, xnum, len(blocks), ", ".join(parts), len(blocks)))
             o.append('<div class="vz-two">%s%s</div>' % (group_html("pure"), group_html("elim")))

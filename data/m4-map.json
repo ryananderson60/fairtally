@@ -62,10 +62,10 @@
     },
     {
       "key": "review",
-      "label": "approved, not merged",
-      "short": "approved, open",
-      "def": "An open upstream pull request with an approving review, signed by one of the project's coordinator agents. It can still change before it merges.",
-      "tile": "approved upstream, not merged"
+      "label": "in review upstream",
+      "short": "in review",
+      "def": "An upstream pull request that is open and not merged yet. It has had no approving review unless its row says so, and it can still change before it merges.",
+      "tile": "in review upstream, not merged"
     },
     {
       "key": "local",
@@ -97,7 +97,7 @@
     },
     {
       "key": "open",
-      "title": "Open: approved upstream or proved locally",
+      "title": "Open: in review upstream or proved locally",
       "arrow": "to be composed into"
     },
     {
@@ -302,18 +302,27 @@
       "level": "item",
       "num": 5,
       "tier": "open",
-      "status": "local",
+      "status": "review",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the callable elimination, the state operations, the searches, programs for all 11 refuter steps and the dispatch that selects among them are proved on our machines (targeted build green at fd09ed42). Our own fresh review of the dispatch is done: 7 findings, fixed except style items kept for the pull requests. It is rebased locally onto upstream main (Lean v4.37.0-rc1), with a green targeted build at ff263442. Next: the pull requests. There is no pull request yet and no upstream review.",
+      "what": "Block 2: Word-RAM code for one refuter step, opened upstream as a stack of 14 small pull requests (trickle mode, at most 2 open). 1 of 14 is merged: #9166, the callable elimination. #9167 (packed primitive operations) is open and has had no approving review yet. The remaining blocks (the state operations, the searches, programs for all 11 refuter steps and the dispatch) are proved on our machines (targeted build green) and are not pull requests yet.",
       "bounds": [],
-      "links": [],
+      "links": [
+        {
+          "label": "PR #9166 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9166"
+        },
+        {
+          "label": "PR #9167 (open)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9167"
+        }
+      ],
       "uses": [
         "c2",
         "c4",
         "dispatch"
       ],
       "expand": true,
-      "flag": "rebased locally, pull requests next"
+      "flag": "in review upstream: 1 of 14 PRs merged (#9166), #9167 open"
     },
     {
       "id": "c8",
@@ -414,7 +423,7 @@
       "id": "elimcall",
       "level": "block",
       "group": "elim",
-      "status": "local",
+      "status": "merged",
       "title": "Callable elimination",
       "what": "The elimination program of #8920 with a frame, so other programs can call it in their own memory window, plus its row pass as a public routine.",
       "lean": [
@@ -436,6 +445,12 @@
       ],
       "uses": [
         "c2"
+      ],
+      "links": [
+        {
+          "label": "PR #9166",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9166"
+        }
       ]
     },
     {
@@ -1497,7 +1512,7 @@
     "left": [
       {
         "id": "c7",
-        "text": "proved and rebased locally; next, a stack of small pull requests (current proposal: about 13, can change)"
+        "text": "1 of 14 pull requests merged (#9166); #9167 open, the rest follow one or two at a time"
       },
       {
         "id": "c8",
@@ -1509,20 +1524,20 @@
       }
     ],
     "estimate": "Estimate, not a promise: best case late December 2026, most likely early to mid January 2027.",
-    "next_up": "open item 5 as pull requests. It is rebased locally onto upstream main (Lean v4.37.0-rc1) with a green targeted build.",
+    "next_up": "get #9167 reviewed and open the next pull request of the item 5 stack as each one merges.",
     "cards": [
       {
         "h": "Happening now",
         "li": [
-          "Item 5 (block 2) is complete on our machines: build green, reviewed by us, and rebased onto the library's new Lean version.",
+          "Item 5 (block 2) is in review upstream: 1 of 14 pull requests is merged (#9166, the callable elimination) and #9167 is open. The rest is complete on our machines: build green, reviewed by us.",
           "Item 8's design is written and reviewed by us. One design point (the step-choice code) is still open. No code yet.",
-          "None of this local work has had an upstream review."
+          "#9166 had an upstream review before it merged; #9167 has had none yet, and the local blocks have had none."
         ]
       },
       {
         "h": "Next",
         "li": [
-          "Open item 5 as a stack of small pull requests (current proposal: about 13, can change).",
+          "Keep opening item 5 as small pull requests, one or two at a time, as each merges.",
           "Then build item 8: about 6 pull requests (estimate), the largest piece still to write. It includes the step-choice code.",
           "Then item 9, which is small."
         ]
