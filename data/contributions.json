@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T04:27:56Z",
+  "generated_at": "2026-11-28T05:16:20Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 6,
-    "open": 1,
+    "merged": 7,
+    "open": 0,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 6,
-        "OPEN": 1,
+        "MERGED": 7,
+        "OPEN": 0,
         "CLOSED": 0
       },
       "prs": [
@@ -98,14 +98,14 @@
         {
           "number": 9030,
           "title": "perf(BranchingProgram/Nondeterministic): store path counts in one pass",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-28T00:52:15Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-28T05:04:29Z",
+          "closed": "2026-11-28T05:04:29Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9030",
           "additions": 370,
           "deletions": 2,
-          "merged_by": null,
+          "merged_by": "edemaine",
           "author": "ryananderson60",
           "summary": "Speeds up counting paths in a nondeterministic branching program: the old recursion can take exponential time; the new code passes counts down once and skips nodes no path reaches.",
           "needs_summary": false
