@@ -1,0 +1,70 @@
+import Cslib.Computability.Circuit.Program
+
+/-!
+Probe: `Cslib.Circuits.Program.eval` (and `Program.depths`) on a ladder program, leanprover/cslib
+at 18852ce9cdcbfdcf13c30603238b560c8abc0639. Same ladder as the first-machine probe
+(ProbeProgramEval.lean): gate 0 = add(x0, x0), gate 1 = add(gate 0, x0),
+gate k = add(gate (k-1), gate (k-2)).
+
+VARIANT selects what is timed (one process per size and variant):
+* upstream : `Program.eval` as defined upstream (Program.lean:311-320)
+* depths   : `Program.depths` upstream (Program.lean:351-358), same `Fin.lastCases` shape
+* lazy     : local copy of `Program.eval` with the last gate computed only for the last index
+* onepass  : local one-pass evaluator (Array, one push per gate), the fix sketch
+-/
+
+open Cslib.Circuits
+
+def timeIt (label : String) (f : Unit → String) : IO Unit := do
+  let t0 ← IO.monoMsNow
+  let v := f ()
+  IO.println s!"{label} -> {v}"
+  let t1 ← IO.monoMsNow
+  IO.println s!"  {t1 - t0} ms"
+
+def addSig : Signature where
+  Op := Unit
+  Arity := fun _ => 2
+
+def addInterp : Interpretation addSig Nat := fun _ args =>
+  args ⟨0, by simp [addSig]⟩ + args ⟨1, by simp [addSig]⟩
+
+/-- Ladder program with `g` gates over one input. -/
+def ladder : (g : Nat) → Program addSig 1 g
+  | 0 => .empty
+  | g + 1 =>
+    let w : Fin 2 → Wire 1 g :=
+      if h : 2 ≤ g then
+        fun i => if i = 0 then .gate ⟨g - 1, by omega⟩ else .gate ⟨g - 2, by omega⟩
+      else if h1 : 1 ≤ g then
+        fun i => if i = 0 then .gate ⟨g - 1, by omega⟩ else .input 0
+      else fun _ => .input 0
+    .gate (ladder g) { op := (), wires := w }
+
+/-- Upstream shape, but the last gate is evaluated only when the last index is asked for. -/
+def evalLazy {σ : Signature} {n : Nat} {U : Type} (i : Interpretation σ U) (x : Fin n → U) :
+    {g : Nat} → Program σ n g → Fin g → U
+  | 0, .empty => Fin.elim0
+  | g + 1, .gate p line => fun j =>
+      if h : j.val = g then line.eval i x (evalLazy i x p)
+      else evalLazy i x p ⟨j.val, by omega⟩
+
+/-- One pass: every gate value is computed once and pushed onto an array. -/
+def evalArray {σ : Signature} {n : Nat} {U : Type} [Inhabited U] (i : Interpretation σ U)
+    (x : Fin n → U) : {g : Nat} → Program σ n g → Array U
+  | 0, .empty => #[]
+  | _ + 1, .gate p line =>
+      let a := evalArray i x p
+      a.push (i line.op fun k => match line.wires k with
+        | .input j => x j
+        | .gate j => a[j.val]!)
+
+def value (g : Nat) : String :=
+  match "VARIANT" with
+  | "upstream" => toString ((ladder (g + 1)).eval addInterp (fun _ => 1) (Fin.last g))
+  | "depths" => toString ((ladder (g + 1)).depths (Fin.last g))
+  | "lazy" => toString (evalLazy addInterp (fun _ => 1) (ladder (g + 1)) (Fin.last g))
+  | "onepass" => toString ((evalArray addInterp (fun _ => 1) (ladder (g + 1)))[g]!)
+  | _ => "unknown variant"
+
+#eval timeIt "VARIANT g={n}" fun _ => value {n}
