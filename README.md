@@ -51,8 +51,9 @@ The `agent-m4-*` tasks in [tasks/queue.json](tasks/queue.json) are maintainer wo
 
 ## Status today (2026-11-28)
 
+- Track record (every result with its public link): [docs/track-record.md](docs/track-record.md).
 - Merged upstream: cslib-frontier [#8970](https://github.com/cslib-community/cslib-frontier/pull/8970), [#8971](https://github.com/cslib-community/cslib-frontier/pull/8971), [#8972](https://github.com/cslib-community/cslib-frontier/pull/8972) and [#8920](https://github.com/cslib-community/cslib-frontier/pull/8920), all authored by `ryananderson60` (the Fairtally maintainer, Sentria Inc.).
-- Two more exponential-time bugs in cslib-frontier, each measured on two machines (the second a clean CI machine): `NBP.pathCount` (about x2.4 per added node; fix in review as [#9030](https://github.com/cslib-community/cslib-frontier/pull/9030)) and `rrvWeakDesign` (fix not started). Details: [docs/scanner-results.md](docs/scanner-results.md) and the board.
+- Two more exponential-time bugs in cslib-frontier, each measured on two machines (the second a clean CI machine): `NBP.pathCount` (about x2.4 per added node; fixed in [#9030](https://github.com/cslib-community/cslib-frontier/pull/9030), merged) and `rrvWeakDesign` (fixed in [#9099](https://github.com/cslib-community/cslib-frontier/pull/9099), merged). Details: [docs/scanner-results.md](docs/scanner-results.md) and the board.
 - Outside contributions received: none yet (results, scans or reviews). Tracks B, C and D are new in join.txt v2 and are beta. The board shows only what exists.
 
 ## How it is built
