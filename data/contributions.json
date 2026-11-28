@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T03:58:36Z",
+  "generated_at": "2026-11-28T04:27:56Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 5,
-    "open": 2,
+    "merged": 6,
+    "open": 1,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 5,
-        "OPEN": 2,
+        "MERGED": 6,
+        "OPEN": 1,
         "CLOSED": 0
       },
       "prs": [
@@ -103,7 +103,7 @@
           "merged": null,
           "closed": null,
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9030",
-          "additions": 372,
+          "additions": 370,
           "deletions": 2,
           "merged_by": null,
           "author": "ryananderson60",
@@ -113,14 +113,14 @@
         {
           "number": 9055,
           "title": "feat(WordRAM/Refuter4n): packed state of the 4n - 9d refuter and its invariant",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-28T03:47:09Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-28T04:22:47Z",
+          "closed": "2026-11-28T04:22:47Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9055",
           "additions": 873,
           "deletions": 1,
-          "merged_by": null,
+          "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": "Packs the refuter's state into machine words (gate table, equations, pairs, substitution rows) and proves the packed state represents the pure one. Block 1 of the Milestone 4 running-time work; no running time claimed yet.",
           "needs_summary": false
