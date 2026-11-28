@@ -294,3 +294,99 @@
 .vz-cta{padding:26px 0 6px}
 .vz-cta p{margin:0;font-size:15px;color:var(--muted);max-width:72ch}
 .vz-cta b{color:var(--ink)}
+
+/* Tree view (m4.html): goal on top, prerequisites below, merged foundations at the bottom.
+   Boxes are laid out by the build script; the page script draws the lines between them. */
+.vz-main{min-width:0}
+.vz-why{max-width:64ch;margin:14px 0 0;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.vt-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
+.vt-tools .pv-toggle{margin:0}
+.vt-count{font-size:13px;color:var(--muted)}
+.nojs .vt-toggle{display:none}
+.vt-scroll{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:22px 28px 24px;overflow-x:auto}
+.vt{position:relative;min-width:600px}
+.vt-rows{list-style:none;margin:0;padding:0;display:grid;row-gap:30px;position:relative;z-index:1}
+.vt-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:22px;align-items:stretch}
+.vt-edges{position:absolute;left:0;top:0;z-index:0;pointer-events:none;overflow:visible}
+.vt-edges path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke:var(--muted);stroke-width:1.5;opacity:.7}
+.vt-edges circle{fill:var(--muted);stroke:var(--surface);stroke-width:1.5}
+.vt.hl-left .vt-edges path.done{stroke-width:1.25;opacity:.42}
+.vt.hl-left .vt-edges circle.done{opacity:.6}
+.vt.hl-left .vt-edges path.open{stroke:var(--accent);stroke-width:2.5;opacity:1}
+.vt.hl-left .vt-edges circle.open{fill:var(--accent)}
+.vt.vt.sel .vt-edges path:not(.on){opacity:.16}
+.vt.vt.sel .vt-edges circle:not(.on){opacity:.2}
+.vt.sel .vt-edges path.on{stroke:var(--ink);stroke-width:2.5;opacity:1}
+.vt.sel .vt-edges circle.on{fill:var(--ink);opacity:1}
+.vt-n{padding:7px 10px 8px;gap:3px}
+.vt-n .vb-top{flex-wrap:wrap;gap:4px 6px}
+.vt-n .vb-t{font-size:13.5px}
+.vt-tag{font:600 10.5px/1.5 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--ink);background:var(--rung);border-radius:4px;padding:0 5px}
+.vt-n[data-kind="item"] .vt-tag,.vt-n[data-kind="goal"] .vt-tag{background:var(--ink);color:var(--bg)}
+.vt-sub{font-size:12.5px;color:var(--muted)}
+.vt-need{display:none;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.nojs .vt-need{display:block}
+.vt-n[data-kind="goal"]{border:2px solid var(--ink);align-items:center;text-align:center;padding:12px 16px 13px;gap:5px}
+.vt-n[data-kind="goal"] .vb-top{justify-content:center}
+.vt-n[data-kind="goal"] .vb-t{font:650 18px/1.25 var(--display);letter-spacing:-.01em}
+.g[data-s="goal"]{color:var(--gold)}
+/* "What is left": open boxes carry a soft fill, merged ones step back. */
+.vt.hl-left .vt-n[data-open="1"]{background:var(--accent-soft)}
+.vt.hl-left .vt-n[data-open="0"]{background:var(--bg)}
+.vt.hl-left .vt-n[data-open="0"] .vb-t{color:var(--muted)}
+.vt.sel .vt-n{opacity:.55}
+.vt.sel .vt-n.cur,.vt.sel .vt-n.rel,.vt.sel .vt-n.relby{opacity:1}
+.vt-note{font-size:13px;color:var(--muted);max-width:86ch;margin:10px 0 0}
+.eg[data-e="done"] path{stroke:var(--muted);opacity:.5} .eg[data-e="done"] circle{fill:var(--muted);opacity:.6}
+/* Phone: the same boxes as one indented list, top to bottom; each box names what it needs first. */
+@media (max-width:760px){
+  .vt-scroll{padding:12px 12px 4px;overflow-x:visible}
+  .vt{min-width:0}
+  .vt-rows{display:block}
+  .vt-row{display:block;margin-left:calc(var(--r) * 6px);padding-left:8px;border-left:2px solid var(--line)}
+  .vt-row .vt-n{width:100%;margin:0 0 8px}
+  .vt-edges{display:none}
+  .vt-need{display:block}
+  .vt-n[data-kind="goal"]{align-items:flex-start;text-align:left;padding:10px 12px}
+  .vt-n[data-kind="goal"] .vb-top{justify-content:flex-start}
+  .vt-n[data-kind="goal"] .vb-t{font-size:17px}
+}
+/* The detailed grid, behind a toggle under the tree */
+.vz-more{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;background:var(--bg)}
+.vz-more>summary{list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 10px;align-items:center;cursor:pointer}
+.vz-more>summary::-webkit-details-marker{display:none}
+.vz-more>summary .chev{color:var(--accent);transition:transform .15s}
+.vz-more[open]>summary .chev{transform:rotate(90deg)}
+.vz-more>summary .vz-sum-b::after{content:attr(data-show)}
+.vz-more[open]>summary .vz-sum-b::after{content:attr(data-hide)}
+.vz-more>summary:hover .vz-sum-b{background:var(--accent);color:var(--accent-ink)}
+.vz-more[open]>summary{margin-bottom:14px}
+@media (prefers-reduced-motion: reduce){.vz-more>summary .chev{transition:none}}
+
+/* What is left: progress bar, open items, and the four outlook cards (both visual pages) */
+.vo{padding:30px 0 4px}
+.vo h2{margin-bottom:14px}
+.vo-bar{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:720px}
+.vo-seg{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 2px;text-decoration:none;color:var(--ink);font:600 13px/1 var(--sans);border-radius:6px}
+.vo-seg i{display:block;width:100%;height:10px;border-radius:4px;background:var(--st-todo)}
+.vo-seg[data-status="merged"] i{background:var(--st-merged)} .vo-seg[data-status="review"] i{background:var(--st-review)}
+.vo-seg[data-status="local"] i{background:var(--st-local)} .vo-seg[data-status="progress"] i{background:var(--st-progress)}
+.vo-seg[data-status="todo"] i{background:none;box-shadow:inset 0 0 0 1.5px var(--st-todo)}
+.vo-seg span{display:inline-flex;align-items:center;gap:4px}
+.vo-seg:hover i{outline:2px solid var(--ink);outline-offset:1px}
+.vo-cap{font-size:13.5px;color:var(--muted);margin:10px 0 16px;max-width:80ch}
+.vo-left{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:15px;max-width:80ch}
+.vo-left li{display:flex;align-items:flex-start;gap:9px}
+.vo-left .g{margin-top:4px}
+.vo-left a{font-weight:600}
+.vo-next,.vo-est{margin:6px 0;font-size:15px;max-width:80ch}
+.vo-est{color:var(--muted)}
+.vo-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.vo-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.vo-card h3{margin:0 0 6px;font:600 12px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.vo-note{display:block;font:12.5px/1.4 var(--sans);letter-spacing:0;text-transform:none}
+.vo-card ul{margin:0;padding-left:17px;font-size:14px;line-height:1.45}
+.vo-card li{margin:5px 0;overflow-wrap:anywhere}
+.vo-cross{font-size:14px;color:var(--muted);margin:12px 0 0}
+@media (max-width:980px){.vo-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vo-cards{grid-template-columns:1fr}.vo-seg{font-size:12px}.vo-seg span{gap:2px}}

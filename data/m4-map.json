@@ -11,7 +11,7 @@
   },
   "local": {
     "branch": "m4-block2",
-    "head": "48e76361",
+    "head": "fd09ed42",
     "wip": {
       "repo": "ryananderson60/cslib-frontier",
       "branch": "m4-block2-wip",
@@ -19,7 +19,8 @@
       "url": "https://github.com/ryananderson60/cslib-frontier/tree/m4-block2-wip",
       "label": "WIP copy on our fork"
     },
-    "note": "Names and bounds of the local blocks were read from the Lean statements at this commit."
+    "note": "Names and bounds of the local blocks were read from the Lean statements at 48e76361. The head adds a cleanup of Case 5a and of the tests that leaves the public statements as they were.",
+    "rebase": "The same work is rebased onto upstream main (Lean v4.37.0-rc1) on a second local branch, m4-block2-rebased at ff263442, with a green targeted build there. Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
   },
   "symbols": [
     [
@@ -232,6 +233,7 @@
         }
       ],
       "uses": [
+        "c1",
         "c2"
       ]
     },
@@ -302,14 +304,16 @@
       "tier": "open",
       "status": "local",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the callable elimination, the state operations, the searches, programs for all 11 refuter steps and the dispatch that selects among them are proved on our machines. Our own review of the dispatch is pending and there is no pull request yet.",
+      "what": "Block 2: Word-RAM code for one refuter step. The pure layer, the callable elimination, the state operations, the searches, programs for all 11 refuter steps and the dispatch that selects among them are proved on our machines (targeted build green at fd09ed42). Our own fresh review of the dispatch is done: 7 findings, fixed except style items kept for the pull requests. It is rebased locally onto upstream main (Lean v4.37.0-rc1), with a green targeted build at ff263442. Next: the pull requests. There is no pull request yet and no upstream review.",
       "bounds": [],
       "links": [],
       "uses": [
         "c2",
-        "c4"
+        "c4",
+        "dispatch"
       ],
-      "expand": true
+      "expand": true,
+      "flag": "rebased locally, pull requests next"
     },
     {
       "id": "c8",
@@ -318,7 +322,7 @@
       "tier": "todo",
       "status": "todo",
       "title": "Iterator and evaluator composition",
-      "what": "Checklist line, not started: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses.",
+      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Not started. Our plan splits it into six parts, 8a to 8f (about 6 pull requests, an estimate). It is larger than the checklist line suggests: choosing the step has no code yet, so the plan adds it (8b, 8c).",
       "bounds": [],
       "links": [
         {
@@ -330,8 +334,16 @@
         "c3",
         "c5",
         "c6",
-        "c7"
-      ]
+        "c7",
+        "p8a",
+        "p8b",
+        "p8c",
+        "p8d",
+        "p8e",
+        "p8f"
+      ],
+      "flag": "planned in 6 parts",
+      "planned": true
     },
     {
       "id": "c9",
@@ -340,7 +352,7 @@
       "tier": "todo",
       "status": "todo",
       "title": "Final bound",
-      "what": "Checklist line, not started: refuter overhead plus candidate count times (evaluation plus setup).",
+      "what": "Checklist line: refuter overhead plus candidate count times (evaluation plus setup). Not started. Planned as one small pull request (150 to 300 lines, an estimate): arithmetic on the time of item 8's program, no new program.",
       "bounds": [],
       "links": [
         {
@@ -351,7 +363,12 @@
       "uses": [
         "c1",
         "c8"
-      ]
+      ],
+      "lean": [
+        "refuterTime_le"
+      ],
+      "flag": "planned, small",
+      "planned": true
     },
     {
       "id": "pureops",
@@ -1114,7 +1131,7 @@
       "group": "dispatch",
       "status": "local",
       "title": "Dispatch: stepCode",
-      "what": "One program that branches on the step tag to the step programs. exec_stepCode certifies it against pApplyStep with the per-step bound stepTime, for a state with at most N pair records. Rep.exec_stepCode lifts that to applyStep on a represented valid state, at the step that chooseStep? picks, when S.freshEqn < E. Choosing the step and the loop around it are not in this block. The build is green on our machines at 48e76361; our own fresh-context review of this block is still pending.",
+      "what": "One program that branches on the step tag to the step programs. exec_stepCode certifies it against pApplyStep with the per-step bound stepTime, for a state with at most N pair records. Rep.exec_stepCode lifts that to applyStep on a represented valid state, at the step that chooseStep? picks, when S.freshEqn < E. Choosing the step and the loop around it are not in this block. The build is green on our machines at fd09ed42. Our own fresh-context review of this block is done: 7 findings, fixed except style items kept for the pull requests. No upstream review.",
       "lean": [
         "stepCode",
         "exec_stepCode",
@@ -1151,7 +1168,158 @@
         "case5a",
         "swapauxin"
       ],
-      "flag": "build green, review pending"
+      "flag": "build green, our review done"
+    },
+    {
+      "id": "p8a",
+      "level": "part",
+      "parent": "c8",
+      "label": "8a",
+      "status": "todo",
+      "title": "Pure search specification",
+      "what": "The refuter's search as one function on code that is already merged: the final search on the terminal state of the run. Planned theorems: a returned point is an actual disagreement, and the search succeeds under the refuter hypotheses. Also lemmas about the run (terminal state, step budget, fresh equation name) and the index order of the candidate assignments.",
+      "lean": [
+        "refuteSearch",
+        "refute_eq_refuteSearch",
+        "refuteSearch_spec",
+        "refuteSearch_isSome",
+        "refuterLoop_eq_iterate_of_terminal",
+        "getD_allAssignments"
+      ],
+      "bounds": [],
+      "links": [],
+      "uses": [
+        "c1",
+        "c3"
+      ],
+      "planned": true,
+      "size": "250 to 400 lines",
+      "needs": "Needs merged code only. It can start once there is a green build at upstream main."
+    },
+    {
+      "id": "p8b",
+      "level": "part",
+      "parent": "c8",
+      "label": "8b",
+      "status": "todo",
+      "title": "Packed step choice, pure",
+      "what": "chooseStep? on machine words: every search of the step choice as a function on the packed state, to be proved equal to chooseStep? on a represented valid state. Planned through precomputed masks, so that the code of 8c can mirror it.",
+      "lean": [
+        "pChooseStep?",
+        "Rep.pChooseStep?_eq"
+      ],
+      "bounds": [],
+      "links": [],
+      "uses": [
+        "purestep"
+      ],
+      "planned": true,
+      "size": "700 to 1000 lines",
+      "needs": "Needs the pure layer of item 5 merged."
+    },
+    {
+      "id": "p8c",
+      "level": "part",
+      "parent": "c8",
+      "label": "8c",
+      "status": "todo",
+      "title": "Packed step choice, code",
+      "what": "A Word-RAM program that computes the step choice and leaves it in the registers that stepCode reads, with tag 11 for no step. Nothing chooses the step in code today: item 5's stepCode takes the step as an input. The plan calls the step choice (8b and 8c) the largest part of item 8, and it was not visible in the checklist line.",
+      "lean": [
+        "chooseCode",
+        "exec_chooseCode",
+        "chooseTime",
+        "ChoiceRegs"
+      ],
+      "bounds": [],
+      "links": [],
+      "uses": [
+        "p8b",
+        "c7"
+      ],
+      "planned": true,
+      "size": "2500 to 4000 lines",
+      "needs": "Needs the code of item 5 merged, and 8b. One design point from our review is still open and decides this estimate."
+    },
+    {
+      "id": "p8d",
+      "level": "part",
+      "parent": "c8",
+      "label": "8d",
+      "status": "todo",
+      "title": "Run loop",
+      "what": "The input setup of item 6, then the loop: choose a step, run stepCode, until no step is chosen. To be certified to reach the packed image of the refuter's terminal state within a counted number of instructions. The step count comes from item 1.",
+      "lean": [
+        "runCode",
+        "exec_runCode",
+        "enterCode",
+        "Stored.image",
+        "runTime"
+      ],
+      "bounds": [],
+      "links": [],
+      "uses": [
+        "c1",
+        "c6",
+        "p8a",
+        "p8c"
+      ],
+      "planned": true,
+      "size": "600 to 900 lines",
+      "needs": "Needs item 6 merged, 8a and 8c."
+    },
+    {
+      "id": "p8e",
+      "level": "part",
+      "parent": "c8",
+      "label": "8e",
+      "status": "todo",
+      "title": "Packed candidates, pure",
+      "what": "The candidate list of the final search as functions on machine words, to be proved equal to the candidate list of item 3. The plan names this the main proof risk of item 8.",
+      "lean": [
+        "pCandidateFamily",
+        "PackedFamily.assign",
+        "pCandidateWord",
+        "Rep.candidates_eq"
+      ],
+      "bounds": [],
+      "links": [],
+      "uses": [
+        "c3",
+        "p8a",
+        "p8b"
+      ],
+      "planned": true,
+      "size": "800 to 1200 lines",
+      "needs": "Needs 8b. It also reuses a lemma of 8a and the candidate list of item 3."
+    },
+    {
+      "id": "p8f",
+      "level": "part",
+      "parent": "c8",
+      "label": "8f",
+      "status": "todo",
+      "title": "Search code, composition and runner",
+      "what": "Word-RAM code for the final search: a circuit evaluator, the candidate family, the point, and a loop over all 2^d candidates that calls the evaluator of item 7. Composed with the run of 8d into one program. Output: one result word, bit 0 the success flag and bits 1 to n the packed point. This is where the item 8 statements are planned.",
+      "lean": [
+        "searchCode",
+        "exec_searchCode",
+        "refuterCode",
+        "exec_refuterCode",
+        "computesInTime_refuter",
+        "refuter_result_of_disperser",
+        "resultWord"
+      ],
+      "bounds": [],
+      "links": [],
+      "uses": [
+        "c5",
+        "p8d",
+        "p8e"
+      ],
+      "planned": true,
+      "size": "3000 to 4500 lines",
+      "needs": "Needs 8d, 8e and item 7."
     }
   ],
   "symbols_note": "These letters apply to the blocks inside the step code, unless a block's note says otherwise. Bounds of other items name their own quantities.",
@@ -1160,6 +1328,247 @@
     "h1": "Milestone 4 proof map",
     "lede": "A refuter takes a circuit that is too small to compute a hard function and finds an input where the circuit gets it wrong. cslib-frontier already has that algorithm for its 4n - 9d circuit lower bound, proved correct in Lean. Milestone 4 turns the proved algorithm into proved machine code: a Word-RAM program with a counted number of instructions.",
     "ours": "The pull requests on this map are ours: Sentria Inc., written with AI agents and disclosed on every one.",
-    "limit": "No running time for the whole refuter is claimed yet. Every instruction bound below is for one step or one routine."
+    "limit": "No running time for the whole refuter is claimed yet. Every instruction bound below is for one step or one routine.",
+    "why": "Why it matters: a correctness proof says nothing about speed, so this milestone has Lean check an instruction count as well, in the library's Word-RAM cost model, for a concrete program proved to give the same answer as the proved algorithm."
+  },
+  "parts_note": "The parts of item 8 are our plan, written and reviewed by us before any code. Names, sizes and the split can change. Sizes are estimates from the density of item 5, not measurements.",
+  "goal": {
+    "id": "goal",
+    "tag": "Goal",
+    "title": "Milestone 4: machine-checked Word-RAM running time of the 4n - 9d refuter",
+    "sub": "in the library's Word-RAM cost model",
+    "what": "The end state: one Word-RAM program for the whole refuter, proved equal to the refuter's search, with a Lean theorem that bounds its instructions in the library's Word-RAM cost model. The planned shape is refuter overhead plus candidate count times (evaluation plus setup). The cost of evaluating f stays a parameter: the maintainers asked to keep the polynomial-time instantiation open. Not reached yet.",
+    "status_label": "not reached yet",
+    "links": [
+      {
+        "label": "cslib-frontier #4322",
+        "url": "https://github.com/cslib-community/cslib-frontier/issues/4322"
+      },
+      {
+        "label": "checklist",
+        "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767"
+      }
+    ]
+  },
+  "tree": {
+    "cols": 4,
+    "rows": [
+      [
+        [
+          "goal",
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          "c9",
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          "c8",
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          "p8f",
+          2,
+          2
+        ]
+      ],
+      [
+        [
+          "p8d",
+          2,
+          1
+        ],
+        [
+          "p8e",
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          "c6",
+          1,
+          1
+        ],
+        [
+          "p8c",
+          2,
+          1
+        ],
+        [
+          "p8a",
+          4,
+          1
+        ]
+      ],
+      [
+        [
+          "c7",
+          2,
+          1
+        ],
+        [
+          "p8b",
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          "g-dispatch",
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          "g-steps",
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          "g-ops",
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          "g-search",
+          2,
+          1
+        ]
+      ],
+      [
+        [
+          "g-elim",
+          2,
+          1
+        ],
+        [
+          "g-pure",
+          3,
+          1
+        ]
+      ],
+      [
+        [
+          "c4",
+          1,
+          1
+        ],
+        [
+          "c3",
+          3,
+          1
+        ],
+        [
+          "c5",
+          4,
+          1
+        ]
+      ],
+      [
+        [
+          "c2",
+          2,
+          1
+        ],
+        [
+          "c1",
+          3,
+          1
+        ]
+      ]
+    ]
+  },
+  "outlook": {
+    "left": [
+      {
+        "id": "c7",
+        "text": "proved and rebased locally; next, a stack of small pull requests (current proposal: about 13, can change)"
+      },
+      {
+        "id": "c6",
+        "text": "approved upstream, waits for the merge"
+      },
+      {
+        "id": "c8",
+        "text": "about 6 pull requests (estimate); the largest piece still to write, includes the step-choice code; no code yet"
+      },
+      {
+        "id": "c9",
+        "text": "small: one pull request (estimate)"
+      }
+    ],
+    "estimate": "Estimate, not a promise: best case late December 2026, most likely early to mid January 2027.",
+    "next_up": "open item 5 as pull requests. It is rebased locally onto upstream main (Lean v4.37.0-rc1) with a green targeted build.",
+    "cards": [
+      {
+        "h": "Happening now",
+        "li": [
+          "Item 5 (block 2) is complete on our machines: build green, reviewed by us, and rebased onto the library's new Lean version.",
+          "Item 8's design is written and reviewed by us. One design point (the step-choice code) is still open. No code yet.",
+          "None of this local work has had an upstream review."
+        ]
+      },
+      {
+        "h": "Next",
+        "li": [
+          "Open item 5 as a stack of small pull requests (current proposal: about 13, can change).",
+          "Then build item 8: about 6 pull requests (estimate), the largest piece still to write. It includes the step-choice code.",
+          "Then item 9, which is small."
+        ]
+      },
+      {
+        "h": "What it means",
+        "li": [
+          "When items 5 and 6 merge, 7 of 9 checklist items are done.",
+          "Item 8 makes the whole refuter one checked program: input setup, the step loop and the final search.",
+          {
+            "t": "Item 9 is the final theorem: a counted Word-RAM instruction bound for that program, in the library's cost model. The library's refuter file says its poly(n, 2^d) running time \"is not formalized\" there; item 9 would make it a checked statement about a concrete program, with the cost of evaluating f kept as a parameter.",
+            "link": {
+              "label": "Refuter.lean",
+              "url": "https://github.com/cslib-community/cslib-frontier/blob/main/CslibFrontier/Computability/Circuit/Boolean/AffineDisperser4n/Refuter.lean"
+            }
+          }
+        ]
+      },
+      {
+        "h": "Scenarios",
+        "note": "estimates, not promises",
+        "li": [
+          {
+            "k": "Best case",
+            "t": "item 5 merged in early December, items 8 and 9 land by about December 20 to 24."
+          },
+          {
+            "k": "Most likely",
+            "t": "early to mid January 2027."
+          },
+          {
+            "k": "Worst case",
+            "t": "late January or later, if item 8's main proof (matching the candidate list on machine words) needs a redesign, if holiday review slows merges, or if the library's toolchain moves again."
+          },
+          "The work could also stall if a step proves much harder than planned. The merged parts would still stand."
+        ]
+      }
+    ],
+    "cross": {
+      "text": "Also on Fairtally:",
+      "label": "the pilot review of 25 claimed solves",
+      "url": "pilot.html"
+    }
   }
 }

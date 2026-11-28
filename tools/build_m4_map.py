@@ -4,7 +4,7 @@
     python -I tools/build_m4_map.py --check  # validate and fail if site/m4.html is stale
 
 Only the text between <!-- m4:begin --> and <!-- m4:end --> is replaced (hero, counts, map,
-table, reading notes). To refresh the page after a milestone: edit data/m4-map.json (status,
+tree, grid, table, reading notes). To refresh the page after a milestone: edit data/m4-map.json (status,
 bounds, links, "updated"), run this script, and commit both files. Standard library only.
 
 Bounds are copied character for character from the Lean statements: "formula" is the bound
@@ -22,6 +22,9 @@ PAGE = os.path.join(ROOT, "site", "m4.html")
 BLOCK = re.compile(r"(<!-- m4:begin -->)(.*?)(<!-- m4:end -->)", re.S)
 PR_PREFIX = "https://github.com/cslib-community/cslib-frontier/pull/"
 ISSUE_PREFIX = "https://github.com/cslib-community/cslib-frontier/issues/4322"
+UPSTREAM_FILE_PREFIX = "https://github.com/cslib-community/cslib-frontier/blob/main/"
+PLANNED_REF = "planned"
+GOAL_GLYPH = '<svg class="g" data-s="goal" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 .9l1.8 3.8 4.1.5-3 2.9.8 4.1L7 10.2l-3.7 2 .8-4.1-3-2.9 4.1-.5Z" fill="currentColor"/></svg>'
 FORK_PREFIX = "https://github.com/ryananderson60/cslib-frontier/tree/"
 UPSTREAM = ("merged", "review")
 LOCAL_REF = "local only"
@@ -37,6 +40,7 @@ ARROW = '<svg width="14" height="18" viewBox="0 0 14 18" aria-hidden="true"><pat
 CHEV = '<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 # Edge legend swatches for the dependency cone (must match .vz-edges styles in site/viz.css).
 EDGE_UP = '<svg class="eg" data-e="up" width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h26"/><circle cx="30" cy="5" r="3"/></svg>'
+EDGE_DONE = '<svg class="eg" data-e="done" width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h26"/><circle cx="30" cy="5" r="3"/></svg>'
 EDGE_DN = '<svg class="eg" data-e="dn" width="34" height="10" viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5h26"/><circle cx="30" cy="5" r="3"/></svg>'
 
 
@@ -91,8 +95,18 @@ def validate(d):
         elif n["level"] == "block":
             if n.get("group") not in groups:
                 errs.append("%s: unknown group" % nid)
+        elif n["level"] == "part":
+            par = next((m for m in d["nodes"] if m["id"] == n.get("parent")), None)
+            if not par or par["level"] != "item":
+                errs.append("%s: a part needs a checklist item as parent" % nid)
+            if not n.get("label"):
+                errs.append("%s: a part needs a label" % nid)
+            if n["status"] == "todo" and not n.get("planned"):
+                errs.append("%s: a part that is not started must be marked planned" % nid)
         else:
-            errs.append("%s: level must be item or block" % nid)
+            errs.append("%s: level must be item, block or part" % nid)
+        if n.get("planned") and n["status"] != "todo":
+            errs.append("%s: planned is only for work that is not started" % nid)
         for u in n.get("uses", []):
             if u not in idset:
                 errs.append("%s: uses unknown id %r" % (nid, u))
@@ -123,6 +137,101 @@ def validate(d):
     nums = sorted(n["num"] for n in d["nodes"] if n["level"] == "item")
     if nums != list(range(1, len(nums) + 1)):
         errs.append("checklist items must be numbered 1..n")
+    for l in d["goal"]["links"]:
+        if not l["url"].startswith(ISSUE_PREFIX):
+            errs.append("goal: links must point at the #4322 issue")
+    if not errs:
+        errs += validate_tree(d)
+        for x in d["outlook"]["left"]:
+            n = next((m for m in d["nodes"] if m["id"] == x["id"]), None)
+            if not n or n["level"] != "item" or n["status"] == "merged":
+                errs.append("outlook.left: %s must be a checklist item that is not merged" % x["id"])
+        open_items = {n["id"] for n in d["nodes"] if n["level"] == "item" and n["status"] != "merged"}
+        if open_items != {x["id"] for x in d["outlook"]["left"]}:
+            errs.append("outlook.left must list exactly the checklist items that are not merged")
+        for c in d["outlook"]["cards"]:
+            for li in c["li"]:
+                if isinstance(li, dict) and li.get("link") and not li["link"]["url"].startswith(
+                        (UPSTREAM_FILE_PREFIX, PR_PREFIX, ISSUE_PREFIX)):
+                    errs.append("outlook: a card link must point at cslib-frontier")
+    return errs
+
+
+def tree_model(d):
+    """The tree view: goal, checklist items, parts, and the blocks folded into their groups.
+
+    Edges come only from the recorded built-from data ("uses"); the goal needs every item.
+    A link implied by two others is dropped (transitive reduction), so shared prerequisites
+    are drawn once. Returns (nodes by id, edges as (needed, needs) pairs, order of statuses).
+    """
+    order = [s["key"] for s in d["statuses"]]
+    gmap = {g["key"]: g for g in d["groups"]}
+    q = {}
+    tn = {}
+    goal = d["goal"]
+    tn["goal"] = {"id": "goal", "kind": "goal", "tag": goal["tag"], "title": goal["title"], "status": "goal"}
+    for n in d["nodes"]:
+        if n["level"] == "block":
+            q[n["id"]] = "g-" + n["group"]
+        else:
+            q[n["id"]] = n["id"]
+            tag = "Item %d" % n["num"] if n["level"] == "item" else n["label"]
+            tn[n["id"]] = {"id": n["id"], "kind": n["level"], "tag": tag, "title": n["title"], "status": n["status"]}
+    for g in d["groups"]:
+        mem = [n for n in d["nodes"] if n["level"] == "block" and n["group"] == g["key"]]
+        worst = max((n["status"] for n in mem), key=order.index)
+        tn["g-" + g["key"]] = {"id": "g-" + g["key"], "kind": "group", "tag": "In item %d" % next(
+            m["num"] for m in d["nodes"] if m.get("expand")), "title": g["title"], "status": worst,
+            "members": [n["id"] for n in mem], "what": g["sub"] or g["title"]}
+    edges = set()
+    for n in d["nodes"]:
+        for u in n.get("uses", []):
+            if q[u] != q[n["id"]]:
+                edges.add((q[u], q[n["id"]]))
+        if n["level"] == "item":
+            edges.add((n["id"], "goal"))
+    succ = {}
+    for u, v in edges:
+        succ.setdefault(u, set()).add(v)
+
+    def reach(a, b, skip):
+        seen, todo = set(), [x for x in succ.get(a, ()) if (a, x) != skip]
+        while todo:
+            x = todo.pop()
+            if x == b:
+                return True
+            if x not in seen:
+                seen.add(x)
+                todo.extend(succ.get(x, ()))
+        return False
+
+    reduced = sorted(e for e in edges if not reach(e[0], e[1], e))
+    return tn, reduced, edges
+
+
+def validate_tree(d):
+    errs = []
+    tn, reduced, edges = tree_model(d)
+    t = d["tree"]
+    row = {}
+    for ri, r in enumerate(t["rows"]):
+        used = set()
+        for nid, col, span in r:
+            if nid in row:
+                errs.append("tree: %s is placed twice" % nid)
+            row[nid] = ri
+            cells = set(range(col, col + span))
+            if col < 1 or col + span - 1 > t["cols"] or cells & used:
+                errs.append("tree: %s does not fit its row" % nid)
+            used |= cells
+    if set(row) != set(tn):
+        errs.append("tree: rows must place exactly the tree nodes, differs on %s" % sorted(set(row) ^ set(tn)))
+        return errs
+    for u, v in edges:
+        if row[u] <= row[v]:
+            errs.append("tree: %s is needed by %s, so it must sit on a lower row (this also rules out cycles)" % (u, v))
+        if tn[v]["status"] == "merged" and tn[u]["status"] != "merged":
+            errs.append("tree: %s is merged but needs %s, which is not" % (v, u))
     return errs
 
 
@@ -160,11 +269,119 @@ def record_html(n, wip):
     if n.get("wip"):
         return ('local; <a href="%s" target="_blank" rel="noopener">%s</a> (%s, no pull request)'
                 % (e(wip["url"]), e(wip["label"]), e(wip["head"])))
+    if n.get("planned"):
+        return e(PLANNED_REF + "; no code yet")
     return e(LOCAL_REF)
 
 
+def short_name(t):
+    if t["kind"] == "item":
+        return t["tag"][0].lower() + t["tag"][1:]
+    if t["kind"] == "part":
+        return t["tag"]
+    return t["title"][0].lower() + t["title"][1:]
+
+
+def tree_ref(d, t, byid):
+    """One line under a tree box: the checkable record, or "local only" / "planned"."""
+    if t["kind"] == "goal":
+        items = [n for n in d["nodes"] if n["level"] == "item"]
+        return "%d of %d checklist items merged" % (sum(1 for n in items if n["status"] == "merged"), len(items))
+    if t["kind"] == "group":
+        k = len(t["members"])
+        return "%d part%s, local" % (k, "" if k == 1 else "s")
+    n = byid[t["id"]]
+    labels = ", ".join(l["label"] for l in n.get("links", []))
+    if n.get("planned"):
+        return PLANNED_REF + (", " + labels if labels else "")
+    return labels or LOCAL_REF
+
+
+def tree_html(d, short):
+    tn, reduced, _ = tree_model(d)
+    byid = {n["id"]: n for n in d["nodes"]}
+    needs = {}
+    for u, v in reduced:
+        needs.setdefault(v, []).append(u)
+    t = d["tree"]
+    rowof = {nid: ri for ri, r in enumerate(t["rows"]) for nid, _, _ in r}
+    openn = sum(1 for x in tn.values() if x["status"] != "merged" and x["kind"] != "goal")
+    o = []
+    o.append('<div class="vt-tools"><div class="pv-toggle vt-toggle" role="group" aria-label="Highlight">'
+             '<button type="button" data-hl="left" aria-pressed="true">Highlight what is left</button>'
+             '<button type="button" data-hl="all" aria-pressed="false">Show all alike</button></div>'
+             '<span class="vt-count">%d of %d boxes under the goal are not merged yet.</span></div>' % (openn, len(tn) - 1))
+    o.append('<div class="vt-scroll"><div class="vt hl-left" id="vt" style="--cols:%d"><ol class="vt-rows">' % t["cols"])
+    for ri, r in enumerate(t["rows"]):
+        o.append('<li class="vt-row" style="--r:%d">' % min(ri, 7))
+        for nid, col, span in r:
+            x = tn[nid]
+            if x["kind"] == "goal":
+                top = '<span class="vt-tag">%s</span>%s<span>%s</span>' % (e(x["tag"]), GOAL_GLYPH, e(d["goal"]["status_label"]))
+                sub = '<span class="vt-sub">%s</span>' % e(d["goal"]["sub"])
+            else:
+                top = '<span class="vt-tag">%s</span>%s<span>%s</span>' % (e(x["tag"]), glyph(x["status"]), e(short[x["status"]]))
+                sub = ""
+            nd = needs.get(nid, [])
+            nd.sort(key=lambda u: (rowof[u], u))
+            need = ('<span class="vt-need">Needs first: %s</span>' % e(", ".join(short_name(tn[u]) for u in nd))) if nd else ""
+            o.append('<button type="button" class="vb vt-n" data-id="%s" data-status="%s" data-kind="%s" data-open="%d" '
+                     'style="grid-column:%d / span %d" aria-pressed="false">'
+                     '<span class="vb-top">%s</span><span class="vb-t">%s</span>%s<span class="vb-ref">%s</span>%s</button>'
+                     % (e(nid), e(x["status"]), e(x["kind"]), 0 if x["status"] == "merged" else 1, col, span,
+                        top, e(x["title"]), sub, e(tree_ref(d, x, byid)), need))
+        o.append("</li>")
+    o.append("</ol></div></div>")
+    return "\n".join(o)
+
+
+def outlook_html(d, items, label, count):
+    x = d["outlook"]
+    total = len(items)
+    byid = {n["id"]: n for n in d["nodes"]}
+    o = ['<section class="vo" id="left" aria-labelledby="left-h"><h2 id="left-h">What is left</h2>']
+    parts = ["%d %s" % (count[s["key"]], s["label"]) for s in d["statuses"] if count[s["key"]]]
+    o.append('<div class="vo-bar" role="group" aria-label="The %d checklist items in order: %s">' % (total, e(", ".join(parts))))
+    for n in items:
+        o.append('<a class="vo-seg" href="#map" data-id="%s" data-status="%s" title="%s"><i></i><span>%s%d</span></a>'
+                 % (e(n["id"]), e(n["status"]), e("Item %d: %s (%s)" % (n["num"], n["title"], label[n["status"]])), glyph(n["status"]), n["num"]))
+    o.append("</div>")
+    o.append('<p class="vo-cap">The %d checklist items in order: %s. Select a number to find the item in the tree.</p>'
+             % (total, e(", ".join(parts))))
+    o.append('<ul class="vo-left">')
+    for l in x["left"]:
+        n = byid[l["id"]]
+        o.append('<li>%s<span><a href="#map" class="vo-go" data-id="%s">Item %d</a>: %s</span></li>'
+                 % (glyph(n["status"]), e(n["id"]), n["num"], e(l["text"])))
+    o.append("</ul>")
+    o.append('<p class="vo-next"><b>Next up:</b> %s</p>' % e(x["next_up"]))
+    o.append('<p class="vo-est">%s</p>' % e(x["estimate"]))
+    o.append(cards_html(x))
+    o.append("</section>")
+    return "\n".join(o)
+
+
+def cards_html(x):
+    o = ['<div class="vo-cards">']
+    for c in x["cards"]:
+        note = ' <span class="vo-note">%s</span>' % e(c["note"]) if c.get("note") else ""
+        o.append('<div class="vo-card"><h3>%s%s</h3><ul>' % (e(c["h"]), note))
+        for li in c["li"]:
+            if isinstance(li, str):
+                o.append("<li>%s</li>" % e(li))
+            else:
+                k = "<b>%s:</b> " % e(li["k"]) if li.get("k") else ""
+                a = (' <a href="%s" target="_blank" rel="noopener">%s</a>' % (e(li["link"]["url"]), e(li["link"]["label"]))) if li.get("link") else ""
+                o.append("<li>%s%s%s</li>" % (k, e(li["t"]), a))
+        o.append("</ul></div>")
+    o.append("</div>")
+    cr = x["cross"]
+    o.append('<p class="vo-cross">%s <a href="%s">%s</a>.</p>' % (e(cr["text"]), e(cr["url"]), e(cr["label"])))
+    return "\n".join(o)
+
+
 def row_html(n, label, wip):
-    title = ("%d. " % n["num"] if n["level"] == "item" else "") + n["title"]
+    title = ("%d. " % n["num"] if n["level"] == "item" else n["label"] + ". " if n["level"] == "part" else "") + n["title"]
     flag = ' <span class="vz-muted">(%s)</span>' % e(n["flag"]) if n.get("flag") else ""
     return (
         '<tr id="row-%s"><td data-k="Block"><b>%s</b></td><td class="st" data-k="Status">%s %s%s</td>'
@@ -179,6 +396,7 @@ def render(d):
     short = {s["key"]: s["short"] for s in d["statuses"]}
     items = sorted((n for n in nodes if n["level"] == "item"), key=lambda n: n["num"])
     blocks = [n for n in nodes if n["level"] == "block"]
+    pnodes = [n for n in nodes if n["level"] == "part"]
     total = len(items)
     count = {k: sum(1 for n in items if n["status"] == k) for k in label}
     bcount = {k: sum(1 for n in blocks if n["status"] == k) for k in label}
@@ -190,6 +408,7 @@ def render(d):
     o.append('<div class="hero vz-hero rise">')
     o.append('<p class="kicker">%s</p><h1>%s</h1>' % (e(hero["kicker"]), e(hero["h1"])))
     o.append('<p class="lede">%s</p>' % e(hero["lede"]))
+    o.append('<p class="vz-why">%s</p>' % e(hero["why"]))
     o.append('<ul class="vz-facts"><li>%s <a href="#disclosure">AI disclosure</a>.</li><li><b>%s</b></li></ul>'
              % (e(hero["ours"]), e(hero["limit"])))
     o.append("</div>")
@@ -200,16 +419,28 @@ def render(d):
     for s in tiles:
         o.append('<div class="tile"><b>%d</b><small>%s%s</small></div>' % (count[s["key"]], glyph(s["key"]), e(s.get("tile", s["label"]))))
     o.append("</div>")
+    o.append(outlook_html(d, items, label, count))
 
     o.append('<section class="vz-sec" id="map"><h2>The map</h2>')
-    o.append('<p class="sub">Top level: the %d items of the <a href="%s" target="_blank" rel="noopener">%s</a> on <a href="%s" target="_blank" rel="noopener">%s</a>, numbered here in the checklist\'s order. '
-             'Item %d opens into its parts. Select a block to see its bound and its record, and to light up its dependency cone: what it is built from and what uses it.</p>'
-             % (total, e(d["checklist"]["url"]), e(d["checklist"]["label"]), e(d["issue"]["url"]), e(d["issue"]["label"]), xnum))
+    o.append('<p class="sub">One tree, read from the top: the goal, then what has to be finished before it, down to the merged foundations. '
+             'The numbered boxes are the %d items of the <a href="%s" target="_blank" rel="noopener">%s</a> on <a href="%s" target="_blank" rel="noopener">%s</a>, numbered in the checklist\'s order. '
+             'A box that several others need is drawn once, with a line to each. Select a box for its bound and its record.</p>'
+             % (total, e(d["checklist"]["url"]), e(d["checklist"]["label"]), e(d["issue"]["url"]), e(d["issue"]["label"])))
     o.append('<ul class="vz-key" aria-label="Status key">')
     for s in used:
         o.append("<li>%s%s</li>" % (glyph(s["key"]), e(s["label"])))
     o.append("</ul>")
-    o.append('<div class="vz-layout"><div class="vz-map" id="vz-map">')
+    o.append('<div class="vz-layout"><div class="vz-main">')
+    o.append(tree_html(d, short))
+    o.append('<p class="vt-note">Lines are computed from the recorded built-from data. A line that two others already imply is left out. '
+             'Item %d is drawn as its %d groups; the %d parts of item %d (%s to %s) are a plan with no code yet. '
+             'Every box says where its record is: a pull request, "local only" or "planned".</p>'
+             % (xnum, len(d["groups"]), len(pnodes), next(n["num"] for n in items if n["id"] == pnodes[0]["parent"]), e(pnodes[0]["label"]), e(pnodes[-1]["label"])))
+    o.append('<details class="vz-more" id="grid"><summary>%s<span class="vz-sum-t">Detailed grid</span>'
+             '<span class="vz-sum-d">All %d checklist items and the %d parts inside item %d, one block each, with every recorded built-from line.</span>'
+             '<span class="vz-sum-b" data-show="Show the grid" data-hide="Hide the grid"></span></summary>'
+             % (CHEV, total, len(blocks), xnum))
+    o.append('<div class="vz-map" id="vz-map">')
     gmap = {g["key"]: g for g in d["groups"]}
 
     def group_html(key):
@@ -245,7 +476,7 @@ def render(d):
         o.append("</div>")
         if t["arrow"] and ti + 1 < len(d["tiers"]):
             o.append(arrow_html(t["arrow"]))
-    o.append("</div>")
+    o.append("</div></details></div>")
 
     # Default side panel: legend plus a summary of the expanded item.
     xitem = next(n for n in items if n.get("expand"))
@@ -254,10 +485,10 @@ def render(d):
     for s in used:
         o.append("<li>%s<span><b>%s</b></span></li>" % (glyph(s["key"]), e(s["label"])))
     o.append("</ul>")
-    o.append('<p class="lbl">Dependency cone</p>')
-    o.append('<ul class="vz-leg"><li>%s<span>built from: the line ends in a dot at the block that uses the other</span></li>'
-             '<li>%s<span>used by, same convention</span></li></ul>' % (EDGE_UP, EDGE_DN))
-    o.append('<p class="vz-muted">Select a block to draw its cone. Lines come only from the recorded built-from data; faint lines are indirect.</p>')
+    o.append('<p class="lbl">Lines in the tree</p>')
+    o.append('<ul class="vz-leg"><li>%s<span>still open: the lower box is not merged yet. The dot is at the box that needs it.</span></li>'
+             '<li>%s<span>done: the lower box is merged</span></li></ul>' % (EDGE_UP, EDGE_DONE))
+    o.append('<p class="vz-muted">Select a box to trace what it needs and what waits for it. In the detailed grid, a selected block shows its built-from lines; dashed lines there mean "used by".</p>')
     o.append('<p class="lbl">Item %d at a glance</p>' % xnum)
     o.append("<p>%s</p>" % e(xitem["title"]))
     o.append('<ul class="vz-glance">')
@@ -265,7 +496,7 @@ def render(d):
         gn = [n for n in blocks if n["group"] == g["key"]]
         o.append("<li><span>%s</span><b>%d</b></li>" % (e(g["title"]), len(gn)))
     o.append("</ul>")
-    o.append('<p class="vz-muted">%d parts, all proved locally. No pull request yet. <a href="#inside" id="vz-open-inside">Show the parts</a></p>' % len(blocks))
+    o.append('<p class="vz-muted">%d parts, all proved locally. No pull request yet. <a href="#inside" id="vz-open-inside">Show the parts in the grid</a></p>' % len(blocks))
     o.append("</aside>")
     o.append("</div></section>")
 
@@ -275,6 +506,12 @@ def render(d):
     o.append('<tr class="grp"><td colspan="5">Checklist items</td></tr>')
     for n in items:
         o.append(row_html(n, label, wip))
+    for it in items:
+        pn = [n for n in pnodes if n["parent"] == it["id"]]
+        if pn:
+            o.append('<tr class="grp"><td colspan="5">Inside item %d: planned parts (a plan, no code yet)</td></tr>' % it["num"])
+            for n in pn:
+                o.append(row_html(n, label, wip))
     for g in d["groups"]:
         o.append('<tr class="grp"><td colspan="5">Inside item %d: %s</td></tr>' % (xnum, e(g["title"])))
         for n in blocks:
@@ -300,18 +537,26 @@ def render(d):
                    '<a href="%s" target="_blank" rel="noopener"><code>%s</code></a> at <code>%s</code>. It is not a pull request and has had no upstream review, '
                    'and the local branch has moved on since. The Word-RAM code (every other block inside item %d) is on our machines only.'
                    % (e(", ".join(wn)), e(wip["repo"]), e(wip["url"]), e(wip["branch"]), e(wip["head"]), xnum))
-    o.append('<p class="note" id="local-note">Local work is on the branch <code>%s</code> at <code>%s</code>. %s%s</p>'
-             % (e(local["branch"]), e(local["head"]), e(local["note"]), wiptext))
+    o.append('<p class="note" id="local-note">Local work is on the branch <code>%s</code> at <code>%s</code>. %s %s%s</p>'
+             % (e(local["branch"]), e(local["head"]), e(local["note"]), e(local["rebase"]), wiptext))
+    o.append('<p class="note" id="parts-note">%s</p>' % e(d["parts_note"]))
     o.append("</section>")
 
+    tn, reduced, _ = tree_model(d)
+    goal = d["goal"]
     payload = {
-        "statuses": label,
+        "statuses": dict(label, goal=goal["status_label"]),
         "localRef": LOCAL_REF,
         "wip": wip,
         "nodes": [
-            {k: n.get(k) for k in ("id", "num", "title", "status", "what", "lean", "bounds", "links", "uses", "flag", "wip")}
+            {k: n.get(k) for k in ("id", "level", "num", "label", "title", "status", "what", "lean", "bounds", "links", "uses",
+                                   "flag", "wip", "planned", "size", "needs") if n.get(k) is not None}
             for n in nodes
-        ],
+        ] + [{"id": "goal", "level": "goal", "title": goal["title"], "status": "goal", "what": goal["what"],
+              "links": goal["links"], "sub": goal["sub"]}]
+          + [{"id": x["id"], "level": "group", "title": x["title"], "status": x["status"], "what": x["what"],
+              "members": x["members"], "tag": x["tag"]} for x in tn.values() if x["kind"] == "group"],
+        "tree": [list(x) for x in reduced],
     }
     js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     o.append('<script type="application/json" id="m4-data">%s</script>' % js)
