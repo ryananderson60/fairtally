@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ladder to P vs NP</title>
+<meta name="description" content="Background: the best proved circuit lower bounds, rung by rung, and the known barriers. Aspirational; Fairtally makes no claim of progress on P vs NP. A project of Sentria Inc.">
+<meta name="theme-color" content="#1f6f5c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fairtally">
+<meta property="og:url" content="https://fairtallylabs.com/ladder.html">
+<meta property="og:title" content="The ladder to P vs NP">
+<meta property="og:description" content="Background: the best proved circuit lower bounds, rung by rung, and the known barriers. Aspirational; no claim of progress on P vs NP.">
+<meta property="og:image" content="https://fairtallylabs.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fairtally: Find a runtime bug, get on the ledger. Chart: a 17-gate refuter test in cslib-frontier took 345 s before the fix in #8970 and 31 ms after.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The ladder to P vs NP">
+<meta name="twitter:description" content="Background: the best proved circuit lower bounds, rung by rung, and the known barriers. Aspirational; no claim of progress on P vs NP.">
+<meta name="twitter:image" content="https://fairtallylabs.com/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Fairtally home">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fairtally
+    </a>
+    <div class="right">
+      <nav aria-label="Sections">
+        <a href="ledger.html">Runtime Ledger</a><a href="./#board">Board</a><a href="./#receipts">Receipts</a><a href="./#lend">Run a probe</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+  <section id="ladder" style="border-top:0;padding-top:44px">
+    <h1 style="font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 12px">The ladder to P vs NP</h1>
+    <div class="callout"><b>Aspirational background.</b> This page is context, not a claim. Fairtally's work is the runtime bugs on the <a href="ledger.html">Runtime Ledger</a>.</div>
+    <p class="sub">One route to P &ne; NP is to show some NP problem needs superpolynomially many gates in any Boolean circuit. The best proved bounds for explicit functions on general circuits are far from that. Here is the gap, rung by rung (not to scale). The top rung is aspirational: we make no claim of progress on it.</p>
+    <ol class="ladder">
+      <li class="top">
+        <div class="b"><span>n<sup>&omega;(1)</sup></span></div>
+        <div class="d"><h3>Superpolynomial bound for an NP problem <span class="tag">open</span> <span class="tag">aspirational</span></h3>
+        <p>Some NP problem, such as SAT, has no polynomial-size circuits. This is stronger than P &ne; NP: sufficient, not equivalent. Nobody knows how to get here.</p></div>
+      </li>
+      <li class="barrier">
+        <div class="b"><span>Barriers</span></div>
+        <div class="d"><h3>Known barriers to the top rung</h3>
+        <p><b>Relativization</b> (Baker, Gill, Solovay, 1975): a proof that works unchanged relative to every oracle cannot settle P vs NP. It mainly constrains uniform arguments.</p>
+        <p><b>Natural proofs</b> (Razborov, Rudich, 1994): if strong pseudorandom functions exist, lower-bound methods that are constructive and apply to most functions cannot prove superpolynomial circuit bounds.</p>
+        <p><b>Algebrization</b> (Aaronson, Wigderson, 2008): relativization extended to algebraic oracles, which rules out arithmetization-style techniques on their own.</p></div>
+      </li>
+      <li class="gap"><div class="b" aria-hidden="true"><i></i></div><div class="d">a wide gap: every rung below is linear in n, or barely above it</div></li>
+      <li class="new">
+        <div class="b"><span>N (log N)<sup>&epsilon;</sup></span></div>
+        <div class="d"><h3>Element Distinctness, slightly superlinear <span class="tag">reported</span> <span class="tag">unverified</span></h3>
+        <p>The frontier may have moved. In November 2026 a superlinear lower bound for Element Distinctness on general Boolean circuits, of order N (log N)<sup>&epsilon;</sup> gates, was reported as a consequence of an <a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026" target="_blank" rel="noopener">OpenAI preprint</a> (November 24, 2026). It is not refereed and we have not verified it. A Lean formalization is tracked in <a href="https://github.com/cslib-community/cslib-frontier/issues/8448" target="_blank" rel="noopener">cslib-frontier issue #8448</a> (open).</p></div>
+      </li>
+      <li class="barrier">
+        <div class="b"><span>about 5n</span></div>
+        <div class="d"><h3>The limit of gate elimination</h3>
+        <p>Golovnev, Hirsch, Knop and Kulikov (2016) showed that the gate-elimination arguments they analyze cannot by themselves prove bounds much beyond 5n.</p></div>
+      </li>
+      <li>
+        <div class="b"><span>above 4n</span></div>
+        <div class="d"><h3>Claims on paper <span class="tag">not refereed</span></h3>
+        <p>Claims of about 4.6n have been posted. They are not refereed or formalized as far as we know, and we have not verified them.</p></div>
+      </li>
+      <li class="us">
+        <div class="b"><span>4n &minus; 9d</span></div>
+        <div class="d"><div class="here">We work here</div><h3>cslib-frontier's affine-disperser bound and its refuter <span class="tag">formalized</span> <span class="tag">our work: the refuter</span></h3>
+        <p>A Lean-checked bound in <a href="https://github.com/cslib-community/cslib-frontier" target="_blank" rel="noopener">cslib-frontier</a>, tightening the 4n &minus; 10d result of Mishra and Santhanam (<a href="https://eccc.weizmann.ac.il/report/2026/260/" target="_blank" rel="noopener">ECCC TR26-260</a>): any circuit computing an affine disperser for dimension d has at least 4n &minus; 9d gates. A refuter turns any smaller circuit into an input it gets wrong, and its correctness is proved. Its poly(n, 2<sup>d</sup>) running time is not yet formalized. That is what we work on: our merged pull requests removed an exponential slowdown when it is executed (#8970) and bound its steps and state sizes (#8971, #8972). This does not raise the bound itself.</p></div>
+      </li>
+      <li>
+        <div class="b"><span>3.1n</span></div>
+        <div class="d"><h3>Li and Yang (2022) <span class="tag">paper</span></h3><p>3.1n &minus; o(n) for explicit functions.</p></div>
+      </li>
+      <li>
+        <div class="b"><span>3.01n</span></div>
+        <div class="d"><h3>Find, Golovnev, Hirsch, Kulikov (2016) <span class="tag">paper</span></h3><p>(3 + 1/86)n for affine dispersers, the first step past 3n in decades.</p></div>
+      </li>
+      <li>
+        <div class="b"><span>3n</span></div>
+        <div class="d"><h3>Blum (1984) <span class="tag">paper</span></h3><p>3n &minus; o(n) for an explicit function, the record for about thirty years.</p></div>
+      </li>
+      <li class="ground">
+        <div class="b"><span>2n</span></div>
+        <div class="d"><h3>Schnorr (1974) <span class="tag">paper</span></h3><p>Early linear bounds, by gate elimination: fix an input, delete the gates that become redundant, repeat.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  </main>
+
+  <footer>
+    <p>A project of Sentria Inc.</p>
+    <p>Background: <a href="ladder.html">the ladder to P vs NP</a> (aspirational; we make no claim of progress on it).</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ft-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ft-theme", next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
