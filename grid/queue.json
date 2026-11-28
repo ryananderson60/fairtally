@@ -415,6 +415,893 @@
    "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/16263 (merged; its `check` run concluded CANCELLED, so no CI verdict is on record). This task is our own first compile of it."
   },
   {
+   "id": "ltos-wpc-schur-number-6",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve wpc-schur-number-6: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wpc-schur-number-6.lean",
+      "git_blob_sha1": "1912d9b9fe5452c53e7435c273a5e5242e9d2300",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wpc-schur-number-6.lean",
+      "git_blob_sha1": "c50f621706b7f055015dc909b3b6f795800d8e8f",
+      "role": "statement",
+      "dest": "OMAStatements/S_wpc_schur_number_6.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_wpc_schur_number_6"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_wpc_schur_number_6.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/25337 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-3-accessibility-of-fibonacci-numbers",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-3-accessibility-of-fibonacci-numbers: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-3-accessibility-of-fibonacci-numbers.lean",
+      "git_blob_sha1": "9f39f01d3221c45b93d0430d7fc1bd4674500994",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-3-accessibility-of-fibonacci-numbers.lean",
+      "git_blob_sha1": "ee3a664f1ca7446b644a4702dfac8dd4d0d4f00a",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_3_accessibility_of_fibonacci_numbers.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_3_accessibility_of_fibonacci_numbers"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_3_accessibility_of_fibonacci_numbers.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28927 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-blatter-specker-theorem-for-ternary-relations",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-blatter-specker-theorem-for-ternary-relations: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-blatter-specker-theorem-for-ternary-relations.lean",
+      "git_blob_sha1": "bdff5b58ff2900dfe1449be8c0685ed083b630d4",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-blatter-specker-theorem-for-ternary-relations.lean",
+      "git_blob_sha1": "12f748dbcf6c0cf0543fe0be3308ebc35fe31156",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_blatter_specker_theorem_for_ternary_relations.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_blatter_specker_theorem_for_ternary_relations"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_blatter_specker_theorem_for_ternary_relations.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/15611 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-decomposition-of-completions-of-reloids",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-decomposition-of-completions-of-reloids: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-decomposition-of-completions-of-reloids.lean",
+      "git_blob_sha1": "18c7ab2940de089c522b5f4514e9e958f6c1565f",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-decomposition-of-completions-of-reloids.lean",
+      "git_blob_sha1": "fe13fe57586b2c235f54afcd4ffa4c9fa599bf23",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_decomposition_of_completions_of_reloids.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_decomposition_of_completions_of_reloids"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_decomposition_of_completions_of_reloids.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/29103 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-forcing-a-2-regular-minor",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-forcing-a-2-regular-minor: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-forcing-a-2-regular-minor.lean",
+      "git_blob_sha1": "0d77e374f052cd9ef4d0e3c92033c43bd57439b9",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-forcing-a-2-regular-minor.lean",
+      "git_blob_sha1": "16effe535571c596df26f586b8c5efeb95f4ffa8",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_forcing_a_2_regular_minor.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_forcing_a_2_regular_minor"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_opg_forcing_a_2_regular_minor.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28823 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph.lean",
+      "git_blob_sha1": "38a70351459c59bc476232493bb928bf9ef523bb",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-large-acyclic-induced-subdigraph-in-a-planar-oriented-graph.lean",
+      "git_blob_sha1": "4c7cc5291c8f4779c48cacaada21c3dcc74ef73a",
+      "role": "statement",
+      "dest": "OMAStatements/S_opg_large_acyclic_induced_subdigraph_in_a_planar_oriented_graph.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_opg_large_acyclic_induced_subdigraph_in_a_planar_oriented_graph"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_opg_large_acyclic_induced_subdigraph_in_a_planar_oriented_graph.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/23315 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-erdos552.erdos_552.parts.i",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve Erdos552.erdos_552.parts.i: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos552.erdos_552.parts.i.lean",
+      "git_blob_sha1": "2c5089ca0e6e99d79f99a449a2dc78e38e58b4d5",
+      "role": "proof"
+     }
+    ],
+    "build_modules": [
+     "FormalConjectures.ErdosProblems.«552»"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : _root_.Erdos552.erdos_552.parts.i.answer = _root_.OMA.answer → type_of% @_root_.Erdos552.erdos_552.parts.i := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 14,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "build_min": 60,
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/29175 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem. The upstream statement leaves `Erdos552.erdos_552.parts.i.answer` as a `sorry` placeholder and the submission supplies `OMA.answer`; the upstream checker audits axioms with that placeholder's value skipped (tools/oma_audit.lean). v0 has no such audit: its plain `#print axioms` also reports what the placeholder depends on."
+  },
+  {
+   "id": "ltos-arxiv-2012.00808",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2012.00808: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2012.00808.lean",
+      "git_blob_sha1": "0bb749432f823adbff4b0e5396d6c1cc0a77cdcb",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2012.00808.lean",
+      "git_blob_sha1": "718b3ac85c66c24f64bbe406e4a0e3cc8bfddf16",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2012_00808.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2012_00808"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2012_00808.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/27954 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-arxiv-2111.11820",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2111.11820: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2111.11820.lean",
+      "git_blob_sha1": "e986d2dca2b07401bd092f82e69f8a20472cf2bc",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2111.11820.lean",
+      "git_blob_sha1": "32d716cbfa34f7a007f1f3ba73e4bd9e7238dce3",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2111_11820.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2111_11820"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.OMA.S_arxiv_2111_11820.main) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/27993 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-arxiv-2311.12318",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2311.12318: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2311.12318.lean",
+      "git_blob_sha1": "770faf7d29ddc9ff02ca173a1a5cdf0dfa945990",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2311.12318.lean",
+      "git_blob_sha1": "25cbe5773b8b47af39877b6516c1fde7b3b8baf4",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2311_12318.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2311_12318"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2311_12318.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/15717 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-arxiv-2507.08483",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2507.08483: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2507.08483.lean",
+      "git_blob_sha1": "ddef517b1c4676db1783684e15b2d9ab763485b0",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2507.08483.lean",
+      "git_blob_sha1": "70493a4ea70b6d0ef1629e6781ef8d8f5d44e17c",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2507_08483.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2507_08483"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2507_08483.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28067 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-arxiv-2512.20878",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2512.20878: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2512.20878.lean",
+      "git_blob_sha1": "78f685deb09086e99a55fe1ff0b882d2da8cc824",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2512.20878.lean",
+      "git_blob_sha1": "e4b222aa46136675ef51f2bd55eda73d470b0d68",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2512_20878.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2512_20878"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2512_20878.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28018 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-arxiv-2603.17029",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve arxiv-2603.17029: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/arxiv-2603.17029.lean",
+      "git_blob_sha1": "008eaea0a6ecfcdee2b9c65fe5e58844a6d19c5f",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/arxiv-2603.17029.lean",
+      "git_blob_sha1": "b99f9c8a4d0b7b99bf3cd0adbbf8a7c9c9b94e5f",
+      "role": "statement",
+      "dest": "OMAStatements/S_arxiv_2603_17029.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_arxiv_2603_17029"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2603_17029.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28039 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-erdos-415",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve erdos-415: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/erdos-415.lean",
+      "git_blob_sha1": "86cca7fb8886e0aadb297eff47709ba843fed041",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/erdos-415.lean",
+      "git_blob_sha1": "0acf0bc3d33cff156171ba42a44a2167dca7260d",
+      "role": "statement",
+      "dest": "OMAStatements/S_erdos_415.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_erdos_415"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_erdos_415.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/28657 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-wp-conjecture",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve wp-conjecture: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wp-conjecture.lean",
+      "git_blob_sha1": "9bd872db6d4bc0c47b1a517e7333c875f7ff0832",
+      "role": "proof"
+     },
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wp-conjecture.lean",
+      "git_blob_sha1": "2fc5b67babaac931cb1f0be08def4abbf0bb3f76",
+      "role": "statement",
+      "dest": "OMAStatements/S_wp_conjecture.lean"
+     }
+    ],
+    "extra_libs": [
+     "OMAStatements"
+    ],
+    "build_modules": [
+     "OMAStatements.S_wp_conjecture"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : type_of% @_root_.OMA.S_wp_conjecture.main := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 12,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/13600 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
+   "id": "ltos-erdos332.erdos_332",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve Erdos332.erdos_332: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos332.erdos_332.lean",
+      "git_blob_sha1": "98aad3d9256d747ff41d66a215b62544a846e2fd",
+      "role": "proof"
+     }
+    ],
+    "build_modules": [
+     "FormalConjectures.ErdosProblems.«332»"
+    ],
+    "target_decls": [
+     "OMA.solution"
+    ],
+    "guard": "example : _root_.Erdos332.erdos_332.answer = _root_.OMA.answer → type_of% @_root_.Erdos332.erdos_332 := _root_.OMA.solution"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 14,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "build_min": 60,
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/10136 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem. The upstream statement leaves `Erdos332.erdos_332.answer` as a `sorry` placeholder and the submission supplies `OMA.answer`; the upstream checker audits axioms with that placeholder's value skipped (tools/oma_audit.lean). v0 has no such audit: its plain `#print axioms` also reports what the placeholder depends on."
+  },
+  {
+   "id": "ltos-erdos573.erdos_573",
+   "type": "claimed_solve_recheck",
+   "title": "Left to Solve Erdos573.erdos_573: does the merged proof compile at the pinned commit?",
+   "inputs": {
+    "workspace": {
+     "repo": "https://github.com/google-deepmind/formal-conjectures",
+     "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+     "toolchain": "leanprover/lean4:v4.33.1"
+    },
+    "mathlib_cache": true,
+    "files": [
+     {
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/Erdos573.erdos_573.lean",
+      "git_blob_sha1": "b32b20235e3d2382ec243daa7e996820d8300160",
+      "role": "proof"
+     }
+    ],
+    "build_modules": [
+     "FormalConjectures.ErdosProblems.«573»"
+    ],
+    "target_decls": [
+     "OMA.disproof"
+    ],
+    "guard": "example : ¬ (type_of% @_root_.Erdos573.erdos_573) := _root_.OMA.disproof"
+   },
+   "needs": {
+    "ram_gb": 8,
+    "disk_gb": 14,
+    "est_minutes": 20,
+    "needs_ai": false
+   },
+   "timeouts": {
+    "build_min": 60,
+    "proof_min": 120
+   },
+   "expected": {
+    "verdict": "pass",
+    "axioms_subset_of": [
+     "propext",
+     "Classical.choice",
+     "Quot.sound"
+    ]
+   },
+   "status": "open",
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/10173 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem."
+  },
+  {
    "id": "cslib-frontier-pr8920",
    "type": "build_replay",
    "title": "Build replay: cslib-frontier Word-RAM dense XORSAT module at its merge commit",
