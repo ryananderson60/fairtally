@@ -26,12 +26,12 @@ import subprocess
 import sys
 import time
 
-RUNNER_VERSION = "0.1.0"
+RUNNER_VERSION = "0.1.1"
 RESULT_SCHEMA = "fairtally-result/1"
 RUNNABLE_KINDS = ("cpu-probe", "static-scan")
 LABEL_RE = re.compile(r"^[A-Za-z0-9_]{1,64}$")
 HOST_RE = re.compile(r"^[a-z0-9-]{1,32}$")
-MEM_HINTS = ("out of memory", "bad_alloc", "cannot allocate", "memory exhausted")
+MEM_HINTS = ("resident memory", "out of memory", "bad_alloc", "cannot allocate", "memory exhausted")
 
 
 def log(msg):
@@ -142,9 +142,24 @@ def validate_task(repo, task):
 
 # ---------------------------------------------------------------- environment
 
+def group_peak_rss_kb(pgid):
+    """Largest resident set (KiB) of any process in the group, or None if ps is unusable."""
+    code, out = run_capture(["ps", "-A", "-o", "pgid=,rss="], timeout=10)
+    if code != 0:
+        return None
+    peak = 0
+    for ln in out.splitlines():
+        parts = ln.split()
+        if len(parts) == 2 and parts[0] == str(pgid) and parts[1].isdigit():
+            peak = max(peak, int(parts[1]))
+    return peak
+
+
 def memory_limit_supported():
-    code, _ = run_capture(["bash", "-c", "ulimit -v 4194304"])
-    return code == 0
+    # Resident-memory watchdog via ps (Linux, WSL, macOS). Not `ulimit -v`: Lean maps far more
+    # address space than it uses, so an 8 GB `ulimit -v` cap aborts even a bare import
+    # ("failed to create thread") at about 1.7 GB resident (CI run 46085987981).
+    return group_peak_rss_kb(os.getpgrp()) is not None
 
 
 def machine_info(lib_dir=None):
@@ -201,32 +216,40 @@ def acquire_lock(sandbox):
     return fh
 
 
-def limited(cmd, mem_mb, mem_ok):
-    """Wrap a command so it runs under `ulimit -v` (virtual memory, in KiB) when supported."""
-    if not mem_ok:
-        return cmd
-    return ["bash", "-c", 'ulimit -v "$1" && shift && exec "$@"', "fairtally-limit",
-            str(mem_mb * 1024)] + cmd
-
-
 def run_limited(cmd, cwd, timeout_s, mem_mb, mem_ok):
-    """Run with a hard wall-clock timeout (whole process group is killed) and a memory limit."""
+    """Run with a hard wall-clock timeout and a resident-memory cap; on either, the whole
+    process group is killed. The cap applies to each process in the group (like a per-process
+    ulimit), measured as resident memory every half second."""
     t0 = time.monotonic()
-    proc = subprocess.Popen(limited(cmd, mem_mb, mem_ok), cwd=cwd, stdout=subprocess.PIPE,
+    proc = subprocess.Popen(cmd, cwd=cwd, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, universal_newlines=True,
                             start_new_session=True)
-    timed_out = False
-    try:
-        out, _ = proc.communicate(timeout=timeout_s)
-    except subprocess.TimeoutExpired:
-        timed_out = True
+    timed_out, over, chunks = False, None, []
+    while True:
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except OSError:
+            out, _ = proc.communicate(timeout=0.5)
+            chunks.append(out or "")
+            break
+        except subprocess.TimeoutExpired:
             pass
-        out, _ = proc.communicate()
+        if time.monotonic() - t0 > timeout_s:
+            timed_out = True
+        elif mem_ok:
+            rss = group_peak_rss_kb(proc.pid)
+            if rss is not None and rss > mem_mb * 1024:
+                over = rss // 1024
+        if timed_out or over:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except OSError:
+                pass
+            out, _ = proc.communicate()
+            chunks.append(out or "")
+            break
+    if over:
+        chunks.append("\nfairtally: killed, resident memory %d MB over the %d MB limit\n" % (over, mem_mb))
     wall_ms = int((time.monotonic() - t0) * 1000)
-    return proc.returncode, out or "", wall_ms, timed_out
+    return proc.returncode, "".join(chunks), wall_ms, timed_out
 
 
 # ---------------------------------------------------------------- library checkout
@@ -458,7 +481,7 @@ def main():
     if args.dry_run:
         log("dry run: nothing will be cloned, built, run or written")
         log("host label: %s   sandbox: %s" % (host, sandbox))
-        log("memory limit via ulimit -v: %s" % ("supported" if mem_ok else "NOT supported here (timeouts still apply)"))
+        log("memory limit (resident-memory watchdog): %s" % ("supported" if mem_ok else "NOT supported here (timeouts still apply)"))
         for name in sorted({t["library"] for t in tasks}):
             lib = libraries[name]
             log("library %s: %s @ %s (%s)" % (name, lib["repo"], lib["commit"], lib["toolchain"]))

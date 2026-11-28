@@ -63,7 +63,7 @@ Volunteers run probes only. The `agent` tasks in [tasks/queue.json](tasks/queue.
 ## Safety of the CPU runner
 
 - It runs only probe files from `tasks/probes/` in this repository. Each must be tracked by git, unmodified, and match the sha256 in the queue. It never runs code from `submissions/` or `results/`.
-- One Lean process at a time, each with a wall-clock timeout (the whole process group is killed) and a `ulimit -v` memory limit where the OS supports it (Linux and WSL; macOS usually does not, and the result file records whether the limit was enforced).
+- One Lean process at a time, each with a wall-clock timeout (the whole process group is killed) and a resident-memory limit: the runner checks each process's resident memory with `ps` every half second and kills the group if one goes over (Linux, WSL and macOS; the result file records whether the limit was enforced). It does not use `ulimit -v`, because Lean reserves far more address space than it uses and an 8 GB `ulimit -v` aborts even a bare import.
 - It works in `~/.fairtally/sandbox` and installs nothing. Result files contain no hostname or user name: the host label is a hash unless you choose one.
 - `LEAN_NUM_THREADS` defaults to 2 so the runner stays polite on a shared machine.
 
