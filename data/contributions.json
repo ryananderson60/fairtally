@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-28T05:16:20Z",
+  "generated_at": "2026-11-28T09:20:46Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 7,
-    "open": 0,
+    "merged": 8,
+    "open": 2,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 7,
-        "OPEN": 0,
+        "MERGED": 8,
+        "OPEN": 2,
         "CLOSED": 0
       },
       "prs": [
@@ -123,6 +123,51 @@
           "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": "Packs the refuter's state into machine words (gate table, equations, pairs, substitution rows) and proves the packed state represents the pure one. Block 1 of the Milestone 4 running-time work; no running time claimed yet.",
+          "needs_summary": false
+        },
+        {
+          "number": 9097,
+          "title": "feat(WordRAM/Refuter4n): circuit input layout and charged initial state of the 4n - 9d refuter",
+          "state": "OPEN",
+          "created": "2026-11-28T07:18:05Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9097",
+          "additions": 1571,
+          "deletions": 7,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "A word layout for the refuter's input circuit and a Word-RAM program that decodes it and builds the packed initial state, with a charged instruction bound. Milestone 4.",
+          "needs_summary": false
+        },
+        {
+          "number": 9099,
+          "title": "perf(AffineDisperser/Li): build RRV design functions as vectors",
+          "state": "MERGED",
+          "created": "2026-11-28T08:29:31Z",
+          "merged": "2026-11-28T09:07:53Z",
+          "closed": "2026-11-28T09:07:53Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9099",
+          "additions": 91,
+          "deletions": 2,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": "Fixes an exponential slowdown in the extractor library's weak design (rrvWeakDesign): each coordinate lookup reran a greedy search. One test went from 31.6 s to 1 ms; results unchanged.",
+          "needs_summary": false
+        },
+        {
+          "number": 9101,
+          "title": "feat(WordRAM/Refuter4n): framed evaluator contract for the 4n - 9d refuter's f",
+          "state": "OPEN",
+          "created": "2026-11-28T08:57:33Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9101",
+          "additions": 643,
+          "deletions": 8,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "A contract for evaluating the target function inside the refuter on the Word-RAM: fixed code, framed workspace, and every call charged. Milestone 4.",
           "needs_summary": false
         }
       ]

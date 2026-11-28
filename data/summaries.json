@@ -7,5 +7,8 @@
   "cslib-community/cslib-frontier#9000": "Factors the refuter's final search into one candidate construction and proves it has at most 2^d candidates, one of which exposes the smaller circuit's mistake.",
   "lacker/complexity#1": "Proposed updates to two matrix-multiplication exponent records with sources. Closed without merging.",
   "cslib-community/cslib-frontier#9055": "Packs the refuter's state into machine words (gate table, equations, pairs, substitution rows) and proves the packed state represents the pure one. Block 1 of the Milestone 4 running-time work; no running time claimed yet.",
-  "cslib-community/cslib-frontier#9030": "Speeds up counting paths in a nondeterministic branching program: the old recursion can take exponential time; the new code passes counts down once and skips nodes no path reaches."
+  "cslib-community/cslib-frontier#9030": "Speeds up counting paths in a nondeterministic branching program: the old recursion can take exponential time; the new code passes counts down once and skips nodes no path reaches.",
+  "cslib-community/cslib-frontier#9099": "Fixes an exponential slowdown in the extractor library's weak design (rrvWeakDesign): each coordinate lookup reran a greedy search. One test went from 31.6 s to 1 ms; results unchanged.",
+  "cslib-community/cslib-frontier#9097": "A word layout for the refuter's input circuit and a Word-RAM program that decodes it and builds the packed initial state, with a charged instruction bound. Milestone 4.",
+  "cslib-community/cslib-frontier#9101": "A contract for evaluating the target function inside the refuter on the Word-RAM: fixed code, framed workspace, and every call charged. Milestone 4."
 }
