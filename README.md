@@ -73,7 +73,21 @@ The `agent-m4-*` tasks in [tasks/queue.json](tasks/queue.json) are maintainer wo
 | `tasks/statements/` | fixed statement files for track D lemma tasks (none yet) |
 | `AGENTS.md` | the guide AI coding agents read first |
 | `site/` | the Fairtally web page (static; `python -I tools/inline_site.py` inlines `data/contributions.json` and `data/board.json`) |
+| `tools/publish-vercel.sh` | publishes `site/` to Vercel (project `fairtally`, fairtallylabs.com) |
 | `docs/` | scanner method, shortlist, timings, and the Milestone 4 design sketch the agent tasks come from |
+
+## Publishing the site
+
+fairtallylabs.com is served by Vercel (project `fairtally`). To publish, commit your change to `site/` on `main`, push, then run:
+
+```bash
+tools/publish-vercel.sh                 # deploys site/ from origin/main to production
+PREVIEW=1 tools/publish-vercel.sh       # preview deployment only
+```
+
+The script deploys committed files only (via `git archive`), adds the Vercel Web Analytics snippet to each page at publish time (so `site/` stays host-neutral and `site/checks.html` stays in sync with `tools/build_checks.py`), and serves `join.txt` as plain text. It needs the Vercel CLI logged in to the account that owns the project. Rollback: `vercel rollback <previous deployment url>`, or promote an earlier deployment in the Vercel dashboard.
+
+The `gh-pages` branch (GitHub Pages) is kept as a fallback until DNS has moved to Vercel; once it has, publish with the script instead of updating `gh-pages`.
 
 ## Safety of the CPU runner
 
