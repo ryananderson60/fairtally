@@ -101,7 +101,7 @@ class IntegrationTests(unittest.TestCase):
         self.root = tempfile.mkdtemp(prefix="verify-grid-test-")
         self.addCleanup(shutil.rmtree, self.root, True)
         self.fixture = os.path.join(self.root, "fixture")
-        self.args = types.SimpleNamespace(max_hours=None, no_sandbox=False)
+        self.args = types.SimpleNamespace(max_hours=None, no_sandbox=False, fresh_replay=False)
 
     def run_task(self, task, data, no_scan=False):
         run.validate_task(task)
@@ -137,7 +137,9 @@ class IntegrationTests(unittest.TestCase):
         kr = r["kernel_replay"]
         self.assertTrue(kr["ran"] and kr["ok"])
         self.assertEqual([(x["mode"], x["modules"]) for x in kr["runs"]],
-                         [("fresh", [run.PROOF_MODULE]), ("on-imports", ["Stmt"])])
+                         [("on-imports", [run.PROOF_MODULE, "Stmt"])])
+        self.assertEqual(kr["scope"], "own-modules")
+        self.assertIn("replay_trusts_imports", r["flags"])
         self.assertGreater(kr["duration_s"], 0)
         self.assertEqual(r["integrity"], {"checked": True, "changed": [], "changed_count": 0})
         self.assertEqual(r["pins"]["toolchain"], TOOLCHAIN)
@@ -176,6 +178,17 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual((r["verdict"], r["reasons"]), ("pass", []), r["log_tail"])
         self.assertEqual(r["audit"]["guard_kernel"]["status"], "ok")
 
+    def test_fresh_replay_option(self):
+        make_project(self.fixture)
+        task, data = solve_task(HONEST)
+        self.args.fresh_replay = True
+        r = self.run_task(task, data)
+        self.assertEqual((r["verdict"], r["reasons"]), ("pass", []), r["log_tail"])
+        self.assertEqual([(x["mode"], x["modules"], x["ok"]) for x in r["kernel_replay"]["runs"]],
+                         [("fresh", [run.PROOF_MODULE], True), ("on-imports", ["Stmt"], True)])
+        self.assertEqual(r["kernel_replay"]["scope"], "fresh")
+        self.assertNotIn("replay_trusts_imports", r["flags"])
+
     def test_sorry_proof_fails(self):
         make_project(self.fixture)
         task, data = solve_task(HONEST.replace(":= rfl", ":= sorry"))
@@ -191,8 +204,8 @@ class IntegrationTests(unittest.TestCase):
         r = self.run_task(task, data)
         self.assertEqual((r["verdict"], r["reasons"]), (run.PASS_PLACEHOLDER, []), r["log_tail"])
         self.assertTrue(r["matches_expected"])
-        self.assertEqual(r["flags"], ["catalog_placeholder"] if r["sandbox"]["kind"] == "userns"
-                         else ["catalog_placeholder", "proof_not_sandboxed"])
+        self.assertEqual(r["flags"], ["catalog_placeholder", "replay_trusts_imports"] if r["sandbox"]["kind"] == "userns"
+                         else ["catalog_placeholder", "proof_not_sandboxed", "replay_trusts_imports"])
         self.assertEqual(r["axioms"], {"OMA.solution": ["sorryAx"]})                           # plain report kept
         self.assertEqual(r["audit"]["axioms"], {"OMA.solution": ["sorryAx"]})
         self.assertEqual(r["audit"]["axioms_placeholder_skipped"], {"OMA.solution": []})
@@ -212,7 +225,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual((r["verdict"], r["reasons"]), (run.PASS_PLACEHOLDER, []), r["log_tail"])
         self.assertEqual(r["audit"]["placeholders"]["S.answer"]["module"], "Cat.«7»")
         self.assertEqual([(x["mode"], x["modules"], x["ok"]) for x in r["kernel_replay"]["runs"]],
-                         [("fresh", [run.PROOF_MODULE], True), ("on-imports", ["Cat.«7»"], True)])
+                         [("on-imports", [run.PROOF_MODULE, "Cat.«7»"], True)])
 
     def test_same_proof_without_the_placeholder_entry_fails(self):
         make_project(self.fixture)
@@ -254,7 +267,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(r["audit"]["axioms"], {"OMA.solution": []})
         self.assertFalse(r["kernel_replay"]["ok"])
         self.assertEqual(r["verdict"], "fail")
-        self.assertEqual(r["reasons"], ["kernel replay failed (%s)" % run.PROOF_MODULE])
+        self.assertEqual(r["reasons"], ["kernel replay failed (%s, Stmt)" % run.PROOF_MODULE])
 
     def test_hijacked_axiom_report_is_caught_by_the_audit(self):
         make_project(self.fixture, import_lean=True)
@@ -317,7 +330,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(r["reasons"], ["scan found sorry"], r["log_tail"])     # E.bad, found by the scan only
         self.assertEqual(r["axioms"], {"E.two": []})
         self.assertEqual([(x["mode"], x["modules"], x["ok"]) for x in r["kernel_replay"]["runs"]],
-                         [("fresh", ["Extra"], True)])
+                         [("on-imports", ["Extra"], True)])
         self.assertIsNone(r["audit"]["proof_module"])
         self.assertIsNotNone(r["pins"]["manifest_sha256"])
         self.assertNotIn("proof", self.steps(r))
@@ -327,7 +340,8 @@ class IntegrationTests(unittest.TestCase):
         write(os.path.join(self.fixture, "Stmt.lean"), "theorem two : (1 : Nat) + 1 = 2 := rfl\n")
         args = types.SimpleNamespace(
             id="local-fixture", project=self.fixture, module="Stmt", source=None, target=["two"], placeholder=None,
-            toolchain_source="source-header", mathlib_source="runner", pins_note="test", max_hours=None, replay_min=30)
+            toolchain_source="source-header", mathlib_source="runner", pins_note="test", max_hours=None, replay_min=30,
+            fresh_replay=True)
         work = os.path.join(self.root, "work-local")
         os.makedirs(work)
         r = run.execute_local(args, work, MACHINE)
@@ -337,7 +351,8 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(r["kernel_replay"]["runs"][0]["mode"], "fresh")
         self.assertEqual(r["pins"]["toolchain_source"], "source-header")
         self.assertEqual(r["pins"]["mathlib_source"], "not-used")
-        self.assertEqual(r["flags"], [])
+        self.assertEqual(r["kernel_replay"]["scope"], "fresh")
+        self.assertEqual(r["flags"], [])                                  # a fresh replay trusts no import
         self.assertNotIn(self.fixture, r["log_tail"])
 
 

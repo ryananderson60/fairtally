@@ -308,6 +308,13 @@ class JudgeTests(unittest.TestCase):
         reasons, _, _ = self.judge([], audit({"OMA.solution": ["sorryAx"]}))
         self.assertEqual(reasons, ["axiom reports differ for OMA.solution (check file and audit)"])
 
+    def test_report_order_does_not_matter(self):
+        # found by the first real task: Lean orders names differently from plain text sorting
+        lean_order = ["propext", "Classical.choice", "Quot.sound"]
+        self.assertEqual(self.judge(STD, audit({"OMA.solution": lean_order}))[0], [])
+        reasons, _, _ = self.judge(STD, audit({"OMA.solution": None}))
+        self.assertEqual(reasons, ["axiom reports differ for OMA.solution (check file and audit)"])
+
     def test_missing_check_report(self):
         reasons, _, _ = self.judge(None, audit({"OMA.solution": STD}))
         self.assertEqual(reasons, ["no single axiom report for OMA.solution"])
@@ -505,6 +512,11 @@ class AgreementTests(unittest.TestCase):
                             run.agreement_view(result(flags=["catalog_placeholder"]))["flags"])
         self.assertEqual(run.agreement_view(result())["flags"],
                          run.agreement_view(result(flags=["proof_not_sandboxed"]))["flags"])
+
+    def test_replay_scope_is_compared(self):
+        a = result(kernel_replay={"ran": True, "ok": True, "scope": "fresh", "runs": []})
+        b = result(kernel_replay={"ran": True, "ok": True, "scope": "own-modules", "runs": []})
+        self.assertNotEqual(run.agreement_view(a)["kernel_replay"], run.agreement_view(b)["kernel_replay"])
 
     def test_checker_build_steps_are_not_compared(self):
         other = result(steps=[{"name": "check", "exit_code": 0}])

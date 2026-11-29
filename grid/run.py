@@ -34,8 +34,10 @@ What a proof file gets to do:
 3. It does not report on itself. Separate processes, sandboxed the same way, then look at the
    compiled file: a check file written by the runner (guard and `#print axioms`), an audit
    program written by the runner that reads the compiled modules as data and never loads the
-   proof's syntax or runs its code, and a kernel replay (`leanchecker --fresh`) that re-checks
-   every declaration the proof depends on, Mathlib included, in the Lean kernel.
+   proof's syntax or runs its code, and a kernel replay (`leanchecker`) that re-checks every
+   declaration of the proof module and of the pinned statement modules in the Lean kernel, on
+   top of their imports. The compiled files of Mathlib and the other libraries are trusted by
+   default; `--fresh-replay` re-checks those too (about an hour per proof).
 
 What is still out of scope is listed in grid/README.md under "Limits you should know".
 
@@ -58,7 +60,7 @@ import time
 import urllib.parse
 import urllib.request
 
-RUNNER_VERSION = "0.1.0"
+RUNNER_VERSION = "0.1.1"
 RESULT_SCHEMA = "verify-grid-result/1"
 QUEUE_SCHEMA = "verify-grid-queue/0"
 TASK_TYPES = ("claimed_solve_recheck", "build_replay")
@@ -1175,11 +1177,19 @@ def kernel_replay(ctx, result, checker, env, fresh_modules, plain_modules=(), sa
     their imports (their own declarations only), which is quick.
     """
     reasons = []
-    kr = {"ran": True, "ok": True, "tool": checker["tool"], "tool_source": checker["source"],
+    scope = "fresh" if fresh_modules else "own-modules"
+    kr = {"ran": True, "ok": True, "scope": scope,
+          "scope_note": ("every declaration the modules depend on, imports included, is re-checked from an "
+                         "empty environment" if scope == "fresh" else
+                         "only the declarations of the named modules are re-checked, on top of their imports; "
+                         "the compiled files of Mathlib and the other imported libraries are trusted"),
+          "tool": checker["tool"], "tool_source": checker["source"],
           "tool_sha256": checker["sha256"], "runs": []}
     if checker.get("commit"):
         kr["tool_commit"] = checker["commit"]
     result["kernel_replay"] = kr
+    if scope != "fresh":
+        add_flag(result, "replay_trusts_imports")
     jobs = [("fresh", [m]) for m in fresh_modules]
     if plain_modules:
         jobs.append(("on-imports", list(plain_modules)))
@@ -1253,6 +1263,11 @@ def run_audit(ctx, result, env, modules, proof_module, targets, placeholders, gu
             report = None
     if not isinstance(report, dict) or report.get("schema") != "verify-grid-audit/0":
         report = None
+    if report:
+        # the audit sorts names the way Lean does; the runner compares and stores them sorted as text
+        for key in ("axioms", "axioms_placeholder_skipped"):
+            if isinstance(report.get(key), dict):
+                report[key] = {d: sorted(v) if isinstance(v, list) else v for d, v in report[key].items()}
     result["audit"] = report
     result["audit_program_sha256"] = sha256_file(path)
     return report
@@ -1314,7 +1329,7 @@ def judge(targets, check_axioms, audit, allowed, placeholders, proof_module, gua
         if ax is None:
             reasons.append("no single axiom report for %s" % d)
             continue
-        if audit is not None and plain.get(d) != ax:
+        if audit is not None and not (isinstance(plain.get(d), list) and sorted(plain[d]) == sorted(ax)):
             reasons.append("axiom reports differ for %s (check file and audit)" % d)
             continue
         sk = skipped.get(d)
@@ -1628,9 +1643,13 @@ def execute(task, work, args, machine, fetch_ws=fetch_workspace, fetch=fetch_fil
                     "sandbox": sandboxed and proof_text is not None, "env": env,
                     "checker": checker,
                     "target_modules": [PROOF_MODULE] if proof_text is not None else list(inp.get("build_modules") or []),
-                    "fresh": [PROOF_MODULE] if proof_text is not None else list(inp.get("build_modules") or []),
-                    "plain": list(inp.get("build_modules") or []) if proof_text is not None else [],
                 }
+                own = ([PROOF_MODULE] if proof_text is not None else []) + list(inp.get("build_modules") or [])
+                if getattr(args, "fresh_replay", False):
+                    spec["fresh"] = own[:1] if proof_text is not None else own
+                    spec["plain"] = own[1:] if proof_text is not None else []
+                else:
+                    spec["fresh"], spec["plain"] = [], own
                 check_out = check_and_replay(ctx, result, reasons, spec)
                 if proof_text is not None:
                     changed, total = snapshot_diff(before, snapshot(src, hashed))
@@ -1661,8 +1680,8 @@ def write_result(result, out_dir):
     kr = result.get("kernel_replay") or {}
     say("verdict: %s%s" % (result["verdict"],
                            " (" + "; ".join(result["reasons"]) + ")" if result["reasons"] else ""))
-    say("kernel replay: %s" % ("not run" if not kr.get("ran") else
-                               "%s in %s s" % ("passed" if kr.get("ok") else "FAILED", kr.get("duration_s"))))
+    say("kernel replay: %s" % ("not run" if not kr.get("ran") else "%s in %s s (scope: %s)" % (
+        "passed" if kr.get("ok") else "FAILED", kr.get("duration_s"), kr.get("scope"))))
     say("flags: %s" % (", ".join(result["flags"]) or "none"))
     say("expected: %s, axioms: %s" % (result["expected_verdict"], json.dumps(result["axioms"])))
     say("result: %s" % out_path)
@@ -1784,7 +1803,9 @@ def execute_local(args, work, machine):
                 "modules": [args.module], "proof": False, "targets": list(args.target), "guard": None,
                 "placeholders": list(args.placeholder or []), "allowed": DEFAULT_ALLOWED_AXIOMS,
                 "sandbox": False, "env": env, "checker": find_checker(ctx, toolchain, lake),
-                "target_modules": [args.module], "fresh": [args.module], "plain": [],
+                "target_modules": [args.module],
+                "fresh": [args.module] if args.fresh_replay else [],
+                "plain": [] if args.fresh_replay else [args.module],
             }
             check_out = check_and_replay(ctx, result, reasons, spec)
         for tok in sorted({h["token"] for h in result["scan"]["hits"]}):
@@ -1835,7 +1856,7 @@ def agreement_view(r):
         "axioms": r.get("axioms"),
         "audit_axioms": audit.get("axioms"),
         "audit_axioms_placeholder_skipped": audit.get("axioms_placeholder_skipped"),
-        "kernel_replay": [kr.get("ran"), kr.get("ok"),
+        "kernel_replay": [kr.get("ran"), kr.get("ok"), kr.get("scope"),
                           [[x.get("mode"), x.get("modules"), x.get("exit_code")] for x in kr.get("runs") or []]],
         # whether the proof step was sandboxed depends on the machine, so that flag is left out
         "flags": sorted(f for f in r.get("flags") or [] if f != "proof_not_sandboxed"),
@@ -1948,6 +1969,9 @@ def main():
     r.add_argument("--skip-if-lean-busy", type=int, metavar="N",
                    help="do nothing if N or more lean processes are already running")
     r.add_argument("--keep", action="store_true", help="keep the temporary directory (debugging)")
+    r.add_argument("--fresh-replay", action="store_true",
+                   help="kernel replay from an empty environment, imports included (about an hour and 9 GB "
+                        "for a proof that imports Mathlib); the default re-checks the task's own modules only")
     r.add_argument("--no-sandbox", action="store_true",
                    help="compile and check the proof without the sandbox (the result is flagged)")
     v = sub.add_parser("verify", help="compare the results of two or more machines for a task")
@@ -1970,6 +1994,8 @@ def main():
     lo.add_argument("--work-root", help="where the temporary directory is made (default: system temp)")
     lo.add_argument("--max-hours", type=float, help="stop the run at this limit")
     lo.add_argument("--replay-min", type=float, help="time limit for the kernel replay, in minutes")
+    lo.add_argument("--fresh-replay", action="store_true",
+                    help="kernel replay from an empty environment, imports included (default: the module only)")
     args = ap.parse_args()
     if args.cmd == "run":
         return cmd_run(args)

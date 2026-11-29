@@ -13,8 +13,12 @@ What a `pass` means for a claimed solve since runner 0.1.0:
   loads the proof's syntax or runs its code, found the same axioms and re-checked the guard in
   the kernel, including that the proof is as universe polymorphic as the statement (for a guard
   in a form the audit does not know, the result is flagged instead; see the limits);
-- a kernel replay (`leanchecker --fresh`) re-checked every declaration the proof depends on,
-  Mathlib included, from an empty environment;
+- a kernel replay (`leanchecker`) re-checked every declaration of the proof module and of the
+  pinned statement modules in the Lean kernel, on top of their imports. By default the compiled
+  files of Mathlib and the other imported libraries are trusted, and the result says so
+  (`kernel_replay.scope` is `own-modules`, flag `replay_trusts_imports`). With `--fresh-replay`
+  everything the proof depends on, Mathlib included, is re-checked from an empty environment
+  (`scope` is `fresh`);
 - the scan found nothing, and the proof file declares no elaborator, macro, parser, attribute
   handler, initializer or axiom;
 - the axioms are within the task's allowed set (`propext`, `Classical.choice`, `Quot.sound` for
@@ -47,6 +51,8 @@ Options:
 - `--max-hours N`: skip tasks estimated to take longer, and stop a run at that limit.
 - `--cpu-only`: never take a task that needs an AI account. No v0 task does, so today this changes nothing.
 - `--skip-if-lean-busy N`: do nothing if N or more `lean` processes are already running.
+- `--fresh-replay`: kernel replay from an empty environment, imports included. About an hour on
+  one core and 9 GB of RAM for a proof that imports Mathlib; the default takes seconds.
 - `--no-sandbox`: compile and check the proof without the sandbox. The result is flagged.
 - `--work-root DIR`, `--results-dir DIR`, `--keep`: where the work happens and whether to keep it.
 
@@ -58,8 +64,9 @@ Other commands: `python3 -I grid/run.py list` shows the queue,
 Needs: Linux, WSL or macOS; Python 3.8 or newer (standard library only); `git`; and
 [elan](https://lean-lang.org/install), which installs the pinned Lean toolchain on first use.
 The sandbox needs Linux with unprivileged user namespaces (`unshare` from util-linux).
-A kernel replay of a proof that imports Mathlib takes about an hour on one core and about 9 GB of
-RAM (measured: 53 minutes and a 9.2 GB peak for one file on a Mathlib of February 2026).
+With `--fresh-replay`, a kernel replay of a proof that imports Mathlib takes about an hour on
+one core and about 9 GB of RAM (measured: 53 minutes and a 9.2 GB peak for one file on a Mathlib
+of February 2026). The default replay of the task's own modules is quick.
 
 ## What is in the queue
 
@@ -121,14 +128,18 @@ For one task, in a fresh temporary directory that is deleted afterwards:
    The two axiom reports (check file and audit) must be equal. For a claimed solve the audit
    and the kernel replay run in the sandbox too: they run none of the proof's code, but they
    load a file the proof step wrote.
-9. Kernel replay: `leanchecker --fresh VerifyGridProof` (for a build replay, `--fresh` on each
-   module the task names). The tool loads the compiled files as data and sends every
-   declaration they depend on, imports included, through the Lean kernel again, starting from
-   an empty environment. A declaration that was put into a compiled file without the kernel's
-   approval fails here. For a claimed solve the pinned statement modules are also replayed on
-   top of their imports. The result records the tool, its sha256, every run, the exit code and
-   the time. A failed or timed-out replay makes the verdict `fail`. Lean ships `leanchecker`
-   with the toolchain since v4.28; for an older toolchain the runner builds
+9. Kernel replay: `leanchecker VerifyGridProof <statement modules>` (for a build replay, the
+   modules the task names). The tool loads the compiled files as data and sends every
+   declaration of those modules through the Lean kernel again, on top of the environment their
+   imports give. A declaration that was put into one of them without the kernel's approval
+   fails here. This default scope does not re-check the imports: the compiled files of Mathlib
+   and the other libraries are trusted as they come from the cache. The result records the
+   scope in `kernel_replay.scope` (`own-modules`) and carries the flag `replay_trusts_imports`.
+   With `--fresh-replay` the runner uses `leanchecker --fresh` instead: every declaration the
+   proof depends on, imports included, is re-checked from an empty environment (`scope` is
+   `fresh`, no flag). The result also records the tool, its sha256, every run, the exit code
+   and the time. A failed or timed-out replay makes the verdict `fail`. Lean ships
+   `leanchecker` with the toolchain since v4.28; for an older toolchain the runner builds
    `leanprover/lean4checker` at the tag of the same Lean version, once, under
    `~/.cache/verify-grid/lean4checker/`.
 10. The runner compares a fingerprint of the fetched workspace (sources, build outputs and
@@ -252,8 +263,8 @@ python3 -I grid/run.py local --id NAME --project DIR --module M --target DECL [-
 
 This runs the scan (of the one source file of module M, not of other files in the project), the
 build (`lake build M`, which does nothing if the module is built), the check file, the audit,
-the kernel replay (`--fresh M`) and the pin record on a Lean project that is already on this
-machine. It fetches nothing and there is no separate proof step, so there is
+the kernel replay (of module M; with `--fresh-replay`, of everything M depends on) and the pin
+record on a Lean project that is already on this machine. It fetches nothing and there is no separate proof step, so there is
 no sandbox: use it only for sources you already decided to build. The two `--...-source` options
 default to `runner`, so a result is flagged unless you say where the pins came from. Each target
 must be declared in the module you name.
@@ -283,7 +294,7 @@ python3 -I grid/run.py verify TASK_ID
 
 It takes the newest result from each machine and compares: the task hash, the verdict and its
 reasons, the exit code of every step, the axioms of every target declaration from both reports,
-the kernel replay outcome, the flags, the scan hits, the toolchain (pin, version and commit),
+the kernel replay outcome and scope, the flags, the scan hits, the toolchain (pin, version and commit),
 the pins and the hashes of the fetched inputs. Ignored: results with verdict `error`, results
 made for an older version of the task, and results made by a runner before 0.1.0 (they have no
 kernel replay and no audit). If there are at least two machines and every one of them has the
@@ -378,8 +389,11 @@ to write files (stopped by the sandbox, and never run by the audit or the replay
   `guard_not_rechecked_by_kernel`. The elaborated guard alone would accept a proof that is less
   universe polymorphic than the statement.
 - For a catalog placeholder the supplied answer is not judged (see "Catalog placeholders").
-- Mathlib comes from its prebuilt cache and is not rebuilt from source. The kernel replay
-  re-checks its declarations, but does not show that the compiled files match Mathlib's source.
+- Mathlib comes from its prebuilt cache and is not rebuilt from source. The default kernel
+  replay does not re-check it: a result with the flag `replay_trusts_imports` rests on the
+  compiled library files being what the cache served. `--fresh-replay` re-checks every library
+  declaration the proof depends on in the kernel, but still does not show that the compiled
+  files match Mathlib's source.
 - When the statement lives in the pinned workspace repository itself (the Erdos tasks, where it
   is a formal-conjectures file), the scan does not read it.
 - The downloads are large: several GB of disk per task, stored under the temporary directory
