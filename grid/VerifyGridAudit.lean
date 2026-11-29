@@ -21,8 +21,11 @@ unexpander or initializer only for a declaration whose type is, as written, the 
 constant (`Lean.Macro`, `Lean.Elab.Command.CommandElab`, `Lean.ParserDescr`, `IO _`, ...), so an
 alias does not get past it, and the extension entries are a second net for those tables.
 Extension points of other packages (an Aesop tactic rule, a norm_num or positivity extension)
-are covered by the type check only, through the `Aesop`, `Mathlib.Meta` and `Mathlib.Tactic`
-prefixes below; nothing here sees code that ran during compilation and left no declaration.
+are covered by the type check only, through the few extension types named below. Whole
+namespaces such as `Mathlib.Tactic` or `Mathlib.Meta` cannot be listed: they also hold the
+lemmas that `ring` and `norm_num` put into proof terms, and a statement can contain such a term
+(found on ltos-arxiv-2512.20878). Nothing here sees code that ran during compilation and left
+no declaration.
 
 The runner decides the verdict; this program only reports.
 -/
@@ -39,7 +42,8 @@ def metaPrefixes : List Name :=
    `Lean.PrettyPrinter, `Lean.Meta, `Lean.Core, `Lean.Environment,
    `Lean.Attribute, `Lean.AttributeImpl, `Lean.KeyedDeclsAttribute, `Lean.Option, `Lean.Unhygienic,
    `Lean.Kernel, `Lean.Compiler, `Lean.IR, `Lean.Server, `Lean.Widget, `Lean.Linter,
-   `IO, `BaseIO, `EIO, `Qq, `System, `Aesop, `Mathlib.Meta, `Mathlib.Tactic, `Batteries.Tactic,
+   `IO, `BaseIO, `EIO, `Qq, `System, `Aesop.RuleTac, `Aesop.SimpleRuleTac, `Aesop.RuleBuilder,
+   `Mathlib.Meta.NormNum.NormNumExt, `Mathlib.Meta.Positivity.PositivityExt,
    `Plausible, `ProofWidgets, `Std.Internal]
 
 def isMetaName (n : Name) : Bool :=
