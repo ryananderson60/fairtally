@@ -154,6 +154,9 @@ def validate(d):
                 if isinstance(li, dict) and li.get("link") and not li["link"]["url"].startswith(
                         (UPSTREAM_FILE_PREFIX, PR_PREFIX, ISSUE_PREFIX)):
                     errs.append("outlook: a card link must point at cslib-frontier")
+        for li in d.get("next_work", {}).get("li", []):
+            if li.get("link") and not li["link"]["url"].startswith(("https://github.com/cslib-community/cslib-frontier/issues/", PR_PREFIX)):
+                errs.append("next_work: a link must point at a cslib-frontier issue or pull request")
     return errs
 
 
@@ -361,6 +364,18 @@ def outlook_html(d, items, label, count):
     return "\n".join(o)
 
 
+def next_html(d):
+    """The "What we are taking on next" section (data: next_work). Plain list, no status glyphs."""
+    x = d["next_work"]
+    o = ['<section class="vz-sec prose" id="next" aria-labelledby="next-h"><h2 id="next-h">%s</h2>' % e(x["h"])]
+    o.append('<p class="sub">%s</p><ul>' % e(x["lede"]))
+    for li in x["li"]:
+        a = (' <a href="%s" target="_blank" rel="noopener">%s</a>' % (e(li["link"]["url"]), e(li["link"]["label"]))) if li.get("link") else ""
+        o.append("<li><b>%s:</b> %s%s</li>" % (e(li["k"]), e(li["t"]), a))
+    o.append("</ul></section>")
+    return "\n".join(o)
+
+
 def cards_html(x):
     o = ['<div class="vo-cards">']
     for c in x["cards"]:
@@ -420,6 +435,7 @@ def render(d):
         o.append('<div class="tile"><b>%d</b><small>%s%s</small></div>' % (count[s["key"]], glyph(s["key"]), e(s.get("tile", s["label"]))))
     o.append("</div>")
     o.append(outlook_html(d, items, label, count))
+    o.append(next_html(d))
 
     o.append('<section class="vz-sec" id="map"><h2>The map</h2>')
     o.append('<p class="sub">One tree, read from the top: the goal, then what has to be finished before it, down to the merged foundations. '
@@ -433,9 +449,10 @@ def render(d):
     o.append('<div class="vz-layout"><div class="vz-main">')
     o.append(tree_html(d, short))
     o.append('<p class="vt-note">Lines are computed from the recorded built-from data. A line that two others already imply is left out. '
-             'Item %d is drawn as its %d groups; the %d parts of item %d (%s to %s) are a plan with no code yet. '
+             'Item %d is drawn as its %d groups; the %d parts of item %d (%s to %s) are %s. '
              'Every box says where its record is: a pull request, "local only" or "planned".</p>'
-             % (xnum, len(d["groups"]), len(pnodes), next(n["num"] for n in items if n["id"] == pnodes[0]["parent"]), e(pnodes[0]["label"]), e(pnodes[-1]["label"])))
+             % (xnum, len(d["groups"]), len(pnodes), next(n["num"] for n in items if n["id"] == pnodes[0]["parent"]), e(pnodes[0]["label"]), e(pnodes[-1]["label"]),
+                "a plan with no code yet" if all(n.get("planned") for n in pnodes) else "proved locally, not pull requests yet" if all(n["status"] == "local" for n in pnodes) else "partly planned and partly local"))
     o.append('<details class="vz-more" id="grid"><summary>%s<span class="vz-sum-t">Detailed grid</span>'
              '<span class="vz-sum-d">All %d checklist items and the %d parts inside item %d, one block each, with every recorded built-from line.</span>'
              '<span class="vz-sum-b" data-show="Show the grid" data-hide="Hide the grid"></span></summary>'
@@ -452,6 +469,8 @@ def render(d):
 
     for ti, t in enumerate(d["tiers"]):
         tn = [n for n in items if n["tier"] == t["key"]]
+        if not tn:
+            continue
         o.append('<div class="vz-tier" data-tier="%s"><div class="vz-th"><h3>%s</h3><span>%d of %d items</span></div><div class="vz-grid">'
                  % (e(t["key"]), e(t["title"]), len(tn), total))
         for n in tn:
