@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T04:44:09Z",
+  "generated_at": "2026-11-29T08:07:27Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 13,
-    "open": 0,
+    "merged": 14,
+    "open": 1,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 13,
-        "OPEN": 0,
+        "MERGED": 14,
+        "OPEN": 1,
         "CLOSED": 0
       },
       "prs": [
@@ -211,6 +211,36 @@
           "additions": 1335,
           "deletions": 27,
           "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
+        },
+        {
+          "number": 9278,
+          "title": "feat(WordRAM/Refuter4n): packed step equal to `applyStep` (`Rep.pApplyStep`)",
+          "state": "MERGED",
+          "created": "2026-11-29T05:10:28Z",
+          "merged": "2026-11-29T07:53:22Z",
+          "closed": "2026-11-29T07:53:22Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9278",
+          "additions": 984,
+          "deletions": 88,
+          "merged_by": "chris-ai1",
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
+        },
+        {
+          "number": 9298,
+          "title": "refactor(BranchingProgram/Nondeterministic): shorten the path count replacement proofs",
+          "state": "OPEN",
+          "created": "2026-11-29T07:27:02Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9298",
+          "additions": 43,
+          "deletions": 145,
+          "merged_by": null,
           "author": "ryananderson60",
           "summary": null,
           "needs_summary": true
