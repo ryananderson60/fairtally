@@ -753,7 +753,10 @@
     "target_decls": [
      "OMA.solution"
     ],
-    "guard": "example : _root_.Erdos552.erdos_552.parts.i.answer = _root_.OMA.answer → type_of% @_root_.Erdos552.erdos_552.parts.i := _root_.OMA.solution"
+    "guard": "example : _root_.Erdos552.erdos_552.parts.i.answer = _root_.OMA.answer → type_of% @_root_.Erdos552.erdos_552.parts.i := _root_.OMA.solution",
+    "catalog_placeholders": [
+     "Erdos552.erdos_552.parts.i.answer"
+    ]
    },
    "needs": {
     "ram_gb": 8,
@@ -766,7 +769,7 @@
     "proof_min": 120
    },
    "expected": {
-    "verdict": "pass",
+    "verdict": "pass_with_catalog_placeholder",
     "axioms_subset_of": [
      "propext",
      "Classical.choice",
@@ -774,7 +777,7 @@
     ]
    },
    "status": "open",
-   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/29175 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem. The upstream statement leaves `Erdos552.erdos_552.parts.i.answer` as a `sorry` placeholder and the submission supplies `OMA.answer`; the upstream checker audits axioms with that placeholder's value skipped (tools/oma_audit.lean). v0 has no such audit: its plain `#print axioms` also reports what the placeholder depends on."
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/29175 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem. The upstream statement leaves `Erdos552.erdos_552.parts.i.answer` as a `sorry` placeholder and the submission supplies `OMA.answer`; the upstream checker audits axioms with that placeholder's value skipped (tools/oma_audit.lean). Since runner 0.1.0 the task names that placeholder in `catalog_placeholders`: the audit prints the plain axiom report (which lists `sorryAx` through the placeholder) and the report with the placeholder's value skipped, and the expected verdict is `pass_with_catalog_placeholder`."
   },
   {
    "id": "ltos-arxiv-2012.00808",
@@ -1231,7 +1234,10 @@
     "target_decls": [
      "OMA.solution"
     ],
-    "guard": "example : _root_.Erdos332.erdos_332.answer = _root_.OMA.answer → type_of% @_root_.Erdos332.erdos_332 := _root_.OMA.solution"
+    "guard": "example : _root_.Erdos332.erdos_332.answer = _root_.OMA.answer → type_of% @_root_.Erdos332.erdos_332 := _root_.OMA.solution",
+    "catalog_placeholders": [
+     "Erdos332.erdos_332.answer"
+    ]
    },
    "needs": {
     "ram_gb": 8,
@@ -1244,7 +1250,7 @@
     "proof_min": 120
    },
    "expected": {
-    "verdict": "pass",
+    "verdict": "pass_with_catalog_placeholder",
     "axioms_subset_of": [
      "propext",
      "Classical.choice",
@@ -1252,7 +1258,7 @@
     ]
    },
    "status": "open",
-   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/10136 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem. The upstream statement leaves `Erdos332.erdos_332.answer` as a `sorry` placeholder and the submission supplies `OMA.answer`; the upstream checker audits axioms with that placeholder's value skipped (tools/oma_audit.lean). v0 has no such audit: its plain `#print axioms` also reports what the placeholder depends on."
+   "note": "Upstream PR https://github.com/lefttosolve2/open-math-agents/pull/10136 (merged; its `check` run concluded SUCCESS). This task checks compilation and axioms only, not whether the statement matches the source problem. The upstream statement leaves `Erdos332.erdos_332.answer` as a `sorry` placeholder and the submission supplies `OMA.answer`; the upstream checker audits axioms with that placeholder's value skipped (tools/oma_audit.lean). Since runner 0.1.0 the task names that placeholder in `catalog_placeholders`: the audit prints the plain axiom report (which lists `sorryAx` through the placeholder) and the report with the placeholder's value skipped, and the expected verdict is `pass_with_catalog_placeholder`."
   },
   {
    "id": "ltos-erdos573.erdos_573",
