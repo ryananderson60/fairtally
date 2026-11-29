@@ -3,6 +3,7 @@
   "source": "docs/checks/left-to-solve-pilot-batch1/reviews.json",
   "readme_url": "https://github.com/ryananderson60/fairtally/tree/main/docs/checks/left-to-solve-pilot-batch1",
   "reviews_url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/left-to-solve-pilot-batch1/reviews.json",
+  "batch2_url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/left-to-solve-pilot-batch2/README.md",
   "method_url": "https://github.com/ryananderson60/fairtally/blob/main/docs/method.md",
   "expected": {
     "total": 25,
@@ -184,6 +185,7 @@
         "h": "Happening now",
         "li": [
           "Batch 1 is published: {total} claims, each with a verdict and its evidence.",
+          "Batch 2 is done: {b2_total} more claims, {b2_known} already known, {b2_flagged} miss the open question, {b2_confirmed} look new, {b2_uncertain} unsettled. Every verdict was re-checked by a fresh-context reviewer; no Lean was compiled for these verdicts. Full notes: the batch 2 README, linked at the top of this page.",
           "Afterwards we compiled all {total} proofs against their pinned statements: {compiled} on two machines with byte-identical check output, the other {one_machine} on one machine so far.",
           "For {clean} of the {total}, the target theorem uses only the three standard Lean axioms, or fewer. For the other {placeholder}, the axiom report also lists sorryAx, which comes only from an answer placeholder in the upstream problem file, not from the submitted proof."
         ]
@@ -192,7 +194,6 @@
         "h": "Next",
         "li": [
           "Confirm the {one_machine} single-machine compiles of batch 1 on a second machine.",
-          "Batch 2: claims further down the site's pending list. Planned, no date.",
           "The {uncertain} uncertain claim stays open until it is settled whether an answer announced in 2014 but never published counts as already known."
         ]
       },

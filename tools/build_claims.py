@@ -134,6 +134,8 @@ def render(data):
         for l in e["evidence"]:
             out.append("<li>%s</li>" % ext(l["url"], inline(l["label"])))
         out.append("</ul>")
+        if e.get("our_posts"):
+            out.append('<p class="ct-ours">%s</p>' % " &middot; ".join(ext(l["url"], esc(l["label"])) for l in e["our_posts"]))
         out.append('<p class="ct-not"><span class="lbl">Not checked:</span> %s</p>' % inline(e["not_checked"]))
         out.append("</li>")
     out.append("</ol>")

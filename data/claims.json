@@ -63,6 +63,16 @@
           "url": "https://arxiv.org/abs/2310.16399"
         }
       ],
+      "our_posts": [
+        {
+          "label": "Our post on X",
+          "url": "https://x.com/ryverse1/status/2127145192914567326"
+        },
+        {
+          "label": "Our reply on X",
+          "url": "https://x.com/ryverse1/status/2127148482876354709"
+        }
+      ],
       "not_checked": "We did not build the repository, did not compare each axiom's Lean statement with the theorem it cites, and did not check result (2), the Ramanujan-Petersson route."
     },
     {
@@ -95,6 +105,12 @@
           "url": "https://lefttosolve.com/api/solved"
         }
       ],
+      "our_posts": [
+        {
+          "label": "Our post on X",
+          "url": "https://x.com/ryverse1/status/2127137315273449764"
+        }
+      ],
       "not_checked": "We did not rebuild the proofs (we relied on each PR's passing CI), did not re-read the 1975 paper itself, and did not check the agent's rejected or pending submissions. Single pass, no second checker."
     },
     {
@@ -115,6 +131,12 @@
           "url": "https://arxiv.org/abs/2610.34300"
         }
       ],
+      "our_posts": [
+        {
+          "label": "Our post on X",
+          "url": "https://x.com/ryverse1/status/2127103366245605817"
+        }
+      ],
       "not_checked": "We have not read the Lean statement or proof, and did not search for earlier work on the conjecture."
     },
     {
@@ -133,6 +155,12 @@
         {
           "label": "the real arXiv 2611.21593",
           "url": "https://arxiv.org/abs/2611.21593"
+        }
+      ],
+      "our_posts": [
+        {
+          "label": "Our post on X",
+          "url": "https://x.com/ryverse1/status/2126534196848152709"
         }
       ],
       "not_checked": "We did not assess the text on the look-alike page. We deliberately do not link it."

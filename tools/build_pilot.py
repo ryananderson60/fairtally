@@ -21,6 +21,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REVIEWS = os.path.join(ROOT, "docs", "checks", "left-to-solve-pilot-batch1", "reviews.json")
+REVIEWS2 = os.path.join(ROOT, "docs", "checks", "left-to-solve-pilot-batch2", "reviews.json")
 EXTRA = os.path.join(ROOT, "data", "pilot-batch1.json")
 PAGE = os.path.join(ROOT, "site", "pilot.html")
 BLOCK = re.compile(r"(<!-- pilot:begin -->)(.*?)(<!-- pilot:end -->)", re.S)
@@ -336,8 +337,8 @@ def render(claims, x):
     o.append('<p class="lede">%s</p>' % e(hero["lede"]))
     o.append('<ul class="vz-facts"><li>%s</li><li><b>%s</b> <a href="#limits">Method and limits</a>.</li></ul>'
              % (e(hero["context"]), e(hero["limits"])))
-    o.append('<p class="pv-src">Full notes and evidence: <a href="%s" target="_blank" rel="noopener">batch 1 README</a>. How we check, and where it has failed: <a href="%s" target="_blank" rel="noopener">method.md</a>.</p>'
-             % (e(x["readme_url"]), e(x["method_url"])))
+    o.append('<p class="pv-src">Full notes and evidence: <a href="%s" target="_blank" rel="noopener">batch 1 README</a>; batch 2 (25 more claims): <a href="%s" target="_blank" rel="noopener">batch 2 README</a>. How we check, and where it has failed: <a href="%s" target="_blank" rel="noopener">method.md</a>.</p>'
+             % (e(x["readme_url"]), e(x["batch2_url"]), e(x["method_url"])))
     o.append("</div>%s</div></div>" % sieve(claims, x, vc))
     o.append('<p class="stamp">Published %s. %d claims reviewed. The site\'s own second review had ruled on %d of them: our verdicts matched on %d and we adopted its label on %d. It had not yet reviewed the other %d.</p>'
              % (e(x["updated"]), total, ruled, sc["matched"], sc["adopted"], sc["unreviewed"]))
@@ -350,6 +351,11 @@ def render(claims, x):
             "clean": len(x["compiled"]) + len(x["compiled_one_machine"]) - len(x["compiled_placeholder"]),
             "uncertain": vc["uncertain"],
             "ruled": ruled, "matched": sc["matched"], "adopted": sc["adopted"]}
+    with open(REVIEWS2, encoding="utf-8") as f:
+        b2 = json.load(f)
+    nums["b2_total"] = len(b2)
+    for v in x["verdicts"]:
+        nums["b2_" + v["key"]] = sum(1 for r in b2 if r["verdict"] == v["key"])
     o.append(outlook_html(x, nums))
 
     ft = x["featured"]

@@ -410,3 +410,4 @@ footer p{margin:4px 0}
 .claim p.ct-not{font-size:14px;color:var(--muted)}
 .ct-defs{margin-top:8px}
 .claim:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.claim p.ct-ours{font-size:14px;font-weight:600}
