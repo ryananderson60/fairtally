@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-28T23:39:02Z",
+  "generated_at": "2026-11-29T02:44:50Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 11,
+    "merged": 12,
     "open": 1,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 11,
+        "MERGED": 12,
         "OPEN": 1,
         "CLOSED": 0
       },
@@ -188,13 +188,28 @@
         {
           "number": 9167,
           "title": "feat(WordRAM/Refuter4n): packed primitive operations with `Rep` transport",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-28T21:50:09Z",
+          "merged": "2026-11-29T02:26:49Z",
+          "closed": "2026-11-29T02:26:49Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9167",
+          "additions": 1279,
+          "deletions": 28,
+          "merged_by": "chris-ai1",
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
+        },
+        {
+          "number": 9247,
+          "title": "feat(WordRAM/Refuter4n): packed deletion steps and affine representation",
+          "state": "OPEN",
+          "created": "2026-11-29T02:43:18Z",
           "merged": null,
           "closed": null,
-          "url": "https://github.com/cslib-community/cslib-frontier/pull/9167",
-          "additions": 1184,
-          "deletions": 0,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9247",
+          "additions": 2579,
+          "deletions": 40,
           "merged_by": null,
           "author": "ryananderson60",
           "summary": null,

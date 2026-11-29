@@ -304,7 +304,7 @@
       "tier": "open",
       "status": "review",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step, opened upstream as a stack of 14 small pull requests (trickle mode, at most 2 open). 1 of 14 is merged: #9166, the callable elimination. #9167 (packed primitive operations) is open and has had no approving review yet. The remaining blocks (the state operations, the searches, programs for all 11 refuter steps and the dispatch) are proved on our machines (targeted build green) and are not pull requests yet.",
+      "what": "Block 2: Word-RAM code for one refuter step, opened upstream as a stack of 14 small pull requests (trickle mode, at most 2 open). 2 of 14 are merged: #9166 (the callable elimination) and #9167 (the packed primitive operations). #9247 (packed deletion steps and affine representation) is open and has had no approving review yet. The remaining blocks (the rest of the state operations, the searches, programs for all 11 refuter steps and the dispatch) are proved on our machines (targeted build green) and are not pull requests yet.",
       "bounds": [],
       "links": [
         {
@@ -312,8 +312,12 @@
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9166"
         },
         {
-          "label": "PR #9167 (open)",
+          "label": "PR #9167 (merged)",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9167"
+        },
+        {
+          "label": "PR #9247 (open)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9247"
         }
       ],
       "uses": [
@@ -322,7 +326,7 @@
         "dispatch"
       ],
       "expand": true,
-      "flag": "in review upstream: 1 of 14 PRs merged (#9166), #9167 open"
+      "flag": "in review upstream: 2 of 14 PRs merged (#9166, #9167), #9247 open"
     },
     {
       "id": "c8",
@@ -383,7 +387,7 @@
       "id": "pureops",
       "level": "block",
       "group": "pure",
-      "status": "local",
+      "status": "merged",
       "title": "Packed operations",
       "what": "The state primitives of applyStep as functions on words (subst, deleteGate, restrictAvoid, deleteEqn, dropEqn, moveAffine, swap, addPair), each with a Rep transport theorem (the one for subst is private).",
       "lean": [
@@ -398,7 +402,12 @@
       "uses": [
         "c4"
       ],
-      "wip": true
+      "links": [
+        {
+          "label": "PR #9167",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9167"
+        }
+      ]
     },
     {
       "id": "purestep",
@@ -1512,7 +1521,7 @@
     "left": [
       {
         "id": "c7",
-        "text": "1 of 14 pull requests merged (#9166); #9167 open, the rest follow one or two at a time"
+        "text": "2 of 14 pull requests merged (#9166, #9167); #9247 open, the rest follow one or two at a time"
       },
       {
         "id": "c8",
@@ -1524,14 +1533,14 @@
       }
     ],
     "estimate": "Estimate, not a promise: best case late December 2026, most likely early to mid January 2027.",
-    "next_up": "get #9167 reviewed and open the next pull request of the item 5 stack as each one merges.",
+    "next_up": "get #9247 reviewed and open the next pull request of the item 5 stack as each one merges.",
     "cards": [
       {
         "h": "Happening now",
         "li": [
-          "Item 5 (block 2) is in review upstream: 1 of 14 pull requests is merged (#9166, the callable elimination) and #9167 is open. The rest is complete on our machines: build green, reviewed by us.",
+          "Item 5 (block 2) is in review upstream: 2 of 14 pull requests are merged (#9166, the callable elimination, and #9167, the packed primitive operations) and #9247 is open. The rest is complete on our machines: build green, reviewed by us.",
           "Item 8's design is written and reviewed by us. One design point (the step-choice code) is still open. No code yet.",
-          "#9166 had an upstream review before it merged; #9167 has had none yet, and the local blocks have had none."
+          "#9166 and #9167 each had an upstream review before they merged; #9247 has had none yet, and the local blocks have had none."
         ]
       },
       {
