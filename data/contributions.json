@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-29T08:07:27Z",
+  "generated_at": "2026-11-29T15:11:32Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 14,
+    "merged": 16,
     "open": 1,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 14,
+        "MERGED": 16,
         "OPEN": 1,
         "CLOSED": 0
       },
@@ -233,14 +233,44 @@
         {
           "number": 9298,
           "title": "refactor(BranchingProgram/Nondeterministic): shorten the path count replacement proofs",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-29T07:27:02Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-29T08:09:18Z",
+          "closed": "2026-11-29T08:09:18Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9298",
           "additions": 43,
           "deletions": 145,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
+        },
+        {
+          "number": 9310,
+          "title": "feat(WordRAM/Refuter4n): substitution passes and the memory image",
+          "state": "OPEN",
+          "created": "2026-11-29T08:20:51Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9310",
+          "additions": 1313,
+          "deletions": 3,
           "merged_by": null,
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
+        },
+        {
+          "number": 9411,
+          "title": "refactor(WordRAM/XORSATDense, AffineDisperser4n/RefuterSizes): shorten proofs with existing lemmas",
+          "state": "MERGED",
+          "created": "2026-11-29T14:34:51Z",
+          "merged": "2026-11-29T15:07:42Z",
+          "closed": "2026-11-29T15:07:43Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9411",
+          "additions": 49,
+          "deletions": 139,
+          "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": null,
           "needs_summary": true
