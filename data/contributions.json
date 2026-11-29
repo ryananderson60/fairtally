@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-29T15:11:32Z",
+  "generated_at": "2026-11-29T15:43:52Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 16,
-    "open": 1,
+    "merged": 17,
+    "open": 0,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 16,
-        "OPEN": 1,
+        "MERGED": 17,
+        "OPEN": 0,
         "CLOSED": 0
       },
       "prs": [
@@ -248,14 +248,14 @@
         {
           "number": 9310,
           "title": "feat(WordRAM/Refuter4n): substitution passes and the memory image",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-29T08:20:51Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-11-29T15:41:07Z",
+          "closed": "2026-11-29T15:41:07Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9310",
           "additions": 1313,
           "deletions": 3,
-          "merged_by": null,
+          "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": null,
           "needs_summary": true
