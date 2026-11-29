@@ -571,7 +571,7 @@ def render(d):
         "wip": wip,
         "nodes": [
             {k: n.get(k) for k in ("id", "level", "num", "label", "title", "status", "what", "lean", "bounds", "links", "uses",
-                                   "flag", "wip", "planned", "size", "needs") if n.get(k) is not None}
+                                   "flag", "wip", "planned", "size", "needs", "bound_note") if n.get(k) is not None}
             for n in nodes
         ] + [{"id": "goal", "level": "goal", "title": goal["title"], "status": "goal", "what": goal["what"],
               "links": goal["links"], "sub": goal["sub"]}]

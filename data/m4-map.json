@@ -354,7 +354,8 @@
         "p8e",
         "p8f"
       ],
-      "flag": "proved locally, 6 parts"
+      "flag": "6 parts, not yet pull requests",
+      "bound_note": "None listed yet: the instruction bound of the whole program is proved locally and listed when it opens upstream."
     },
     {
       "id": "c9",
@@ -374,7 +375,8 @@
         "refuterTime_le",
         "refuter_disagrees_within"
       ],
-      "flag": "proved locally, small"
+      "flag": "small, not yet a pull request",
+      "bound_note": "None listed yet: proved locally; its numerals will be re-run after the rebase onto the item 5 stack and listed when it opens upstream."
     },
     {
       "id": "pureops",
