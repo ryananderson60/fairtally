@@ -11,6 +11,8 @@ submissions/<task>/.
 Checks:
   1. tasks/queue.json, data/board.json, data/checks.json and results/*.json match the schemas in
      schema/, and site/checks.html is in sync with data/checks.json (tools/build_checks.py).
+     data/claims.json matches its schema and rules, and site/claims.html is in sync with it
+     (tools/build_claims.py).
   2. Every probe header matches the sha256 recorded in the queue.
   3. Every result file names a known task, the reviewed probe hash and the pinned library commit.
   4. Submissions live in submissions/<agent-or-lemma-task-id>/ and contain no banned constructs.
@@ -30,6 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import schema_check  # noqa: E402
 import build_checks  # noqa: E402
+import build_claims  # noqa: E402
 
 # Banned anywhere in a submitted .lean file, comments included (strict on purpose).
 BANNED = [
@@ -79,6 +82,7 @@ def check_schemas(errs):
     errs += schema_check.check_file(os.path.join(ROOT, "schema/queue.schema.json"), os.path.join(ROOT, "tasks/queue.json"))
     errs += schema_check.check_file(os.path.join(ROOT, "schema/board.schema.json"), os.path.join(ROOT, "data/board.json"))
     errs += schema_check.check_file(os.path.join(ROOT, "schema/checks.schema.json"), os.path.join(ROOT, "data/checks.json"))
+    errs += schema_check.check_file(build_claims.SCHEMA, build_claims.DATA)
     for p in sorted(glob.glob(os.path.join(ROOT, "results", "*.json"))):
         errs += schema_check.check_file(os.path.join(ROOT, "schema/result.schema.json"), p)
 
@@ -237,6 +241,25 @@ def check_checks_page(errs):
         errs.append("site/checks.html is stale: run python -I tools/build_checks.py")
 
 
+def check_claims_page(errs):
+    """site/claims.html must be the rendering of data/claims.json, and the data must pass its rules."""
+    try:
+        with open(build_claims.DATA, encoding="utf-8") as f:
+            data = json.load(f)
+        with open(build_claims.PAGE, encoding="utf-8") as f:
+            page = f.read()
+    except (OSError, ValueError):
+        return  # the schema check already reports unreadable JSON
+    if schema_check.check_file(build_claims.SCHEMA, build_claims.DATA):
+        return  # reported by check_schemas
+    errs += build_claims.validate(data)
+    m = build_claims.BLOCK.search(page)
+    if not m:
+        errs.append("site/claims.html: no claims:begin/end block")
+    elif m.group(2) != "\n" + build_claims.render(data) + "\n":
+        errs.append("site/claims.html is stale: run python -I tools/build_claims.py")
+
+
 def check_changes(changes_path, maintainer, errs):
     for line in open(changes_path, encoding="utf-8"):
         cells = line.rstrip("\n").split("\t")
@@ -266,6 +289,7 @@ def main():
     check_submissions(queue, errs)
     check_contributions(queue, libraries, errs)
     check_checks_page(errs)
+    check_claims_page(errs)
     if args.changed:
         check_changes(args.changed, args.maintainer, errs)
     for e in errs:

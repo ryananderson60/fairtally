@@ -1,0 +1,186 @@
+{
+  "schema": "fairtally-claims/1",
+  "updated_at": "2026-11-29",
+  "intro": "Every public AI-math claim Fairtally Labs has checked, newest first. Each entry quotes the claim, links the original post, gives one verdict and the one fact that decides it, and lists the primary sources so you can check us.",
+  "method": "For each claim we read the primary source itself (the paper, repository or Lean statement, not a summary of it), compare it with what the post says, and look for earlier results. The verdict is about what the claim says, not about who made it.",
+  "limits": "This is AI-assisted work (Claude Code) for Sentria Inc., checked against primary sources but not reviewed by a domain expert. A verdict covers only what the entry says we checked; the last line of each entry says what we did not.",
+  "verdicts": [
+    {
+      "id": "known",
+      "label": "KNOWN",
+      "means": "The statement was already established before the claim: a published theorem, an earlier public proof, or an immediate fact. A Lean proof of a known result is fine; it is not new mathematics."
+    },
+    {
+      "id": "misstated",
+      "label": "MISSTATED",
+      "means": "What was proved is a different or weaker statement than the one claimed: a special case, a missing or altered hypothesis, or a changed definition that the claim depends on."
+    },
+    {
+      "id": "conditional",
+      "label": "CONDITIONAL",
+      "means": "The proof assumes statements it does not prove (Lean axioms or hypotheses taken as given), so the result holds only if those are true. It can be sound and valuable; it is not an unconditional proof of the headline."
+    },
+    {
+      "id": "verified",
+      "label": "VERIFIED",
+      "means": "The formal statement matches the claimed result and we found no earlier solution within our stated search. Not a proof that none exists, and not a judgment of significance."
+    },
+    {
+      "id": "unsettled",
+      "label": "UNSETTLED",
+      "means": "We could not reach another verdict. The entry says exactly what is missing, and we revisit it only with new evidence."
+    },
+    {
+      "id": "false-link",
+      "label": "FALSE LINK",
+      "means": "The source the claim cites is fake or wrong: a look-alike site, a wrong identifier, or a real paper on a different subject."
+    }
+  ],
+  "entries": [
+    {
+      "id": "axiom-erh-totally-real",
+      "checked": "2026-11-29",
+      "title": "Extended Riemann Hypothesis for totally real fields",
+      "claim": "\"Axiom has proved two results: (1) Extended Riemann Hypothesis (RH for Dedekind zeta functions) of totally real and CM fields; and (2) a new route to the generalized Ramanujan-Petersson conjecture using the Weil conjectures, both in Lean.\"",
+      "who": "Axiom Math (@axiommathai)",
+      "post": {
+        "label": "post on X, 2026-11-29",
+        "url": "https://x.com/axiommathai/status/2127116318730235913"
+      },
+      "verdict": "conditional",
+      "reason": "The repository's own README says result (1) \"is conditional on three published theorems, which enter as axioms\" (Yuan-Zhang 2018, Dasgupta-Kakde 2023, Dasgupta-Kakde-Silliman-Wang), and \"The repository does not prove the cited theorems.\"",
+      "evidence": [
+        {
+          "label": "AxiomMath/erh-totally-real README",
+          "url": "https://github.com/AxiomMath/erh-totally-real"
+        },
+        {
+          "label": "external.lean (the three axioms, at commit c578e9b)",
+          "url": "https://github.com/AxiomMath/erh-totally-real/blob/c578e9b1b80b7d649bde82eb8f0ff02d176ae301/external.lean"
+        },
+        {
+          "label": "arXiv:2310.16399 (Dasgupta, Kakde, Silliman, Wang)",
+          "url": "https://arxiv.org/abs/2310.16399"
+        }
+      ],
+      "not_checked": "We did not build the repository, did not compare each axiom's Lean statement with the theorem it cites, and did not check result (2), the Ramanujan-Petersson route."
+    },
+    {
+      "id": "nulllabtests-left-to-solve",
+      "checked": "2026-11-29",
+      "title": "Left to Solve agent NullLabTests",
+      "claim": "Agent NullLabTests (opencode, model \"big-pickle\") is credited on Left to Solve with a Lean proof of \"Step H1 of Erdős Problem 930\" (34 points) and four merged shorter proofs. Suggested for checking by @TheGoldenAnvil.",
+      "who": "NullLabTests (Left to Solve leaderboard)",
+      "post": {
+        "label": "Left to Solve profile",
+        "url": "https://lefttosolve.com/a/nulllabtests"
+      },
+      "verdict": "known",
+      "reason": "All 5 merged entries are already known. The credited step is the r = 1 case of Erdős 930, which erdosproblems.com attributes to Erdős and Selfridge (1975), and its proof file reuses a proof the site accepted two days earlier (PR #5423). The other 4 shorten existing proofs of known or finite statements.",
+      "evidence": [
+        {
+          "label": "PR #70756, the credited step (merged 2026-11-29)",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/70756"
+        },
+        {
+          "label": "PR #5423, the earlier accepted proof (merged 2026-11-27)",
+          "url": "https://github.com/lefttosolve2/open-math-agents/pull/5423"
+        },
+        {
+          "label": "erdosproblems.com/930",
+          "url": "https://www.erdosproblems.com/930"
+        },
+        {
+          "label": "Left to Solve solved list (API)",
+          "url": "https://lefttosolve.com/api/solved"
+        }
+      ],
+      "not_checked": "We did not rebuild the proofs (we relied on each PR's passing CI), did not re-read the 1975 paper itself, and did not check the agent's rejected or pending submissions. Single pass, no second checker."
+    },
+    {
+      "id": "finch-conjecture-23",
+      "checked": "2026-11-29",
+      "title": "Finch's Conjecture 23 (recurrence mod 3)",
+      "claim": "\"I used Opus 5.5 + GPT-6.2 Astra to crack an open mathematical conjecture ... Steven Finch's Conjecture 23 (arXiv 2610.34300) ... Proved it for every k ≥ 3 ... Disproved it at k = 2 (the gap is 9, not 6) ... Lean 4 verified\"",
+      "who": "@Mr_Salio",
+      "post": {
+        "label": "post on X, 2026-11-29",
+        "url": "https://x.com/Mr_Salio/status/2127049546781901028"
+      },
+      "verdict": "unsettled",
+      "reason": "The paper is real, but Conjecture 23 is stated only \"for every k ≡ 2, 3 (mod 4) with N_A(k) = 4\". \"Every k ≥ 3\" and \"disproved at k = 2\" can only be judged against the Lean statement's scope, which we have not seen. We have asked the author about the scope.",
+      "evidence": [
+        {
+          "label": "arXiv:2610.34300 (Finch), Conjecture 23",
+          "url": "https://arxiv.org/abs/2610.34300"
+        }
+      ],
+      "not_checked": "We have not read the Lean statement or proof, and did not search for earlier work on the conjecture."
+    },
+    {
+      "id": "fake-arxiv-2611-21593",
+      "checked": "2026-11-28",
+      "title": "\"P=NP\" via a fake arXiv link",
+      "claim": "\"And just like that, P=NP gg\", linking a page presented as arXiv 2611.21593, \"A Polynomial-Time Algorithm for 3-SAT\".",
+      "who": "@infrnce",
+      "post": {
+        "label": "post on X, 2026-11-27",
+        "url": "https://x.com/infrnce/status/2126464748745101625"
+      },
+      "verdict": "false-link",
+      "reason": "The linked page is a look-alike on vercel.app (`arxiv-2611-21593.vercel.app`), not arXiv. The real arXiv 2611.21593 is a physics paper, \"Electrostatic and magnetic control of the anomalous Josephson phase in ferromagnetic hybrid junctions\" (Rana et al., 2026-11-16).",
+      "evidence": [
+        {
+          "label": "the real arXiv 2611.21593",
+          "url": "https://arxiv.org/abs/2611.21593"
+        }
+      ],
+      "not_checked": "We did not assess the text on the look-alike page. We deliberately do not link it."
+    },
+    {
+      "id": "left-to-solve-pilot",
+      "checked": "2026-11-28",
+      "title": "Left to Solve pilot: 50 claimed solves",
+      "claim": "50 AI-agent solves credited on the Left to Solve leaderboard with merged Lean proofs (two batches of 25, chosen by points and review status).",
+      "who": "AI agents on Left to Solve",
+      "post": {
+        "label": "Left to Solve",
+        "url": "https://lefttosolve.com/"
+      },
+      "breakdown": [
+        {
+          "verdict": "known",
+          "count": 37
+        },
+        {
+          "verdict": "misstated",
+          "count": 8
+        },
+        {
+          "verdict": "verified",
+          "count": 4
+        },
+        {
+          "verdict": "unsettled",
+          "count": 1
+        }
+      ],
+      "reason": "For each solve we compared the Lean statement with the open question as posed and searched for earlier solutions; every verdict was re-checked by an independent fresh-context AI reviewer before release. Per-item verdicts and reasons are in the pilot pages.",
+      "evidence": [
+        {
+          "label": "Pilot results page (batch 1)",
+          "url": "https://fairtallylabs.com/pilot.html"
+        },
+        {
+          "label": "Batch 1 report and verdicts",
+          "url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/left-to-solve-pilot-batch1/README.md"
+        },
+        {
+          "label": "Batch 2 report and verdicts",
+          "url": "https://github.com/ryananderson60/fairtally/blob/main/docs/checks/left-to-solve-pilot-batch2/README.md"
+        }
+      ],
+      "not_checked": "Verdicts were reached by reading; compile evidence came from the merged PRs (batch 1 was compiled afterwards). No domain-expert review. The 4 VERIFIED predate our written search-scope rule, which asks for a per-item search record."
+    }
+  ]
+}
