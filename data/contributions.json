@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-11-30T19:03:30Z",
+  "generated_at": "2026-11-30T20:15:46Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
     "merged": 23,
-    "open": 0,
+    "open": 1,
     "closed": 1
   },
   "projects": [
@@ -16,7 +16,7 @@
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
         "MERGED": 23,
-        "OPEN": 0,
+        "OPEN": 1,
         "CLOSED": 0
       },
       "prs": [
@@ -363,6 +363,21 @@
           "merged_by": "edemaine",
           "author": "ryananderson60",
           "summary": "Three more step programs of the packed refuter on the memory image: pair creation, Case 2 (a degenerate pair) and Case 4 (a paired parameter in the affine system), each with an execution theorem and an instruction bound in the library's Word-RAM cost model, plus a shared pair lookup that the later step files reuse. After review it also shares the gate-row word bounds and one test check. No running time is claimed for the refuter. Milestone 4, stack part 10 of 14.",
+          "needs_summary": false
+        },
+        {
+          "number": 9677,
+          "title": "feat(WordRAM/Refuter4n): Case 3 as code",
+          "state": "OPEN",
+          "created": "2026-11-30T20:15:04Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9677",
+          "additions": 854,
+          "deletions": 12,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "Case 3 of the refuter step (partners sharing a child) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model; it reuses the pair lookup of part 10. Adds two small bit lemmas and removes a private copy of one of them. No running time is claimed for the refuter. Milestone 4, stack part 11 of 14; open for review.",
           "needs_summary": false
         }
       ]
