@@ -144,7 +144,7 @@
         "url": "https://x.com/axiommathai/status/2127116318730235913"
       },
       "verdict": "conditional",
-      "reason": "The repository's own README says result (1) \"is conditional on three published theorems, which enter as axioms\" (Yuan-Zhang 2018, Dasgupta-Kakde 2023, Dasgupta-Kakde-Silliman-Wang), and \"The repository does not prove the cited theorems.\"",
+      "reason": "The repository's own README says result (1) \"is conditional on three published theorems, which enter as axioms\" (Yuan-Zhang 2018, Dasgupta-Kakde 2023, Dasgupta-Kakde-Silliman-Wang), and \"The repository does not prove the cited theorems.\" Axioms checked against sources (2026-11-29, repo commit c578e9b1): the three axioms in external.lean are faithful special cases of Yuan-Zhang Thm 1.1 (arXiv:1507.06903v3), Dasgupta-Kakde Thm 1.3 (arXiv:2010.00657v3) and DKSW Thm 1.1 (arXiv:2310.16399v1); no other axiom or sorry in the repo. Open repo issue #1: the docs say the repository introduces no global axiom for AveragedColmez, but external.lean line 40 declares one.",
       "evidence": [
         {
           "label": "AxiomMath/erh-totally-real README",
@@ -157,6 +157,22 @@
         {
           "label": "arXiv:2310.16399 (Dasgupta, Kakde, Silliman, Wang)",
           "url": "https://arxiv.org/abs/2310.16399"
+        },
+        {
+          "label": "arXiv:1507.06903 (Yuan, Zhang)",
+          "url": "https://arxiv.org/abs/1507.06903"
+        },
+        {
+          "label": "arXiv:2010.00657 (Dasgupta, Kakde)",
+          "url": "https://arxiv.org/abs/2010.00657"
+        },
+        {
+          "label": "erh-totally-real repository at commit c578e9b",
+          "url": "https://github.com/AxiomMath/erh-totally-real/tree/c578e9b1b80b7d649bde82eb8f0ff02d176ae301"
+        },
+        {
+          "label": "Repo issue #1 (docs vs external.lean)",
+          "url": "https://github.com/AxiomMath/erh-totally-real/issues/1"
         }
       ],
       "our_posts": [
@@ -169,7 +185,27 @@
           "url": "https://x.com/ryverse1/status/2127148482876354709"
         }
       ],
-      "not_checked": "We did not build the repository, did not compare each axiom's Lean statement with the theorem it cites, and did not check result (2), the Ramanujan-Petersson route."
+      "comparison": [
+        {
+          "source": "Yuan-Zhang Thm 1.1 (arXiv:1507.06903v3, pp. 2-3)",
+          "axiom": "`External.averagedColmez`",
+          "verdict": "Faithful special case",
+          "detail": "The log term matches because d_E = d_F^2 N(d_E/F), so log(|disc E|/|disc F|) = log(d_E/F d_F). E is limited to k(sqrt(-delta))."
+        },
+        {
+          "source": "Dasgupta-Kakde Thm 1.3, eq. (6) (arXiv:2010.00657v3, pp. 3-6)",
+          "axiom": "`External.dasguptaKakde`",
+          "verdict": "Faithful special case",
+          "detail": "The element is `dkClassWord`, not literally Theta_{S,T}, but it is proved to agree with Theta_{S,T} on every odd character, which pins it down in Z[1/2][G]/(1+c)."
+        },
+        {
+          "source": "DKSW Thm 1.1 (arXiv:2310.16399v1, pp. 3-4)",
+          "axiom": "`External.dkswDyadicUnits`",
+          "verdict": "Faithful special case",
+          "detail": "The conventions match eq. (3): Galois acts on places by image and Frobenius is arithmetic. `HasUnitSubStar` forces S to contain all ramified primes."
+        }
+      ],
+      "not_checked": "We did not build the project or check the 2,600-file proof itself, and the geometric definitions were checked at definition level only. We did not check result (2), the Ramanujan-Petersson route."
     },
     {
       "id": "nulllabtests-left-to-solve",

@@ -130,6 +130,12 @@ def render(data):
         out.append('<p class="cmeta"><span>By %s</span><span>Original: %s</span><span>Checked: <time datetime="%s">%s</time></span></p>'
                    % (esc(e["who"]), ext(e["post"]["url"], esc(e["post"]["label"])), esc(e["checked"]), esc(e["checked"])))
         out.append('<p><span class="lbl">Why:</span> %s</p>' % inline(e["reason"]))
+        if e.get("comparison"):
+            out.append('<h4>The three axioms against their sources</h4><ul class="ct-cmp">')
+            for r in e["comparison"]:
+                out.append('<li><b>%s</b><span>Lean: %s</span><span class="ct-cv">%s</span><span>%s</span></li>'
+                           % (inline(r["source"]), inline(r["axiom"]), inline(r["verdict"]), inline(r["detail"])))
+            out.append("</ul>")
         out.append('<h4>Evidence (primary sources)</h4><ul class="ct-ev">')
         for l in e["evidence"]:
             out.append("<li>%s</li>" % ext(l["url"], inline(l["label"])))

@@ -407,6 +407,9 @@ footer p{margin:4px 0}
 .ct .cclaim{overflow-wrap:anywhere}
 .ct-ev{margin:0;padding-left:18px;font-size:14.5px}
 .ct-ev li{margin:2px 0;overflow-wrap:anywhere}
+.ct-cmp{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ct-cmp li{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14.5px;overflow-wrap:anywhere}
+.ct-cmp .ct-cv{font-weight:600;color:var(--accent)}
 .claim p.ct-not{font-size:14px;color:var(--muted)}
 .ct-defs{margin-top:8px}
 .claim:target{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
