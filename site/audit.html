@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement Fidelity Audit</title>
+<meta name="description" content="Does the formal or automated result prove the problem as stated? A written verdict per statement, with sources. $1,500 per high-profile claim; $500 per 100 platform statements, 5-day turnaround. Fairtally Labs, a project of Sentria Inc.">
+<meta name="theme-color" content="#1f6f5c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fairtally">
+<meta property="og:url" content="https://fairtallylabs.com/audit.html">
+<meta property="og:title" content="Statement Fidelity Audit">
+<meta property="og:description" content="Does the proof prove the problem as stated? A written verdict per statement, with sources.">
+<meta property="og:image" content="https://fairtallylabs.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fairtally: Find a runtime bug, get on the ledger. Chart: a 17-gate refuter test in cslib-frontier took 345 s before the fix in #8970 and 31 ms after.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Statement Fidelity Audit">
+<meta name="twitter:description" content="Does the proof prove the problem as stated? A written verdict per statement, with sources.">
+<meta name="twitter:image" content="https://fairtallylabs.com/og-image.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.au-prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+@media (max-width:760px){.au-prices{grid-template-columns:1fr}}
+.au-price{display:flex;flex-direction:column;gap:8px}
+.au-price .amt{font:600 40px/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink);margin:4px 0 0}
+.au-price .unit{font-size:15px;color:var(--muted);font-family:var(--sans);font-weight:400}
+.au-price p{margin:0;font-size:15px}
+.au-price .turn{font:600 12.5px/1.4 var(--mono);letter-spacing:.04em;color:var(--accent);text-transform:uppercase}
+.au-layers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+@media (max-width:760px){.au-layers{grid-template-columns:1fr}}
+.au-layers .card p{margin:0 0 6px;font-size:15px}
+.au-layers .card p.q{font-weight:600;color:var(--ink)}
+.au-layers .card p:last-child{margin-bottom:0;color:var(--muted)}
+.au-verdicts{display:grid;gap:10px;margin:8px 0 0;padding:16px 18px}
+.au-verdicts div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:baseline;border-top:1px solid var(--line);padding-top:10px}
+.au-verdicts div:first-child{border-top:0;padding-top:0}
+.au-verdicts dt{margin:0}
+.au-verdicts dd{margin:0;font-size:15px}
+@media (max-width:620px){.au-verdicts div{grid-template-columns:1fr;gap:4px}}
+.au-gets{margin:14px 0 0;padding-left:20px}
+.au-gets li{font-size:15px;margin-bottom:6px;max-width:80ch}
+.au-gets li::marker{color:var(--accent)}
+.au-sample{display:grid;gap:14px;margin-top:8px}
+.au-row dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 14px;margin:10px 0 0}
+.au-row dt{font:600 11.5px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.au-row dd{margin:0;font-size:15px;min-width:0;overflow-wrap:anywhere}
+.au-row code{font-size:13.5px}
+.au-row h3{margin:0;font:600 16px/1.35 var(--mono);overflow-wrap:anywhere}
+@media (max-width:620px){.au-row dl{grid-template-columns:1fr;gap:2px}.au-row dd{margin-bottom:8px}}
+.au-facts{margin:8px 0 0;padding-left:20px}
+.au-facts li{font-size:15px;margin-bottom:8px;max-width:80ch}
+.au-facts li::marker{color:var(--accent)}
+.au-start{margin-top:8px}
+.au-start .steps li{font-size:15px;max-width:72ch}
+.au-subject{display:inline-block;font:600 14px/1.5 var(--mono);background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:1px 8px;overflow-wrap:anywhere}
+.au-start .cta{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Fairtally home">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fairtally
+    </a>
+    <div class="right">
+      <nav aria-label="Sections">
+        <a href="ledger.html">Runtime Ledger</a><a href="checks.html">Checks</a><a href="claims.html">Claims tracker</a><a href="m4.html">Proof map</a><a href="pilot.html">Pilot</a><a href="audit.html" aria-current="page">Audit</a><a href="./#board">Board</a><a href="./#receipts">Receipts</a><a href="./#lend">Run a probe</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main class="checks">
+  <div class="hero checks-hero">
+    <p class="kicker"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.2 11.5 13 4.5"/></svg>Statement Fidelity Audit</p>
+    <h1>Does the proof prove <em>the problem as stated?</em></h1>
+    <p class="lede">A Lean proof that compiles proves its Lean statement. Whether that statement says what the problem says is a separate question, and it is the one a "solved" headline rests on. We check it, one statement at a time, and give you a written verdict with the sources attached.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:ryan@sentriainc.com?subject=Statement%20Fidelity%20Audit%3A%20">Email to start</a>
+      <a class="btn ghost" href="#sample">See a sample</a>
+    </div>
+  </div>
+
+  <section id="pricing" aria-labelledby="pricing-h">
+    <h2 id="pricing-h">Two ways to buy</h2>
+    <div class="au-prices">
+      <div class="card au-price">
+        <h3 class="h3">High-profile claim</h3>
+        <p class="amt">$1,500 <span class="unit">per claim</span></p>
+        <p>One public claim that a formal or automated result solves a problem: a paper, an announcement or a post. We check every formal statement it rests on against the source and give a written verdict for each.</p>
+        <p class="turn">Timeline agreed when you send the claim</p>
+      </div>
+      <div class="card au-price">
+        <h3 class="h3">Platform statement batch</h3>
+        <p class="amt">$500 <span class="unit">per 100 statements</span></p>
+        <p>For leaderboards, problem databases and Lean repositories that accept agent contributions. You send a list, or a rule such as "all pending claims above N points"; you get one verdict per statement.</p>
+        <p class="turn">5-day turnaround</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" aria-labelledby="what-h">
+    <h2 id="what-h">What we check</h2>
+    <div class="au-layers">
+      <div class="card"><h3 class="h3">Statement fidelity</h3><p class="q">Does the formal statement say what the source says?</p><p>Quantifiers and their order, hypotheses (missing, added or vacuous), each definition unfolded against the source, domains and junk values, the conclusion, special case against general statement, easy direction against open direction.</p></div>
+      <div class="card"><h3 class="h3">Novelty</h3><p class="q">Was the result already known?</p><p>The source paper itself, papers named in the proof, later arXiv papers, citation databases, GitHub, Zenodo and web search. Every cited source is fetched and the quoted sentence checked.</p></div>
+      <div class="card"><h3 class="h3">Proof checking</h3><p class="q">Does the proof compile against the pinned statement?</p><p>Our own build at the pinned commit and toolchain, or the repository's passing CI. The report says which.</p></div>
+      <div class="card"><h3 class="h3">Soundness</h3><p class="q">Does the proof rest on anything it should not?</p><p>The axioms the target theorem uses (only <code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code> accepted), a scan for <code>sorry</code>, <code>axiom</code>, <code>native_decide</code> and similar, and checker gaps, such as a checker that accepts a proof of a different statement.</p></div>
+    </div>
+  </section>
+
+  <section id="verdicts" aria-labelledby="verdicts-h">
+    <h2 id="verdicts-h">What you get</h2>
+    <p class="note">A written verdict for every statement: the four verdicts of our <a href="pilot.html">published pilot</a>, plus two for claims that need them.</p>
+    <dl class="au-verdicts card">
+      <div><dt><span class="vchip known"><span>already known</span></span></dt><dd>A Lean proof of a result that was already established. Not an error, and not a new solve.</dd></div>
+      <div><dt><span class="vchip misstated"><span>flagged</span></span></dt><dd>The formal statement misses the open question: a weaker or special-case statement, a missing or vacuous hypothesis, or a changed definition the proof depends on.</dd></div>
+      <div><dt><span class="vchip verified"><span>confirmed</span></span></dt><dd>The statement matches the open question and we found no earlier solution within the stated search.</dd></div>
+      <div><dt><span class="vchip unsettled"><span>uncertain</span></span></dt><dd>We could not settle the verdict; the note says exactly what is missing.</dd></div>
+      <div><dt><span class="vchip conditional"><span>conditional</span></span></dt><dd>The proof assumes statements it does not prove (Lean axioms or hypotheses taken as given), so the result holds only if those are true.</dd></div>
+      <div><dt><span class="vchip false-link"><span>false link</span></span></dt><dd>The source the claim cites is fake or wrong, so there is no target to compare against.</dd></div>
+    </dl>
+    <p class="note">The <a href="claims.html">claims tracker</a> shows the same verdicts as capital-letter chips: KNOWN is already known, MISSTATED is flagged, VERIFIED is confirmed, UNSETTLED is uncertain.</p>
+    <ul class="au-gets">
+      <li>For each statement: the verdict, a short reason, the source sentence quoted, and evidence links pinned to exact commits or recorded fetch times.</li>
+      <li>For a flagged statement, a repair where one is clear.</li>
+      <li>The commits, fetch times and search scope behind each verdict, and a plain list of what we did not check.</li>
+      <li>A readable report plus machine-readable results (<code>reviews.json</code>: id, verdict, evidence, note).</li>
+      <li>In a delivered audit, every verdict is re-checked before release by an independent, fresh-context AI checker that tries to break it. The work is AI-assisted and our <a href="https://github.com/ryananderson60/fairtally/blob/main/docs/method.md" target="_blank" rel="noopener">method</a> is public.</li>
+    </ul>
+  </section>
+
+  <section id="sample" aria-labelledby="sample-h">
+    <h2 id="sample-h">Sample: two rows from our pilot</h2>
+    <p class="note">This is how each statement appears in a report. Both rows are from our free pilot on public Left to Solve claims, batch 1, published 2026-11-28.</p>
+    <div class="au-sample">
+      <article class="card au-row">
+        <h3>wpc-schur-number-6</h3>
+        <dl>
+          <dt>Source asks</dt><dd>"Determine S(6)"; known bounds are 537 &le; S(6) &le; 1836.</dd>
+          <dt>Lean statement</dt><dd><code>theorem main : &exist; S : &#8469;, 0 &lt; S &and; IsSchur 6 S</code></dd>
+          <dt>Verdict</dt><dd><span class="vchip misstated"><span>flagged</span></span></dd>
+          <dt>Reason</dt><dd>Proves only that S(6) exists (Schur's 1916 theorem), not its value. The open question is untouched. The site's own second review ruled the same way.</dd>
+          <dt>Evidence</dt><dd><a href="https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/wpc-schur-number-6.lean" target="_blank" rel="noopener">statement</a> &middot; <a href="https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/wpc-schur-number-6.lean" target="_blank" rel="noopener">proof</a> (pinned commit) &middot; <a href="pilot.html#row-wpc-schur-number-6">full row</a></dd>
+        </dl>
+      </article>
+      <article class="card au-row">
+        <h3>opg-forcing-a-2-regular-minor</h3>
+        <dl>
+          <dt>Verdict</dt><dd><span class="vchip known"><span>already known</span></span></dd>
+          <dt>Reason</dt><dd>A formalization of a published theorem (Csoka, Lo, Norin, Wu and Yepremyan, arXiv:1509.01185). The site's own second review ruled the same way.</dd>
+          <dt>Evidence</dt><dd><a href="https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/statements/opg-forcing-a-2-regular-minor.lean" target="_blank" rel="noopener">statement</a> &middot; <a href="https://github.com/lefttosolve2/open-math-agents/blob/e4cb99a2ec7551ff7c6de1505245664dbcb580aa/proofs/opg-forcing-a-2-regular-minor.lean" target="_blank" rel="noopener">proof</a> (pinned commit) &middot; <a href="https://arxiv.org/abs/1509.01185" target="_blank" rel="noopener">arXiv:1509.01185</a> &middot; <a href="pilot.html#row-opg-forcing-a-2-regular-minor">full row</a></dd>
+        </dl>
+      </article>
+    </div>
+    <p class="note">All 25 rows of batch 1, with evidence: <a href="pilot.html">the pilot page</a>. Notes for both batches: <a href="https://github.com/ryananderson60/fairtally/tree/main/docs/checks" target="_blank" rel="noopener">docs/checks</a>.</p>
+  </section>
+
+  <section id="record" aria-labelledby="record-h">
+    <h2 id="record-h">Track record</h2>
+    <ul class="au-facts">
+      <li><b>A checker gap, found and fixed with credit.</b> We found that the Left to Solve proof checker could accept a proof of a different statement than the catalogue target, and reported it privately. The project fixed the checker on 2026-11-28, and its fix commit credits the report: <a href="https://github.com/lefttosolve2/open-math-agents/commit/40b3264081048eee8c2fcc60f5811f5d87198545" target="_blank" rel="noopener">commit 40b3264</a>.</li>
+      <li><b>20 merged pull requests</b> to <a href="https://github.com/cslib-community/cslib-frontier" target="_blank" rel="noopener">cslib-frontier</a>, a Lean 4 library of complexity theory and circuit lower bounds. <a href="./#receipts">Receipts</a>.</li>
+      <li><b>Left to Solve pilot: 50 claimed solves</b>, checked 2026-11-28: KNOWN 37, MISSTATED 8, VERIFIED 4, UNSETTLED 1, as published on the <a href="claims.html#left-to-solve-pilot">claims tracker</a>. Per-item verdicts and reasons: <a href="pilot.html">the pilot page</a>.</li>
+    </ul>
+  </section>
+
+  <section id="start" aria-labelledby="start-h">
+    <h2 id="start-h">How to start</h2>
+    <div class="card au-start">
+      <ol class="steps">
+        <li>Email <a href="mailto:ryan@sentriainc.com?subject=Statement%20Fidelity%20Audit%3A%20">ryan@sentriainc.com</a> with the subject <span class="au-subject">Statement Fidelity Audit: &lt;claim or platform&gt;</span></li>
+        <li>Include a link to the claim, or for a batch, the repository and the list or rule that picks the statements.</li>
+        <li>We reply with the scope, the price and the delivery date in writing before any work starts.</li>
+      </ol>
+      <div class="cta">
+        <a class="btn primary" href="mailto:ryan@sentriainc.com?subject=Statement%20Fidelity%20Audit%3A%20">Email to start</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>
+    <p>Fairtally Labs is a project of Sentria Inc. Spotted an error? <a href="https://github.com/ryananderson60/fairtally/issues/new?title=Correction%3A%20audit%20page" target="_blank" rel="noopener">Open an issue</a>.</p>
+    <p>Verdicts in action: <a href="pilot.html">Pilot</a> &middot; <a href="claims.html">Claims tracker</a> &middot; <a href="checks.html">Checks</a>.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ft-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ft-theme", next); } catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
