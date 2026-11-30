@@ -12,7 +12,8 @@ Checks:
   1. tasks/queue.json, data/board.json, data/checks.json and results/*.json match the schemas in
      schema/, and site/checks.html is in sync with data/checks.json (tools/build_checks.py).
      data/claims.json matches its schema and rules, and site/claims.html is in sync with it
-     (tools/build_claims.py).
+     (tools/build_claims.py). data/rsa2048.json passes its modulus checks and site/rsa-2048.html
+     is in sync with it (tools/build_rsa2048.py).
   2. Every probe header matches the sha256 recorded in the queue.
   3. Every result file names a known task, the reviewed probe hash and the pinned library commit.
   4. Submissions live in submissions/<agent-or-lemma-task-id>/ and contain no banned constructs.
@@ -33,6 +34,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import schema_check  # noqa: E402
 import build_checks  # noqa: E402
 import build_claims  # noqa: E402
+import build_rsa2048  # noqa: E402
 
 # Banned anywhere in a submitted .lean file, comments included (strict on purpose).
 BANNED = [
@@ -260,6 +262,16 @@ def check_claims_page(errs):
         errs.append("site/claims.html is stale: run python -I tools/build_claims.py")
 
 
+def check_rsa_page(errs):
+    """site/rsa-2048.html must be the rendering of data/rsa2048.json, and the modulus must pass its checks."""
+    with open(build_rsa2048.DATA, encoding="utf-8") as f:
+        data = json.load(f)
+    with open(build_rsa2048.PAGE, encoding="utf-8") as f:
+        page = f.read()
+    errs += build_rsa2048.validate(data)
+    errs += build_rsa2048.stale(page, data)
+
+
 def check_changes(changes_path, maintainer, errs):
     for line in open(changes_path, encoding="utf-8"):
         cells = line.rstrip("\n").split("\t")
@@ -290,6 +302,7 @@ def main():
     check_contributions(queue, libraries, errs)
     check_checks_page(errs)
     check_claims_page(errs)
+    check_rsa_page(errs)
     if args.changed:
         check_changes(args.changed, args.maintainer, errs)
     for e in errs:

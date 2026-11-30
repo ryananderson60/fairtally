@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is RSA-2048 broken?</title>
+<meta name="description" content="A real break of RSA-2048 is easy to prove: publish the two prime factors. Paste them here and your browser checks them against the RSA Laboratories challenge number in under a second. Nothing is sent anywhere. A project of Sentria Inc.">
+<meta name="theme-color" content="#1f6f5c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fairtally">
+<meta property="og:url" content="https://fairtallylabs.com/rsa-2048.html">
+<meta property="og:title" content="Is RSA-2048 broken? Check it yourself.">
+<meta property="og:description" content="Paste the two factors. Your browser multiplies them and compares with the RSA-2048 challenge number in under a second. Nothing is sent anywhere.">
+<meta property="og:image" content="https://fairtallylabs.com/og-rsa-2048.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Is RSA-2048 broken? Paste the factors. Check it in one second. fairtallylabs.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is RSA-2048 broken? Check it yourself.">
+<meta name="twitter:description" content="Paste the two factors. Your browser multiplies them and compares with the RSA-2048 challenge number in under a second. Nothing is sent anywhere.">
+<meta name="twitter:image" content="https://fairtallylabs.com/og-rsa-2048.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+.rsa-main{display:grid;gap:18px;padding-bottom:36px}
+.rsa-main .h3,.rsa-main h2.h3{font-family:var(--sans);font-size:17px;font-weight:700;letter-spacing:0;margin:0 0 8px}
+.rsa-main p{margin:0 0 10px}
+.rsa-main p:last-child{margin-bottom:0}
+.rsa-status{border-left:4px solid var(--open)}
+.rsa-status h2{display:flex;align-items:center;gap:9px}
+.rsa-dot{width:10px;height:10px;border-radius:50%;background:var(--open);flex:none}
+.rsa-dot.on{background:var(--after)}
+.rsa-links{font-size:14px}
+.rsa-check label{display:block;font:600 13px/1.3 var(--mono);color:var(--muted);margin:14px 0 6px}
+.rsa-check textarea{display:block;width:100%;min-height:96px;resize:vertical;font:14px/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;word-break:break-all}
+.rsa-check textarea:focus{outline:2px solid var(--focus);outline-offset:1px}
+.rsa-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:16px}
+.rsa-row button.btn{cursor:pointer;font-family:inherit}
+.rsa-row .ghost{background:transparent}
+.rsa-private{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.rsa-private svg{flex:none}
+.rsa-result{margin-top:16px;border-radius:10px;padding:12px 14px;border:1px solid var(--line);background:var(--bg);min-height:1.6em}
+.rsa-result:empty{display:none}
+.rsa-result strong{display:block;font-size:17px;margin-bottom:2px}
+.rsa-result.ok{border-color:var(--after);background:var(--accent-soft)}
+.rsa-result.ok strong{color:var(--after)}
+.rsa-result.bad{border-color:var(--before)}
+.rsa-result.bad strong{color:var(--before)}
+.rsa-result.warn{border-color:var(--open);background:var(--open-soft)}
+.rsa-result .mono{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;word-break:break-all}
+.rsa-explain ul{margin:8px 0 0;padding-left:20px;font-size:14px}
+.rsa-explain li{margin:3px 0}
+.rsa-nhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px;margin-bottom:4px}
+.rsa-nhead h2{margin:0}
+.rsa-copy{cursor:pointer;font-family:inherit;padding:6px 13px;font-size:14px}
+.rsa-n .sub{color:var(--muted);font-size:14px}
+.rsa-pre{margin:10px 0 0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font:13px/1.55 var(--mono);white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;color:var(--ink)}
+@media (max-width:520px){.rsa-pre{font-size:11.5px;padding:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Fairtally home">
+      <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--accent)"/><path d="M9 8v16M14 8v16M19 8v16M24 8v16M6 20L27 12" stroke="var(--surface)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      Fairtally
+    </a>
+    <div class="right">
+      <nav aria-label="Sections">
+        <a href="ledger.html">Runtime Ledger</a><a href="checks.html">Checks</a><a href="claims.html">Claims tracker</a><a href="m4.html">Proof map</a><a href="pilot.html">Pilot</a><a href="./#board">Board</a><a href="./#receipts">Receipts</a><a href="./#lend">Run a probe</a>
+      </nav>
+      <button class="theme" id="theme" type="button" aria-label="Toggle color theme">Theme</button>
+    </div>
+  </header>
+
+  <main>
+  <div class="hero checks-hero">
+    <p class="kicker"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>RSA-2048 checker</p>
+    <h1>Is RSA-2048 broken? <em>Check it yourself.</em></h1>
+    <p class="lede">Anyone who has factored RSA-2048 can prove it in one line: publish the two primes. Paste them below and your browser multiplies them and compares the result with the RSA Laboratories challenge number, in under a second.</p>
+  </div>
+
+  <div class="rsa-main">
+<!-- rsa-status:begin -->
+<section class="rsa-status card" aria-labelledby="status-h">
+<h2 id="status-h" class="h3"><span class="rsa-dot" aria-hidden="true"></span>Status: Not factored</h2>
+<p>As of <time>2026-11-30 01:58 UTC</time>: No published factorization of RSA-2048. The CIRG statement page says the statement has not been published yet.</p>
+<p class="rsa-links"><a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG statement page (cirg.org/statements/1/)</a> &middot; <a href="claims.html#anthropic-lattice-frontier">Our claims tracker entry</a></p>
+</section>
+<!-- rsa-status:end -->
+
+  <section class="rsa-check card" aria-labelledby="check-h">
+    <h2 id="check-h" class="h3">Check a claimed factorization</h2>
+    <p>Paste one factor or both. Spaces and line breaks are ignored; anything else that is not a digit is rejected.</p>
+    <form id="form" novalidate>
+      <label for="p">Factor p</label>
+      <textarea id="p" name="p" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="numeric" placeholder="Paste the first prime factor (decimal digits)"></textarea>
+      <label for="q">Factor q (optional)</label>
+      <textarea id="q" name="q" spellcheck="false" autocomplete="off" autocapitalize="off" inputmode="numeric" placeholder="Paste the second prime factor (decimal digits)"></textarea>
+      <div class="rsa-row">
+        <button type="submit" class="btn primary" id="check">Check</button>
+        <button type="button" class="btn ghost" id="clear">Clear</button>
+        <span class="rsa-private"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 2.5 3.6v4.1c0 3.2 2.3 5.9 5.5 6.8 3.2-.9 5.5-3.6 5.5-6.8V3.6Z"/></svg>Runs in your browser. Nothing you paste is sent anywhere.</span>
+      </div>
+    </form>
+    <div class="rsa-result" id="result" role="status" aria-live="polite"></div>
+  </section>
+
+  <section class="rsa-explain card" aria-labelledby="why-h">
+    <h2 id="why-h" class="h3">Why two numbers settle it</h2>
+    <p>RSA-2048 is a 617-digit number that RSA Laboratories published in 2001 as the largest entry in its factoring challenge, with a $200,000 prize. It is the product of two secret primes, and recovering them from the product is the hard problem that RSA keys of this size rely on. No one has published those primes since; the challenge closed in 2007, but the number is still the standard test. The largest RSA challenge number factored in public is RSA-896 (896 bits, September 2026), and the record before 2026 was RSA-250 (829 bits, February 2020, about 2,700 core-years, by Boudot, Gaudry, Guillevic, Heninger, Thom&eacute; and Zimmermann).</p>
+    <p>A real break is easy to prove: post the two factors, and anyone can multiply them and compare with the number in under a second, which is what this page does. Every record above was announced that way, with the factors in the announcement. For the web today, TLS 1.3 removed RSA key exchange, so session keys come from Diffie-Hellman, and Chrome has offered the hybrid post-quantum X25519MLKEM768 key exchange by default since version 131; RSA on the modern web is mostly used for certificate signatures.</p>
+    <ul>
+      <li><a href="https://web.archive.org/web/20200228234716/https://lists.gforge.inria.fr/pipermail/cado-nfs-discuss/2020-February/001166.html" target="_blank" rel="noopener">RSA-250 announcement, 28 Feb 2020 (archived)</a></li>
+      <li><a href="https://saweis.net/posts/rsa-896.html" target="_blank" rel="noopener">RSA-896 factorization, 19 Sep 2026 (with the factors)</a></li>
+      <li><a href="https://www.rfc-editor.org/rfc/rfc8446#section-1.2" target="_blank" rel="noopener">RFC 8446 (TLS 1.3), section 1.2: static RSA key exchange removed</a></li>
+      <li><a href="https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html" target="_blank" rel="noopener">Google Security Blog: hybrid ML-KEM (0x11EC, X25519MLKEM768) in Chrome 131</a></li>
+    </ul>
+  </section>
+
+<!-- rsa-n:begin -->
+<section class="rsa-n card" aria-labelledby="n-h">
+<div class="rsa-nhead"><h2 id="n-h" class="h3">The number: RSA-2048</h2><button type="button" class="btn ghost rsa-copy" id="copy-n">Copy N</button></div>
+<p class="sub">617 decimal digits, 2048 bits. Published by RSA Laboratories in 2001 with a $200,000 prize.</p>
+<pre id="n" class="rsa-pre" tabindex="0" aria-label="RSA-2048 in decimal">25195908475657893494027183240048398571429282126204032027777137836043662020707595556264018525880784406918290641249515082189298559149176184502808489120072844992687392807287776735971418347270261896375014971824691165077613379859095700097330459748808428401797429100642458691817195118746121515172654632282216869987549182422433637259085141865462043576798423387184774447920739934236584823824281198163815010674810451660377306056201619676256133844143603833904414952634432190114657544454178424020924616515723350778707749817125772467962926386356373289912154831438167899885040445364023527381951378636564391212010397122822120720357</pre>
+<p class="note">Sources (identical digits, checked by script): <a href="http://web.archive.org/web/20010626003904/http://www.rsasecurity.com:80/rsalabs/challenges/factoring/RSA-2048.txt" target="_blank" rel="noopener">RSA Security, RSA-2048.txt (Wayback capture, 26 Jun 2001)</a> &middot; <a href="http://web.archive.org/web/20130330155557/http://www.rsa.com:80/rsalabs/node.asp?id=2093" target="_blank" rel="noopener">RSA Laboratories, The RSA Challenge Numbers (Wayback capture, 30 Mar 2013)</a> &middot; <a href="https://en.wikipedia.org/wiki/RSA_numbers#RSA-2048" target="_blank" rel="noopener">Wikipedia, RSA numbers: RSA-2048</a>.</p>
+</section>
+<!-- rsa-n:end -->
+  </div>
+  </main>
+
+  <footer>
+    <p>A project of Sentria Inc. Spotted an error? <a href="https://github.com/ryananderson60/fairtally/issues/new?title=Correction%3A%20RSA-2048%20page" target="_blank" rel="noopener">Open an issue</a>.</p>
+    <p>Data: <a href="https://github.com/ryananderson60/fairtally/blob/main/data/rsa2048.json" target="_blank" rel="noopener">data/rsa2048.json</a>. How we checked the digits: <a href="https://github.com/ryananderson60/fairtally/blob/main/docs/checks/rsa2048-modulus-sources.md" target="_blank" rel="noopener">modulus sources</a>. More checked claims: <a href="claims.html">Claims tracker</a>.</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem("ft-theme"); if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved); } catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var cur = root.getAttribute("data-theme");
+    var dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ft-theme", next); } catch(e){}
+  });
+
+  var nText = document.getElementById("n").textContent.replace(/\s+/g, "");
+  var N = BigInt(nText);
+  var out = document.getElementById("result");
+  var pEl = document.getElementById("p"), qEl = document.getElementById("q");
+
+  function show(kind, title, lines){
+    out.className = "rsa-result " + kind;
+    out.textContent = "";
+    var t = document.createElement("strong"); t.textContent = title; out.appendChild(t);
+    for (var i = 0; i < lines.length; i++) {
+      var p = document.createElement("p");
+      if (lines[i].mono) { p.className = "mono"; p.textContent = lines[i].mono; }
+      else p.textContent = lines[i];
+      out.appendChild(p);
+    }
+  }
+  // Returns {empty}, {error} or {value}. Digits only; whitespace ignored.
+  function parse(raw, name){
+    var s = raw.replace(/\s+/g, "");
+    if (!s) return {empty: true};
+    if (!/^[0-9]+$/.test(s)) return {error: name + " contains characters other than digits. Paste decimal digits only."};
+    s = s.replace(/^0+(?=\d)/, "");
+    if (s.length > nText.length) return {error: name + " has more digits than N, so it cannot be a factor."};
+    var v = BigInt(s);
+    if (v <= 1n || v >= N) return {error: name + " must be greater than 1 and less than N."};
+    return {value: v};
+  }
+  function check(){
+    var t0 = performance.now();
+    var p = parse(pEl.value, "p"), q = parse(qEl.value, "q");
+    if (p.empty && q.empty) { show("warn", "Nothing to check", ["Paste at least one factor."]); return; }
+    var errs = [];
+    if (p.error) errs.push(p.error);
+    if (q.error) errs.push(q.error);
+    if (errs.length) { show("bad", "Does not match", errs); return; }
+    var given = [];
+    if (p.value !== undefined) given.push(["p", p.value]);
+    if (q.value !== undefined) given.push(["q", q.value]);
+    var divides = [];
+    for (var i = 0; i < given.length; i++) if (N % given[i][1] === 0n) divides.push(given[i]);
+    var ms = Math.max(1, Math.round(performance.now() - t0));
+    if (given.length === 2 && p.value * q.value === N) {
+      show("ok", "Matches: RSA-2048 is factored", ["p × q equals N exactly.", "Checked in your browser in " + ms + " ms."]);
+    } else if (divides.length) {
+      var f = divides[0];
+      var lines = [f[0] + " divides N exactly, so N = " + f[0] + " × (N / " + f[0] + ")."];
+      if (given.length === 2) lines.push("The other number you pasted is not N / " + f[0] + ". The cofactor is:");
+      else lines.push("The other factor, N / " + f[0] + ", is:");
+      lines.push({mono: (N / f[1]).toString()});
+      lines.push("Checked in your browser in " + ms + " ms.");
+      show("ok", "Matches: RSA-2048 is factored", lines);
+    } else {
+      show("bad", "Does not match", [given.length === 2 ? "p × q is not N, and neither number divides N." : "This number does not divide N.", "Checked in your browser in " + ms + " ms."]);
+    }
+  }
+  document.getElementById("form").addEventListener("submit", function(ev){ ev.preventDefault(); check(); });
+  document.getElementById("clear").addEventListener("click", function(){ pEl.value = ""; qEl.value = ""; out.textContent = ""; out.className = "rsa-result"; pEl.focus(); });
+
+  var copy = document.getElementById("copy-n");
+  copy.addEventListener("click", function(){
+    function done(t){ copy.textContent = t; setTimeout(function(){ copy.textContent = "Copy N"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(nText).then(function(){ done("Copied"); }, function(){ done("Select and copy"); });
+    else done("Select and copy");
+  });
+})();
+</script>
+</body>
+</html>
