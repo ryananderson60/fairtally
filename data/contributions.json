@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T01:07:09Z",
+  "generated_at": "2026-11-30T05:37:09Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 20,
+    "merged": 21,
     "open": 0,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 20,
+        "MERGED": 21,
         "OPEN": 0,
         "CLOSED": 0
       },
@@ -318,6 +318,21 @@
           "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": "Word-RAM code for the refuter step's searches: a range scan (first hit and last hit plus one), the fresh equation name, the reader search, the gate-row literal and the pair search, each with an execution theorem and an instruction bound in the library's Word-RAM cost model. No running time is claimed for the refuter. Milestone 4, stack part 7 of 14.",
+          "needs_summary": false
+        },
+        {
+          "number": 9549,
+          "title": "feat(WordRAM/Refuter4n): children search and affine representation as code",
+          "state": "MERGED",
+          "created": "2026-11-30T01:29:02Z",
+          "merged": "2026-11-30T05:15:42Z",
+          "closed": "2026-11-30T05:15:42Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9549",
+          "additions": 1254,
+          "deletions": 54,
+          "merged_by": "chris-ai1",
+          "author": "ryananderson60",
+          "summary": "Word-RAM code for two more searches of the refuter step: the children of a name (within 61 (N + E) + 21 instructions) and the affine-representation oracle, which copies its rows to a scratch window past the memory image and calls the dense XOR-SAT eliminator. Each has an execution theorem and an instruction bound in the library's Word-RAM cost model. No running time is claimed for the refuter. Milestone 4, stack part 8 of 14.",
           "needs_summary": false
         }
       ]
