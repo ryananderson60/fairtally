@@ -38,6 +38,78 @@
   ],
   "entries": [
     {
+      "id": "rsa-implies-secp256k1",
+      "checked": "2026-11-29",
+      "title": "If RSA-2048 can be cracked, so can secp256k1",
+      "claim": "\"David Schwartz just confirmed that if RSA-2048 can be cracked than so can secp256k1 which secures Bitcoins encryption signature for transactions.\"",
+      "who": "@peteskeetpete, attributing the statement to David Schwartz",
+      "post": {
+        "label": "post on X, 2026-11-29",
+        "url": "https://x.com/peteskeetpete/status/2127178500524458228"
+      },
+      "verdict": "misstated",
+      "reason": "The link holds only for quantum attacks: Shor's algorithm solves both factoring and discrete logarithms on a quantum computer, and the method extends to elliptic curves (Proos and Zalka). Classically, RSA rests on factoring and secp256k1 on the elliptic-curve discrete logarithm, different problems with no known reduction from one to the other.",
+      "evidence": [
+        {
+          "label": "Shor, Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer (arXiv:quant-ph/9508027)",
+          "url": "https://arxiv.org/abs/quant-ph/9508027"
+        },
+        {
+          "label": "Proos and Zalka, Shor's discrete logarithm quantum algorithm for elliptic curves (arXiv:quant-ph/0301141)",
+          "url": "https://arxiv.org/abs/quant-ph/0301141"
+        },
+        {
+          "label": "SEC 2 v2.0, Recommended Elliptic Curve Domain Parameters (secp256k1, section 2.4.1)",
+          "url": "https://www.secg.org/sec2-v2.pdf"
+        }
+      ],
+      "our_posts": [
+        {
+          "label": "Our reply on X",
+          "url": "https://x.com/ryverse1/status/2127200293658165611"
+        }
+      ],
+      "not_checked": "We did not find or check a statement by David Schwartz himself; this entry covers the claim as posted."
+    },
+    {
+      "id": "anthropic-lattice-frontier",
+      "checked": "2026-11-29",
+      "title": "Anthropic cryptanalysis result presented at MIT's Lattice Frontier Workshop",
+      "claim": "\"Anthropic has made a major breakthrough in theoretical cryptanalysis. The results were presented less than two weeks ago, on November 17th, at an invitation-only gathering called the Lattice Frontier Workshop\". Amplified by @ChrisGPT (\"It's real, the rumors were right\"), @barkmeta (\"Anthropic models broke encryption\") and @wedtm (\"history was made here\", linking latticefrontier.org).",
+      "who": "Andrew Curran (@AndrewCurran_)",
+      "post": {
+        "label": "post on X, 2026-11-29",
+        "url": "https://x.com/AndrewCurran_/status/2127127873802911864"
+      },
+      "verdict": "unsettled",
+      "reason": "The workshop is real (invitation-only, MIT CSAIL, Nov 16-17, 2026), but its public program lists no Anthropic talk: the Nov 17 noon slot reads \"Discussion\" and the day ends with two \"Available talk slot\" entries. No paper is public and the CIRG statement page says it \"has not been published yet\". The program is an agenda, not a result, so it neither confirms nor rules out the report.",
+      "evidence": [
+        {
+          "label": "Lattice Frontier Workshop program (latticefrontier.org)",
+          "url": "https://latticefrontier.org/"
+        },
+        {
+          "label": "CIRG statement page (not yet published)",
+          "url": "https://cirg.org/statements/1/"
+        }
+      ],
+      "our_posts": [
+        {
+          "label": "Our post on X (with screenshot of the Nov 17 program)",
+          "url": "https://x.com/ryverse1/status/2127193457387336056"
+        },
+        {
+          "label": "Our reply on X",
+          "url": "https://x.com/ryverse1/status/2127193010593235229"
+        },
+        {
+          "label": "Our reply on X (to @wedtm)",
+          "url": "https://x.com/ryverse1/status/2127190262481080614"
+        }
+      ],
+      "not_checked": "We could not check the earlier version of the program that the post says listed \"Understanding the Anthropic results\" (the one Wayback Machine capture, Nov 15, does not show the program). We did not check the CIRG membership claims or contact the organizers."
+    },
+    {
       "id": "axiom-erh-totally-real",
       "checked": "2026-11-29",
       "title": "Extended Riemann Hypothesis for totally real fields",
