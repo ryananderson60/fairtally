@@ -79,7 +79,7 @@ def render(data):
     status = [
         '<section class="rsa-status card" aria-labelledby="status-h">',
         '<h2 id="status-h" class="h3"><span class="rsa-dot%s" aria-hidden="true"></span>Status: %s</h2>'
-        % (" on" if st.get("factored") else "", "Factored" if st.get("factored") else "Not factored"),
+        % (" on" if st.get("factored") else "", "factors published" if st.get("factored") else "no published factorization"),
         "<p>As of <time>%s</time>: %s</p>" % (esc(st["as_of"]), esc(st["text"])),
         '<p class="rsa-links"><a href="%s" target="_blank" rel="noopener">CIRG statement page (%s)</a>'
         ' &middot; <a href="%s">Our claims tracker entry</a></p>'

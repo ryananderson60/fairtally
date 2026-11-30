@@ -268,8 +268,10 @@ def check_rsa_page(errs):
         data = json.load(f)
     with open(build_rsa2048.PAGE, encoding="utf-8") as f:
         page = f.read()
-    errs += build_rsa2048.validate(data)
-    errs += build_rsa2048.stale(page, data)
+    bad = build_rsa2048.validate(data)
+    errs += bad
+    if not bad:
+        errs += build_rsa2048.stale(page, data)
 
 
 def check_changes(changes_path, maintainer, errs):

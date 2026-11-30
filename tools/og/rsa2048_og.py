@@ -59,8 +59,8 @@ for i, row in enumerate([N[0:70], N[70:140], N[140:188] + "..."]):
     ax.text(96, 392 + i * 32, row, fontproperties=MONO, fontsize=15.5, color=MUTED, alpha=0.75 - i * 0.22, va="center", zorder=4)
 ax.text(1104, 470, "p \u00d7 q = N ?", fontproperties=MONO_B, fontsize=24, color=OPEN, va="center", ha="right", zorder=4)
 
-ax.text(72, 560, "fairtallylabs.com/rsa-2048.html", fontproperties=MONO_B, fontsize=22, color=INK, va="center")
-ax.text(1128, 560, "Runs in your browser. Nothing is sent.", fontproperties=SANS, fontsize=17, color=MUTED, va="center", ha="right")
+ax.text(72, 560, "fairtallylabs.com", fontproperties=MONO_B, fontsize=24, color=INK, va="center")
+ax.text(1128, 560, "Runs in your browser. Nothing you paste is sent.", fontproperties=SANS, fontsize=17, color=MUTED, va="center", ha="right")
 
 fig.savefig(OUT, dpi=100, facecolor=BG)
 print("wrote", OUT)
