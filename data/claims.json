@@ -82,11 +82,19 @@
         "url": "https://x.com/AndrewCurran_/status/2127127873802911864"
       },
       "verdict": "unsettled",
-      "reason": "The workshop is real (invitation-only, MIT CSAIL, Nov 16-17, 2026), but its public program lists no Anthropic talk: the Nov 17 noon slot reads \"Discussion\" and the day ends with two \"Available talk slot\" entries. No paper is public and the CIRG statement page says it \"has not been published yet\". The program is an agenda, not a result, so it neither confirms nor rules out the report.",
+      "reason": "The live program shows a 12:00-12:30 \"Discussion\" panel on Nov 17. Andrew Curran posted a search-engine snapshot indicating that slot earlier read \"Understanding the Anthropic results\", and an archive.today capture of the page (29 Nov 2026, 11:02 UTC) shows that title, as a panel. A schedule line is not a result: no paper or CIRG statement is public.",
       "evidence": [
         {
-          "label": "Lattice Frontier Workshop program (latticefrontier.org)",
+          "label": "Lattice Frontier Workshop program, live (latticefrontier.org)",
           "url": "https://latticefrontier.org/"
+        },
+        {
+          "label": "archive.today capture, 29 Nov 2026 11:02 UTC (Nov 17, 12:00 slot: \"Understanding the Anthropic results\")",
+          "url": "https://archive.ph/u2BeJ"
+        },
+        {
+          "label": "Andrew Curran's \"Receipts\" reply (screenshots, including the search-engine result)",
+          "url": "https://x.com/AndrewCurran_/status/2127127881310728491"
         },
         {
           "label": "CIRG statement page (not yet published)",
@@ -105,9 +113,25 @@
         {
           "label": "Our reply on X (to @wedtm)",
           "url": "https://x.com/ryverse1/status/2127190262481080614"
+        },
+        {
+          "label": "Our correction on X",
+          "url": "https://x.com/ryverse1/status/2127203993130783098"
+        },
+        {
+          "label": "Our correction on X",
+          "url": "https://x.com/ryverse1/status/2127204188375642579"
+        },
+        {
+          "label": "Our correction on X",
+          "url": "https://x.com/ryverse1/status/2127204243191091691"
+        },
+        {
+          "label": "Our correction on X",
+          "url": "https://x.com/ryverse1/status/2127204305749025215"
         }
       ],
-      "not_checked": "We could not check the earlier version of the program that the post says listed \"Understanding the Anthropic results\" (the one Wayback Machine capture, Nov 15, does not show the program). We did not check the CIRG membership claims or contact the organizers."
+      "not_checked": "We do not know what was said in that session or when the slot was renamed. The Nov 15 Wayback Machine capture is unusable (it redirects to an unrelated parked page) and the Wayback Machine was offline when we re-checked. We did not check the CIRG membership claims or contact the organizers."
     },
     {
       "id": "axiom-erh-totally-real",
