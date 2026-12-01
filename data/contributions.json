@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T07:00:05Z",
+  "generated_at": "2026-12-01T20:44:00Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 26,
+    "merged": 27,
     "open": 0,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 25,
+        "MERGED": 26,
         "OPEN": 0,
         "CLOSED": 0
       },
@@ -393,6 +393,21 @@
           "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
           "summary": "The step that swaps an auxiliary argument of the minimal gate into the parameters (swapAuxIn) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model; the left and right cases share one execution lemma and the proof works against the packed step directly. No running time is claimed for the refuter. Milestone 4, stack part 12 of 14.",
+          "needs_summary": false
+        },
+        {
+          "number": 9935,
+          "title": "feat(WordRAM/Refuter4n): Case 5a as code",
+          "state": "MERGED",
+          "created": "2026-12-01T15:50:21Z",
+          "merged": "2026-12-01T20:12:08Z",
+          "closed": "2026-12-01T20:12:08Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9935",
+          "additions": 1407,
+          "deletions": 157,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "Case 5a of the refuter step (a non-affine gate on a paired parameter) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model. After review, its long proofs were shortened with the library's register-frame automation, and shared lemmas (one register copy, gate deletion from CodeOK, the image kept below the top) are now used across the earlier step programs. No running time is claimed for the refuter.",
           "needs_summary": false
         }
       ]

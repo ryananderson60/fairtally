@@ -304,7 +304,7 @@
       "tier": "open",
       "status": "review",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step, opened upstream as a stack of 14 small pull requests (trickle mode, at most 2 open). 12 of 14 are merged: #9166 (the callable elimination), #9167 (the packed primitive operations), #9247 (packed deletion steps and affine representation), #9278 (the packed step proved equal to applyStep), #9310 (substitution passes and the memory image), #9423 (the state operations as Word-RAM routines on the memory image), #9435 (range scans, row literal and pair search), #9549 (children search and affine representation as code), #9618 (deletion steps, move and unit deletion as code), #9647 (pair creation, Cases 2 and 4 as code), #9677 (Case 3 as code) and #9773 (swapAuxIn as code). The next pull request of the stack is not open yet. The remaining blocks (the rest of the state operations, the searches, programs for all 11 refuter steps and the dispatch) are proved on our machines (targeted build green) and are not pull requests yet.",
+      "what": "Block 2: Word-RAM code for one refuter step, opened upstream as a stack of 14 small pull requests (trickle mode, at most 2 open). 13 of 14 are merged: #9166 (the callable elimination), #9167 (the packed primitive operations), #9247 (packed deletion steps and affine representation), #9278 (the packed step proved equal to applyStep), #9310 (substitution passes and the memory image), #9423 (the state operations as Word-RAM routines on the memory image), #9435 (range scans, row literal and pair search), #9549 (children search and affine representation as code), #9618 (deletion steps, move and unit deletion as code), #9647 (pair creation, Cases 2 and 4 as code), #9677 (Case 3 as code) and #9773 (swapAuxIn as code) and #9935 (Case 5a as code). The last pull request of the stack (the dispatch) is not open yet. The remaining blocks (the rest of the state operations, the searches, programs for all 11 refuter steps and the dispatch) are proved on our machines (targeted build green) and are not pull requests yet.",
       "bounds": [],
       "links": [
         {
@@ -342,7 +342,7 @@
         "dispatch"
       ],
       "expand": true,
-      "flag": "in review upstream: 12 of 14 PRs merged (#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773)"
+      "flag": "in review upstream: 13 of 14 PRs merged (#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935)"
     },
     {
       "id": "c8",
@@ -1509,7 +1509,7 @@
     "left": [
       {
         "id": "c7",
-        "text": "12 of 14 pull requests merged (#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773); the rest follow one or two at a time"
+        "text": "13 of 14 pull requests merged (#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935); the rest follow one or two at a time"
       },
       {
         "id": "c8",
@@ -1526,9 +1526,9 @@
       {
         "h": "Happening now",
         "li": [
-          "Item 5 (block 2) is in review upstream: 12 of 14 pull requests are merged (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; and #9773, swapAuxIn as code). The next one is not open yet. The rest is complete on our machines: build green, reviewed by us.",
+          "Item 5 (block 2) is in review upstream: 13 of 14 pull requests are merged (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; and #9773, swapAuxIn as code; #9935, Case 5a as code). The last one (the dispatch) is not open yet. The rest is complete on our machines: build green, reviewed by us.",
           "Items 8 and 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) on a branch built on the earlier block 2 code. They will be rebased onto the item 5 stack before any pull request. No upstream review yet.",
-          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677 and #9773 each had an upstream review before they merged; the local blocks have had none."
+          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773 and #9935 each had an upstream review before they merged; the local blocks have had none."
         ]
       },
       {
