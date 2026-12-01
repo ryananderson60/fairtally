@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-01T04:04:13Z",
+  "generated_at": "2026-12-01T07:00:05Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 25,
-    "open": 1,
+    "merged": 26,
+    "open": 0,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 24,
-        "OPEN": 1,
+        "MERGED": 25,
+        "OPEN": 0,
         "CLOSED": 0
       },
       "prs": [
@@ -383,16 +383,16 @@
         {
           "number": 9773,
           "title": "feat(WordRAM/Refuter4n): `swapAuxIn` as code",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-01T04:03:55Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-12-01T06:47:50Z",
+          "closed": "2026-12-01T06:47:50Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9773",
           "additions": 855,
           "deletions": 12,
-          "merged_by": null,
+          "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
-          "summary": "The step that swaps an auxiliary argument of the minimal gate into the parameters (swapAuxIn) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model. No running time is claimed for the refuter. Milestone 4, stack part 12 of 14; open for review.",
+          "summary": "The step that swaps an auxiliary argument of the minimal gate into the parameters (swapAuxIn) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model; the left and right cases share one execution lemma and the proof works against the packed step directly. No running time is claimed for the refuter. Milestone 4, stack part 12 of 14.",
           "needs_summary": false
         }
       ]
