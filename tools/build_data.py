@@ -30,6 +30,10 @@ PROJECTS = [
         "repo": "lacker/complexity",
         "name": "lacker/complexity",
         "kind": "Catalog of open problems in complexity theory",
+    },    {
+        "repo": "Verified-zkEVM/CompPoly",
+        "name": "CompPoly",
+        "kind": "Lean 4 library of computable polynomials",
     },
 ]
 

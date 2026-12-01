@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T20:15:46Z",
+  "generated_at": "2026-12-01T04:04:13Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 23,
+    "merged": 25,
     "open": 1,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 23,
+        "MERGED": 24,
         "OPEN": 1,
         "CLOSED": 0
       },
@@ -368,16 +368,31 @@
         {
           "number": 9677,
           "title": "feat(WordRAM/Refuter4n): Case 3 as code",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-11-30T20:15:04Z",
+          "merged": "2026-12-01T02:58:37Z",
+          "closed": "2026-12-01T02:58:37Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9677",
+          "additions": 960,
+          "deletions": 81,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "Case 3 of the refuter step (partners sharing a child) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model; it reuses the pair lookup of part 10. After two reviews it also shares the register-frame conversions of six earlier programs as lemmas beside them (proof-only in merged files) and two small bit lemmas. No running time is claimed for the refuter. Milestone 4, stack part 11 of 14.",
+          "needs_summary": false
+        },
+        {
+          "number": 9773,
+          "title": "feat(WordRAM/Refuter4n): `swapAuxIn` as code",
+          "state": "OPEN",
+          "created": "2026-12-01T04:03:55Z",
           "merged": null,
           "closed": null,
-          "url": "https://github.com/cslib-community/cslib-frontier/pull/9677",
-          "additions": 854,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9773",
+          "additions": 855,
           "deletions": 12,
           "merged_by": null,
           "author": "ryananderson60",
-          "summary": "Case 3 of the refuter step (partners sharing a child) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model; it reuses the pair lookup of part 10. Adds two small bit lemmas and removes a private copy of one of them. No running time is claimed for the refuter. Milestone 4, stack part 11 of 14; open for review.",
+          "summary": "The step that swaps an auxiliary argument of the minimal gate into the parameters (swapAuxIn) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model. No running time is claimed for the refuter. Milestone 4, stack part 12 of 14; open for review.",
           "needs_summary": false
         }
       ]
@@ -406,6 +421,34 @@
           "merged_by": null,
           "author": "ryananderson60",
           "summary": "Proposed updates to two matrix-multiplication exponent records with sources. Closed without merging.",
+          "needs_summary": false
+        }
+      ]
+    },
+    {
+      "repo": "Verified-zkEVM/CompPoly",
+      "name": "CompPoly",
+      "kind": "Lean 4 library of computable polynomials",
+      "url": "https://github.com/Verified-zkEVM/CompPoly",
+      "counts": {
+        "MERGED": 1,
+        "OPEN": 0,
+        "CLOSED": 0
+      },
+      "prs": [
+        {
+          "number": 437,
+          "title": "perf(multivariate): keep the accumulator on the left in `Unlawful.mul`",
+          "state": "MERGED",
+          "created": "2026-11-30T20:01:10Z",
+          "merged": "2026-11-30T21:35:25Z",
+          "closed": "2026-11-30T21:35:25Z",
+          "url": "https://github.com/Verified-zkEVM/CompPoly/pull/437",
+          "additions": 87,
+          "deletions": 2,
+          "merged_by": "quangvdao",
+          "author": "ryananderson60",
+          "summary": "Puts the growing accumulator on the left of both additions in the multiplication of unlawful (tree-map) polynomials, so each merge iterates over the small side: about k^3 tree operations become Theta(k^2 log k) for two k-term inputs. Fixes issue #425, which we reported; the maintainer asked for the fix. No theorem statement changes.",
           "needs_summary": false
         }
       ]
