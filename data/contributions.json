@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-01T20:44:00Z",
+  "generated_at": "2026-12-01T23:37:37Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 27,
+    "merged": 28,
     "open": 0,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 26,
+        "MERGED": 27,
         "OPEN": 0,
         "CLOSED": 0
       },
@@ -408,6 +408,21 @@
           "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
           "summary": "Case 5a of the refuter step (a non-affine gate on a paired parameter) as a Word-RAM program on the memory image, with an execution theorem and an instruction bound in the library's Word-RAM cost model. After review, its long proofs were shortened with the library's register-frame automation, and shared lemmas (one register copy, gate deletion from CodeOK, the image kept below the top) are now used across the earlier step programs. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10010,
+          "title": "feat(WordRAM/Refuter4n): the step dispatch (`exec_stepCode`, `Rep.exec_stepCode`)",
+          "state": "MERGED",
+          "created": "2026-12-01T21:18:27Z",
+          "merged": "2026-12-01T23:17:25Z",
+          "closed": "2026-12-01T23:17:25Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10010",
+          "additions": 546,
+          "deletions": 3,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "The step dispatch of the refuter: one Word-RAM program that performs any step on the memory image of the packed state, with an execution theorem, and Rep.exec_stepCode, which proves the step code equal to applyStep on represented states. It completes checklist item 5 of Milestone 4. After review, two width hypotheses that followed from the others were dropped. No running time is claimed for the refuter.",
           "needs_summary": false
         }
       ]

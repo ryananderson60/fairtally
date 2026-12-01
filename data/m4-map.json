@@ -10,17 +10,10 @@
     "url": "https://github.com/cslib-community/cslib-frontier/issues/4322#issuecomment-7231089767"
   },
   "local": {
-    "branch": "m4-block2",
-    "head": "fd09ed42",
-    "wip": {
-      "repo": "ryananderson60/cslib-frontier",
-      "branch": "m4-block2-wip",
-      "head": "950b2fae",
-      "url": "https://github.com/ryananderson60/cslib-frontier/tree/m4-block2-wip",
-      "label": "WIP copy on our fork"
-    },
-    "note": "Names and bounds of the local blocks were read from the Lean statements at 48e76361. The head adds a cleanup of Case 5a and of the tests that leaves the public statements as they were.",
-    "rebase": "The same work is rebased onto upstream main (Lean v4.37.0-rc1) on a second local branch, m4-block2-rebased at ff263442, with a green targeted build there. Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open. Items 8 and 9 are on a third local branch, m4-final at 046aa363, built on the earlier block 2 code with a green targeted build; they will be rebased onto the item 5 stack before any pull request."
+    "branch": "m4-final",
+    "head": "046aa363",
+    "note": "Item 5 is merged upstream: all 14 stack pull requests, the last on 2026-12-01. The names and bounds of its blocks on this map are those of the merged Lean statements.",
+    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; they will be rebased onto the merged item 5 code before any pull request. Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
   },
   "symbols": [
     [
@@ -301,10 +294,10 @@
       "id": "c7",
       "level": "item",
       "num": 5,
-      "tier": "open",
-      "status": "review",
+      "tier": "merged",
+      "status": "merged",
       "title": "Reusable step code proved equal to applyStep",
-      "what": "Block 2: Word-RAM code for one refuter step, opened upstream as a stack of 14 small pull requests (trickle mode, at most 2 open). 13 of 14 are merged: #9166 (the callable elimination), #9167 (the packed primitive operations), #9247 (packed deletion steps and affine representation), #9278 (the packed step proved equal to applyStep), #9310 (substitution passes and the memory image), #9423 (the state operations as Word-RAM routines on the memory image), #9435 (range scans, row literal and pair search), #9549 (children search and affine representation as code), #9618 (deletion steps, move and unit deletion as code), #9647 (pair creation, Cases 2 and 4 as code), #9677 (Case 3 as code) and #9773 (swapAuxIn as code) and #9935 (Case 5a as code). The last pull request of the stack (the dispatch) is not open yet. The remaining blocks (the rest of the state operations, the searches, programs for all 11 refuter steps and the dispatch) are proved on our machines (targeted build green) and are not pull requests yet.",
+      "what": "Block 2: Word-RAM code for one refuter step, merged upstream as a stack of 14 small pull requests (trickle mode, at most 2 open), all reviewed upstream before they merged: #9166 (the callable elimination), #9167 (the packed primitive operations), #9247 (packed deletion steps and affine representation), #9278 (the packed step proved equal to applyStep), #9310 (substitution passes and the memory image), #9423 (the state operations as Word-RAM routines on the memory image), #9435 (range scans, row literal and pair search), #9549 (children search and affine representation as code), #9618 (deletion steps, move and unit deletion as code), #9647 (pair creation, Cases 2 and 4 as code), #9677 (Case 3 as code), #9773 (swapAuxIn as code), #9935 (Case 5a as code) and #10010 (the step dispatch: one program for any step, and Rep.exec_stepCode, the step code proved equal to applyStep on represented states).",
       "bounds": [],
       "links": [
         {
@@ -334,6 +327,10 @@
         {
           "label": "PR #9435 (merged)",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/9435"
+        },
+        {
+          "label": "PR #10010 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10010"
         }
       ],
       "uses": [
@@ -342,7 +339,11 @@
         "dispatch"
       ],
       "expand": true,
-      "flag": "in review upstream: 13 of 14 PRs merged (#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935)"
+      "lean": [
+        "stepCode",
+        "exec_stepCode",
+        "Rep.exec_stepCode"
+      ]
     },
     {
       "id": "c8",
@@ -420,7 +421,7 @@
       "id": "purestep",
       "level": "block",
       "group": "pure",
-      "status": "local",
+      "status": "merged",
       "title": "Pure packed step",
       "what": "pApplyStep performs one refuter step on the packed state. Rep.pApplyStep proves it represents applyStep at every step that chooseStep? takes on a valid state, under the hypothesis S.freshEqn < E (the fresh equation name is below E; used only by a move).",
       "lean": [
@@ -433,7 +434,12 @@
         "c2",
         "c4"
       ],
-      "wip": true
+      "links": [
+        {
+          "label": "PR #9278 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9278"
+        }
+      ]
     },
     {
       "id": "elimcall",
@@ -473,7 +479,7 @@
       "id": "subst",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "Substitution",
       "what": "Substitutes a literal for a name in every gate row, every equation word and the output.",
       "lean": [
@@ -500,13 +506,19 @@
       "uses": [
         "pureops",
         "elimcall"
+      ],
+      "links": [
+        {
+          "label": "PR #9310 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9310"
+        }
       ]
     },
     {
       "id": "deletegate",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "deleteGate",
       "what": "Deletes a gate: substitution, then clears its bit in the gate mask.",
       "lean": [
@@ -521,13 +533,19 @@
       "uses": [
         "pureops",
         "subst"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "restrict",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "restrictAvoid",
       "what": "Restricts a parameter to a literal: substitution, the parameter rows, the parameter bit, and a filter that drops pair records naming it.",
       "lean": [
@@ -549,13 +567,19 @@
       "uses": [
         "pureops",
         "subst"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "deleteeqn",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "deleteEqn",
       "what": "Deletes an equation by substituting for one of its variables, then drops the equation word.",
       "lean": [
@@ -571,13 +595,19 @@
         "pureops",
         "subst",
         "dropeqn"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "dropeqn",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "dropEqn, dropTrivialEqn",
       "what": "Clears an equation word, with or without clearing an auxiliary bit.",
       "lean": [
@@ -596,13 +626,19 @@
       ],
       "uses": [
         "pureops"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "moveaffineop",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "moveAffine (operation)",
       "what": "Turns an affine gate into an equation word and updates the gate and auxiliary masks.",
       "lean": [
@@ -616,13 +652,19 @@
       ],
       "uses": [
         "pureops"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "swap",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "swap",
       "what": "Exchanges a parameter and an auxiliary name: four mask updates and a substitution pass on the parameter rows.",
       "lean": [
@@ -637,13 +679,19 @@
       "uses": [
         "pureops",
         "subst"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "addpair",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "addPair",
       "what": "Appends one pair record.",
       "lean": [
@@ -657,13 +705,19 @@
       ],
       "uses": [
         "pureops"
+      ],
+      "links": [
+        {
+          "label": "PR #9423 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9423"
+        }
       ]
     },
     {
       "id": "delcon",
       "level": "block",
       "group": "ops",
-      "status": "local",
+      "status": "merged",
       "title": "Constraint deletion",
       "what": "Deletes the gate or equation named by a child code. Shared by D1, D3 and Cases 2, 3, 4 and 5a.",
       "lean": [
@@ -693,13 +747,19 @@
         "dropeqn",
         "terms",
         "rowlit"
+      ],
+      "links": [
+        {
+          "label": "PR #9618 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9618"
+        }
       ]
     },
     {
       "id": "fresh",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "Scan loop, fresh equation name",
       "what": "A generic scan loop that the other searches are built on, and its first client: the largest alive equation name plus one.",
       "lean": [
@@ -719,13 +779,19 @@
       ],
       "uses": [
         "purestep"
+      ],
+      "links": [
+        {
+          "label": "PR #9435 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9435"
+        }
       ]
     },
     {
       "id": "terms",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "Term searches",
       "what": "The two term searches of equation deletion: the least common bit of two words, and the least bit other than a given name.",
       "lean": [
@@ -744,13 +810,19 @@
       ],
       "uses": [
         "fresh"
+      ],
+      "links": [
+        {
+          "label": "PR #9435 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9435"
+        }
       ]
     },
     {
       "id": "reader",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "Reader search",
       "what": "Finds a gate that reads a given gate.",
       "lean": [
@@ -765,13 +837,19 @@
       "uses": [
         "purestep",
         "fresh"
+      ],
+      "links": [
+        {
+          "label": "PR #9435 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9435"
+        }
       ]
     },
     {
       "id": "rowlit",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "rowLit",
       "what": "Reads a gate row as a literal (argument code and negation bit), straight-line code.",
       "lean": [
@@ -785,13 +863,19 @@
       ],
       "uses": [
         "purestep"
+      ],
+      "links": [
+        {
+          "label": "PR #9435 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9435"
+        }
       ]
     },
     {
       "id": "pairsearch",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "Pair search",
       "what": "Finds the pair record that contains a given name: one flat scan with an inner loop over the k records.",
       "lean": [
@@ -807,13 +891,19 @@
       "uses": [
         "purestep",
         "fresh"
+      ],
+      "links": [
+        {
+          "label": "PR #9435 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9435"
+        }
       ]
     },
     {
       "id": "children",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "Children search",
       "what": "Finds the first two children (gates or equations) of a name, in two scans.",
       "lean": [
@@ -828,13 +918,19 @@
       "uses": [
         "purestep",
         "fresh"
+      ],
+      "links": [
+        {
+          "label": "PR #9549 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9549"
+        }
       ]
     },
     {
       "id": "evalaux",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "Evaluation oracle",
       "what": "Evaluates an auxiliary name under one assignment: copies the system's rows to a scratch window, then calls the elimination program.",
       "lean": [
@@ -852,13 +948,19 @@
       "uses": [
         "purestep",
         "elimcall"
+      ],
+      "links": [
+        {
+          "label": "PR #9549 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9549"
+        }
       ]
     },
     {
       "id": "affrep",
       "level": "block",
       "group": "search",
-      "status": "local",
+      "status": "merged",
       "title": "findAffineRepCode",
       "what": "Computes the affine representation of an auxiliary name over the parameters: N + 1 calls of the evaluation oracle.",
       "lean": [
@@ -876,13 +978,19 @@
       "uses": [
         "purestep",
         "evalaux"
+      ],
+      "links": [
+        {
+          "label": "PR #9549 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9549"
+        }
       ]
     },
     {
       "id": "d1",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "D1: delete a constant gate",
       "what": "The step deleteConstantGate J. pApplyStep_deleteConstantGate shows it is constraint deletion of the child code J.",
       "lean": [
@@ -901,13 +1009,19 @@
       ],
       "uses": [
         "delcon"
+      ],
+      "links": [
+        {
+          "label": "PR #9618 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9618"
+        }
       ]
     },
     {
       "id": "d2",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "D2: delete a dead gate",
       "what": "The step deleteDeadGate J: delete the gate as the constant 0.",
       "lean": [
@@ -921,13 +1035,19 @@
       ],
       "uses": [
         "deletegate"
+      ],
+      "links": [
+        {
+          "label": "PR #9618 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9618"
+        }
       ]
     },
     {
       "id": "d3",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "D3: delete a short equation",
       "what": "The step deleteShortEqn e. pApplyStep_deleteShortEqn shows it is constraint deletion of the child code N + e.",
       "lean": [
@@ -946,13 +1066,19 @@
       ],
       "uses": [
         "delcon"
+      ],
+      "links": [
+        {
+          "label": "PR #9618 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9618"
+        }
       ]
     },
     {
       "id": "move",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "moveAffine",
       "what": "The step moveAffine J: find a fresh equation name, then move the affine gate into the system.",
       "lean": [
@@ -967,13 +1093,19 @@
       "uses": [
         "fresh",
         "moveaffineop"
+      ],
+      "links": [
+        {
+          "label": "PR #9618 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9618"
+        }
       ]
     },
     {
       "id": "d4",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "D4: unit deletion",
       "what": "The step deleteUnitParam x e: a guarded search over names with the affine representation, then swap and dropEqn.",
       "lean": [
@@ -992,13 +1124,19 @@
         "affrep",
         "swap",
         "dropeqn"
+      ],
+      "links": [
+        {
+          "label": "PR #9618 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9618"
+        }
       ]
     },
     {
       "id": "pc",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "Pair creation",
       "what": "The step pairCreation G: load the row, find the reader, add the pair, delete two gates.",
       "lean": [
@@ -1018,13 +1156,19 @@
         "rowlit",
         "addpair",
         "deletegate"
+      ],
+      "links": [
+        {
+          "label": "PR #9647 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9647"
+        }
       ]
     },
     {
       "id": "case2",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "Case 2: degenerate pair",
       "what": "The step degeneratePair p: pair search, children, then one of three outcomes.",
       "lean": [
@@ -1044,13 +1188,19 @@
         "children",
         "restrict",
         "delcon"
+      ],
+      "links": [
+        {
+          "label": "PR #9647 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9647"
+        }
       ]
     },
     {
       "id": "case3",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "Case 3: partners share a child",
       "what": "The step partnersShareChild p: an equation child or a gate child, each with its own decision tree.",
       "lean": [
@@ -1071,13 +1221,19 @@
         "restrict",
         "delcon",
         "deletegate"
+      ],
+      "links": [
+        {
+          "label": "PR #9677 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9677"
+        }
       ]
     },
     {
       "id": "case4",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "Case 4: pair in the system",
       "what": "The step pairInSystem p: pair search, children, restriction, deletion of the partner's child, then unit deletion.",
       "lean": [
@@ -1098,13 +1254,19 @@
         "restrict",
         "delcon",
         "d4"
+      ],
+      "links": [
+        {
+          "label": "PR #9647 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9647"
+        }
       ]
     },
     {
       "id": "case5a",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "Case 5a: AND on a pair",
       "what": "The step andOnPair G p: two pair searches, children, the reader, then restrictions and deletions in one of two sequences.",
       "lean": [
@@ -1126,13 +1288,19 @@
         "restrict",
         "deletegate",
         "delcon"
+      ],
+      "links": [
+        {
+          "label": "PR #9935 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9935"
+        }
       ]
     },
     {
       "id": "swapauxin",
       "level": "block",
       "group": "steps",
-      "status": "local",
+      "status": "merged",
       "title": "swapAuxIn",
       "what": "The step swapAuxIn G: the affine representation of the gate's auxiliary argument, then a gate deletion or an exchange with an unpaired parameter.",
       "lean": [
@@ -1154,15 +1322,21 @@
         "deletegate",
         "swap",
         "subst"
+      ],
+      "links": [
+        {
+          "label": "PR #9773 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/9773"
+        }
       ]
     },
     {
       "id": "dispatch",
       "level": "block",
       "group": "dispatch",
-      "status": "local",
+      "status": "merged",
       "title": "Dispatch: stepCode",
-      "what": "One program that branches on the step tag to the step programs. exec_stepCode certifies it against pApplyStep with the per-step bound stepTime, for a state with at most N pair records. Rep.exec_stepCode lifts that to applyStep on a represented valid state, at the step that chooseStep? picks, when S.freshEqn < E. Choosing the step and the loop around it are not in this block. The build is green on our machines at fd09ed42. Our own fresh-context review of this block is done: 7 findings, fixed except style items kept for the pull requests. No upstream review.",
+      "what": "One program that branches on the step tag to the step programs. exec_stepCode certifies it against pApplyStep with the per-step bound stepTime, for a state with at most N pair records. Rep.exec_stepCode lifts that to applyStep on a represented valid state, at the step that chooseStep? picks, when S.freshEqn < E. Choosing the step and the loop around it are not in this block. Merged upstream as #10010 after review.",
       "lean": [
         "stepCode",
         "exec_stepCode",
@@ -1199,7 +1373,12 @@
         "case5a",
         "swapauxin"
       ],
-      "flag": "build green, our review done"
+      "links": [
+        {
+          "label": "PR #10010 (merged)",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10010"
+        }
+      ]
     },
     {
       "id": "p8a",
@@ -1508,10 +1687,6 @@
   "outlook": {
     "left": [
       {
-        "id": "c7",
-        "text": "13 of 14 pull requests merged (#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935); the rest follow one or two at a time"
-      },
-      {
         "id": "c8",
         "text": "proved on our machines in six parts (8a to 8f), not a pull request yet; about 6 pull requests (estimate) after the rebase onto the item 5 stack"
       },
@@ -1521,28 +1696,27 @@
       }
     ],
     "estimate": "Estimate, not a promise: best case late December 2026, most likely early to mid January 2027.",
-    "next_up": "open the next pull request of the item 5 stack and get it reviewed, as each one merges.",
+    "next_up": "rebase items 8 and 9 onto the merged item 5 code and open them as pull requests, one or two at a time.",
     "cards": [
       {
         "h": "Happening now",
         "li": [
-          "Item 5 (block 2) is in review upstream: 13 of 14 pull requests are merged (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; and #9773, swapAuxIn as code; #9935, Case 5a as code). The last one (the dispatch) is not open yet. The rest is complete on our machines: build green, reviewed by us.",
+          "Item 5 (block 2) is merged upstream: all 14 pull requests (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; #9773, swapAuxIn as code; #9935, Case 5a as code; and #10010, the step dispatch, merged 2026-12-01).",
           "Items 8 and 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) on a branch built on the earlier block 2 code. They will be rebased onto the item 5 stack before any pull request. No upstream review yet.",
-          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773 and #9935 each had an upstream review before they merged; the local blocks have had none."
+          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935 and #10010 each had an upstream review before they merged; the local blocks of items 8 and 9 have had none."
         ]
       },
       {
         "h": "Next",
         "li": [
-          "Keep opening item 5 as small pull requests, one or two at a time, as each merges.",
-          "Then open item 8 as about 6 pull requests (estimate), after the rebase onto the merged item 5 stack.",
+          "Open item 8 as about 6 pull requests (estimate), after the rebase onto the merged item 5 stack.",
           "Then item 9, one small pull request."
         ]
       },
       {
         "h": "What it means",
         "li": [
-          "When item 5 merges, 7 of 9 checklist items are done.",
+          "With item 5 merged, 7 of 9 checklist items are done.",
           "Item 8 makes the whole refuter one checked program: input setup, the step loop and the final search.",
           {
             "t": "Item 9 is the final theorem: a counted Word-RAM instruction bound for that program, in the library's cost model. The library's refuter file says its poly(n, 2^d) running time \"is not formalized\" there; item 9 would make it a checked statement about a concrete program, with the cost of evaluating f kept as a parameter.",
@@ -1559,7 +1733,7 @@
         "li": [
           {
             "k": "Best case",
-            "t": "item 5 merged in early December, items 8 and 9 land by about December 20 to 24."
+            "t": "item 5 merged on 2026-12-01; items 8 and 9 land by about December 20 to 24."
           },
           {
             "k": "Most likely",
@@ -1585,7 +1759,7 @@
     "li": [
       {
         "k": "Finish Milestone 4",
-        "t": "item 5 is in review upstream with 12 of its 14 stack pull requests merged; items 8 and 9 are proved on our machines and not yet upstream."
+        "t": "item 5 is merged upstream (all 14 stack pull requests); items 8 and 9 are proved on our machines and not yet upstream."
       },
       {
         "k": "Next",
