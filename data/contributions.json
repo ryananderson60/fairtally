@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-02T15:37:36Z",
+  "generated_at": "2026-12-02T18:38:10Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 31,
-    "open": 2,
-    "closed": 1
+    "merged": 32,
+    "open": 1,
+    "closed": 2
   },
   "projects": [
     {
@@ -15,9 +15,9 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 30,
-        "OPEN": 2,
-        "CLOSED": 0
+        "MERGED": 31,
+        "OPEN": 1,
+        "CLOSED": 1
       },
       "prs": [
         {
@@ -457,17 +457,17 @@
         },
         {
           "number": 10443,
-          "title": "feat(WordRAM/Refuter4n): packed candidates of a terminal state (pCandidateFamily, Rep.candidates_eq)",
-          "state": "OPEN",
+          "title": "feat(WordRAM/Refuter4n): packed candidates of a terminal state (pFamilyWords, Rep.candidates_eq)",
+          "state": "MERGED",
           "created": "2026-12-02T12:40:56Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-12-02T18:34:22Z",
+          "closed": "2026-12-02T18:34:22Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10443",
-          "additions": 1349,
-          "deletions": 23,
-          "merged_by": null,
+          "additions": 1110,
+          "deletions": 33,
+          "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
-          "summary": "The candidate points of the refuter's final search on the packed state: the candidate family as words (free parameters, a bias mask and at most two affine pins), proved to give the candidate list of a valid terminal state, in order. Pure, no Word-RAM code. Third pull request of Milestone 4 item 8. No running time is claimed.",
+          "summary": "The candidate points of the refuter's final search on the packed state: the candidate family as six words (a free-parameter mask, a bias mask and at most two affine pins, read with shifts and bitwise operations), proved to give the candidate list of a valid terminal state, in order. Pure, no Word-RAM code. Milestone 4 item 8, part 8e; after two rounds of review it has one representation of the family, shared lemmas and no import all. No running time is claimed.",
           "needs_summary": false
         },
         {
@@ -488,17 +488,32 @@
         {
           "number": 10463,
           "title": "refactor(WordRAM/Refuter4n): read the registers of Case 4 with regs_frame",
-          "state": "OPEN",
+          "state": "CLOSED",
           "created": "2026-12-02T15:06:05Z",
           "merged": null,
-          "closed": null,
+          "closed": "2026-12-02T18:07:57Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10463",
           "additions": 80,
           "deletions": 210,
           "merged_by": null,
           "author": "ryananderson60",
-          "summary": "A proof-only refactor of Case 4 of the packed refuter step (exec_pairInSystemCode): its register reads now use the library's regs_frame automation, as the Case 5a and dispatch proofs do. The proof body drops from 382 to 251 lines (net 130 lines removed); no statement, program or bound changes. Not part of the Milestone 4 checklist.",
+          "summary": "A proof-only refactor of Case 4 of the packed refuter step (exec_pairInSystemCode): its register reads now use the library's regs_frame automation, as the Case 5a and dispatch proofs do. The proof body drops from 382 to 251 lines (net 130 lines removed); no statement, program or bound changes. Not part of the Milestone 4 checklist. Closed without merging on 2026-12-02, superseded by #10467, a maintainer's shortening of the same proofs.",
           "needs_summary": false
+        },
+        {
+          "number": 10470,
+          "title": "feat(WordRAM/Refuter4n): the step choice as code (chooseCode, exec_chooseCode)",
+          "state": "OPEN",
+          "created": "2026-12-02T15:59:40Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10470",
+          "additions": 1469,
+          "deletions": 15,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": null,
+          "needs_summary": true
         }
       ]
     },

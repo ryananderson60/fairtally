@@ -13,7 +13,7 @@
     "branch": "m4-final",
     "head": "046aa363",
     "note": "Item 5 is merged upstream: all 14 stack pull requests, the last on 2026-12-01. The names and bounds of its blocks on this map are those of the merged Lean statements.",
-    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged code before its pull request (8a, 8b, 8e and the first half of 8c done). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
+    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged code before its pull request (8a, 8b, 8c and 8e done). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
   },
   "symbols": [
     [
@@ -352,7 +352,7 @@
       "tier": "open",
       "status": "review",
       "title": "Iterator and evaluator composition",
-      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f. 8a (the pure search specification, #10258), 8b (the packed step choice, pure, #10286) and the first half of 8c (the masks of the step choice as code, #10452) are merged upstream; 8e (the packed candidates, pure) is in review (#10443); the second half of 8c, 8d and 8f are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code, one or two pull requests at a time. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
+      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f. 8a (the pure search specification, #10258), 8b (the packed step choice, pure, #10286), the first half of 8c (the masks of the step choice as code, #10452) and 8e (the packed candidates, pure, #10443) are merged upstream; the second half of 8c is in review (#10470); 8d and 8f are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code, one or two pull requests at a time. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
       "bounds": [],
       "links": [
         {
@@ -370,6 +370,10 @@
         {
           "label": "PR #10443",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10443"
+        },
+        {
+          "label": "PR #10470",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10470"
         }
       ],
       "uses": [
@@ -384,7 +388,7 @@
         "p8e",
         "p8f"
       ],
-      "flag": "6 parts: 8a, 8b merged; 8c half merged; 8e in review",
+      "flag": "6 parts: 8a, 8b, 8e merged; 8c half merged, half in review",
       "bound_note": "None listed yet: the instruction bound of the whole program is proved locally and listed when it opens upstream."
     },
     {
@@ -1454,9 +1458,9 @@
       "level": "part",
       "parent": "c8",
       "label": "8c",
-      "status": "local",
+      "status": "review",
       "title": "Packed step choice, code",
-      "what": "A Word-RAM program that computes the step choice and leaves it in the registers that stepCode reads, with tag 11 for no step. Item 5's stepCode takes the step as an input; this program chooses it. In two pull requests: the first half, the masks every search reads (maskCode, exec_maskCode), is merged upstream (#10452, 2026-12-02); the second half, the searches and chooseCode, is proved on our machines and not a pull request yet. Our plan called the step choice (8b and 8c) the largest part of item 8; it was not visible in the checklist line.",
+      "what": "A Word-RAM program that computes the step choice and leaves it in the registers that stepCode reads, with tag 11 for no step. Item 5's stepCode takes the step as an input; this program chooses it. In two pull requests: the first half, the masks every search reads (maskCode, exec_maskCode), is merged upstream (#10452, 2026-12-02); the second half, the searches and chooseCode, is in review (#10470). Our plan called the step choice (8b and 8c) the largest part of item 8; it was not visible in the checklist line.",
       "lean": [
         "maskCode",
         "exec_maskCode",
@@ -1466,7 +1470,16 @@
         "ChoiceRegs"
       ],
       "bounds": [],
-      "links": [],
+      "links": [
+        {
+          "label": "PR #10452",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10452"
+        },
+        {
+          "label": "PR #10470",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10470"
+        }
+      ],
       "uses": [
         "p8b",
         "c7"
@@ -1500,7 +1513,7 @@
       "level": "part",
       "parent": "c8",
       "label": "8e",
-      "status": "review",
+      "status": "merged",
       "title": "Packed candidates, pure",
       "what": "The candidate list of the final search as functions on machine words, proved equal to the candidate list of item 3. The plan named this the main proof risk of item 8.",
       "lean": [
@@ -1722,7 +1735,7 @@
     "left": [
       {
         "id": "c8",
-        "text": "8a, 8b and the first half of 8c merged upstream (#10258, #10286, #10452), 8e in review (#10443); the rest of 8c, 8d and 8f proved on our machines, about 3 more pull requests (estimate)"
+        "text": "8a, 8b, 8e and the first half of 8c merged upstream (#10258, #10286, #10443, #10452); the second half of 8c in review (#10470); 8d and 8f proved on our machines, about 2 to 3 more pull requests (estimate)"
       },
       {
         "id": "c9",
@@ -1736,14 +1749,14 @@
         "h": "Happening now",
         "li": [
           "Item 5 (block 2) is merged upstream: all 14 pull requests (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; #9773, swapAuxIn as code; #9935, Case 5a as code; and #10010, the step dispatch, merged 2026-12-01).",
-          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), 8b, the packed step choice (#10286), and the first half of 8c, the masks of the step choice as code (#10452), merged on 2026-12-02; 8e, the packed candidates, is in review (#10443). The second half of 8c, parts 8d and 8f, and item 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code. No upstream review yet for those. Separately, #10463, a proof-only refactor of Case 4 (item 5 code) with the library's register automation, is open.",
-          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258, #10286 and #10452 each had an upstream review before they merged; #10443 and #10463 are in review; the local blocks of items 8 and 9 have had none."
+          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), 8b, the packed step choice (#10286), the first half of 8c, the masks of the step choice as code (#10452), and 8e, the packed candidates (#10443), merged on 2026-12-02; the second half of 8c, the searches and chooseCode, is in review (#10470). Parts 8d and 8f and item 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code. No upstream review yet for those.",
+          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258, #10286, #10452 and #10443 each had an upstream review before they merged; #10470 is in review; the local blocks of items 8 and 9 have had none."
         ]
       },
       {
         "h": "Next",
         "li": [
-          "Open the rest of item 8 (the second half of 8c, 8d and 8f, about 3 pull requests, estimate), one or two at a time as the earlier ones merge.",
+          "Open the rest of item 8 (8d and 8f, about 2 to 3 pull requests, estimate), one or two at a time as the earlier ones merge.",
           "Then item 9, one small pull request."
         ]
       },
@@ -1793,7 +1806,7 @@
     "li": [
       {
         "k": "Finish Milestone 4",
-        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 has three pull requests merged (#10258, #10286, #10452) and #10443 in review; the rest of item 8 and item 9 are proved on our machines and not yet upstream."
+        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 has four pull requests merged (#10258, #10286, #10452, #10443) and #10470 in review; the rest of item 8 and item 9 are proved on our machines and not yet upstream."
       },
       {
         "k": "Next",
