@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-02T18:38:10Z",
+  "generated_at": "2026-12-02T19:22:07Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 32,
-    "open": 1,
+    "merged": 33,
+    "open": 0,
     "closed": 2
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 31,
-        "OPEN": 1,
+        "MERGED": 32,
+        "OPEN": 0,
         "CLOSED": 1
       },
       "prs": [
@@ -503,17 +503,17 @@
         {
           "number": 10470,
           "title": "feat(WordRAM/Refuter4n): the step choice as code (chooseCode, exec_chooseCode)",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-02T15:59:40Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-12-02T19:13:10Z",
+          "closed": "2026-12-02T19:13:10Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10470",
           "additions": 1469,
           "deletions": 15,
-          "merged_by": null,
+          "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
-          "summary": null,
-          "needs_summary": true
+          "summary": "The second half of the refuter's step choice as Word-RAM code: chooseCode runs every search of the step choice on the masks of #10452 and leaves the choice in the registers the step program reads, with an execution theorem and an instruction bound in the library's Word-RAM cost model, and Rep.exec_chooseCode proves the choice equal to chooseStep? on represented valid states. Milestone 4 item 8, part 8c; approved after one round of requested changes. No running time is claimed for the refuter.",
+          "needs_summary": false
         }
       ]
     },
