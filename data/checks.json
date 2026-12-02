@@ -667,7 +667,7 @@
       "id": "runtime-ledger",
       "title": "Runtime Ledger",
       "what": "We time executable definitions in cslib-frontier on growing inputs and log confirmed slowdowns.",
-      "result": "Four measured finds: one fixed upstream (#8970), one fix in review (#9030), one confirmed and not yet upstream, one low priority.",
+      "result": "Four measured finds: three fixed upstream (#8970, #9030, #9099), one low priority.",
       "date": "2026-11-28",
       "links": [
         {
