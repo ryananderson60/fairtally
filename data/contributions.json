@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-01T23:37:37Z",
+  "generated_at": "2026-12-02T10:45:30Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 28,
-    "open": 0,
+    "merged": 29,
+    "open": 1,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 27,
-        "OPEN": 0,
+        "MERGED": 28,
+        "OPEN": 1,
         "CLOSED": 0
       },
       "prs": [
@@ -423,6 +423,36 @@
           "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
           "summary": "The step dispatch of the refuter: one Word-RAM program that performs any step on the memory image of the packed state, with an execution theorem, and Rep.exec_stepCode, which proves the step code equal to applyStep on represented states. It completes checklist item 5 of Milestone 4. After review, two width hypotheses that followed from the others were dropped. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10258,
+          "title": "feat(Circuit/AffineDisperser4n): the refuter's search as an option, and run lemmas",
+          "state": "MERGED",
+          "created": "2026-12-02T05:17:08Z",
+          "merged": "2026-12-02T10:15:09Z",
+          "closed": "2026-12-02T10:15:09Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10258",
+          "additions": 163,
+          "deletions": 17,
+          "merged_by": "chris-ai1",
+          "author": "ryananderson60",
+          "summary": "The refuter's final search as an option (refuteSearch): a returned point is proved to be a disagreement, and the search is proved to succeed under the refuter's hypotheses; refute is now defined through it. Also lemmas on the run (terminal iterate, fresh equation name below 5n + 7 C.size) and the bit order of the candidate assignments. First pull request of Milestone 4 item 8; after review the tests were cut to executable checks. No running time is claimed.",
+          "needs_summary": false
+        },
+        {
+          "number": 10286,
+          "title": "feat(WordRAM/Refuter4n): packed step choice equal to chooseStep? (pChooseStep?, Rep.pChooseStep?_eq)",
+          "state": "OPEN",
+          "created": "2026-12-02T05:53:25Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10286",
+          "additions": 1210,
+          "deletions": 9,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "The refuter's step choice on the packed state: every search as a function on machine words, built from precomputed masks, proved equal to chooseStep? on valid represented states. Pure, no Word-RAM code. Second pull request of Milestone 4 item 8. No running time is claimed.",
           "needs_summary": false
         }
       ]
