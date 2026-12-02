@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-02T12:41:12Z",
+  "generated_at": "2026-12-02T15:37:36Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 30,
-    "open": 1,
+    "merged": 31,
+    "open": 2,
     "closed": 1
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 29,
-        "OPEN": 1,
+        "MERGED": 30,
+        "OPEN": 2,
         "CLOSED": 0
       },
       "prs": [
@@ -463,11 +463,41 @@
           "merged": null,
           "closed": null,
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10443",
-          "additions": 1329,
-          "deletions": 14,
+          "additions": 1349,
+          "deletions": 23,
           "merged_by": null,
           "author": "ryananderson60",
           "summary": "The candidate points of the refuter's final search on the packed state: the candidate family as words (free parameters, a bias mask and at most two affine pins), proved to give the candidate list of a valid terminal state, in order. Pure, no Word-RAM code. Third pull request of Milestone 4 item 8. No running time is claimed.",
+          "needs_summary": false
+        },
+        {
+          "number": 10452,
+          "title": "feat(WordRAM/Refuter4n): masks of the step choice as code (maskCode, exec_maskCode)",
+          "state": "MERGED",
+          "created": "2026-12-02T13:44:12Z",
+          "merged": "2026-12-02T15:11:26Z",
+          "closed": "2026-12-02T15:11:26Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10452",
+          "additions": 848,
+          "deletions": 2,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "The first half of the refuter's step choice as Word-RAM code: one program (maskCode) that computes, on the memory image of the packed state, the degree masks and the pair masks every search of the step choice reads, with an execution theorem and an instruction bound in the library's Word-RAM cost model. Milestone 4 item 8, part 8c-1, approved in the first round. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10463,
+          "title": "refactor(WordRAM/Refuter4n): read the registers of Case 4 with regs_frame",
+          "state": "OPEN",
+          "created": "2026-12-02T15:06:05Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10463",
+          "additions": 80,
+          "deletions": 210,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "A proof-only refactor of Case 4 of the packed refuter step (exec_pairInSystemCode): its register reads now use the library's regs_frame automation, as the Case 5a and dispatch proofs do. The proof body drops from 382 to 251 lines (net 130 lines removed); no statement, program or bound changes. Not part of the Milestone 4 checklist.",
           "needs_summary": false
         }
       ]
