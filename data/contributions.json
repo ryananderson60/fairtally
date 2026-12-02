@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-02T19:22:07Z",
+  "generated_at": "2026-12-02T22:08:20Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 33,
-    "open": 0,
+    "merged": 34,
+    "open": 1,
     "closed": 2
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 32,
-        "OPEN": 0,
+        "MERGED": 33,
+        "OPEN": 1,
         "CLOSED": 1
       },
       "prs": [
@@ -513,6 +513,36 @@
           "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
           "summary": "The second half of the refuter's step choice as Word-RAM code: chooseCode runs every search of the step choice on the masks of #10452 and leaves the choice in the registers the step program reads, with an execution theorem and an instruction bound in the library's Word-RAM cost model, and Rep.exec_chooseCode proves the choice equal to chooseStep? on represented valid states. Milestone 4 item 8, part 8c; approved after one round of requested changes. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10513,
+          "title": "feat(WordRAM/Refuter4n): the run of the refuter as code (runCode, exec_runCode)",
+          "state": "MERGED",
+          "created": "2026-12-02T19:20:47Z",
+          "merged": "2026-12-02T21:44:12Z",
+          "closed": "2026-12-02T21:44:12Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10513",
+          "additions": 669,
+          "deletions": 14,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "The run of the refuter as one Word-RAM program (runCode): the input decoding, then the loop of the step choice and the step program until no step is chosen, with a loop invariant and an execution theorem in the library's Word-RAM cost model. Milestone 4 item 8, part 8d. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10522,
+          "title": "feat(WordRAM/Refuter4n): one candidate of the refuter as code (candidateCode, exec_candidateCode)",
+          "state": "OPEN",
+          "created": "2026-12-02T20:00:28Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10522",
+          "additions": 1176,
+          "deletions": 7,
+          "merged_by": null,
+          "author": "ryananderson60",
+          "summary": "One candidate of the refuter's final search as Word-RAM code (candidateCode): from the packed candidate family and an index it computes the assignment word, the point word and the value of the input circuit at that point, with an execution theorem and an instruction bound in the library's Word-RAM cost model. Milestone 4 item 8, part 8f, first pull request. No running time is claimed for the refuter.",
           "needs_summary": false
         }
       ]
