@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-02T10:45:30Z",
+  "generated_at": "2026-12-02T12:41:12Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 29,
+    "merged": 30,
     "open": 1,
     "closed": 1
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 28,
+        "MERGED": 29,
         "OPEN": 1,
         "CLOSED": 0
       },
@@ -443,16 +443,31 @@
         {
           "number": 10286,
           "title": "feat(WordRAM/Refuter4n): packed step choice equal to chooseStep? (pChooseStep?, Rep.pChooseStep?_eq)",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-02T05:53:25Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-12-02T12:30:15Z",
+          "closed": "2026-12-02T12:30:16Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10286",
           "additions": 1210,
           "deletions": 9,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "The refuter's step choice on the packed state: every search as a function on machine words, built from precomputed masks, proved equal to chooseStep? on valid represented states. Pure, no Word-RAM code. Second pull request of Milestone 4 item 8, approved in the first round. No running time is claimed.",
+          "needs_summary": false
+        },
+        {
+          "number": 10443,
+          "title": "feat(WordRAM/Refuter4n): packed candidates of a terminal state (pCandidateFamily, Rep.candidates_eq)",
+          "state": "OPEN",
+          "created": "2026-12-02T12:40:56Z",
+          "merged": null,
+          "closed": null,
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10443",
+          "additions": 1329,
+          "deletions": 14,
           "merged_by": null,
           "author": "ryananderson60",
-          "summary": "The refuter's step choice on the packed state: every search as a function on machine words, built from precomputed masks, proved equal to chooseStep? on valid represented states. Pure, no Word-RAM code. Second pull request of Milestone 4 item 8. No running time is claimed.",
+          "summary": "The candidate points of the refuter's final search on the packed state: the candidate family as words (free parameters, a bias mask and at most two affine pins), proved to give the candidate list of a valid terminal state, in order. Pure, no Word-RAM code. Third pull request of Milestone 4 item 8. No running time is claimed.",
           "needs_summary": false
         }
       ]

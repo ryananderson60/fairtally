@@ -13,7 +13,7 @@
     "branch": "m4-final",
     "head": "046aa363",
     "note": "Item 5 is merged upstream: all 14 stack pull requests, the last on 2026-12-01. The names and bounds of its blocks on this map are those of the merged Lean statements.",
-    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged item 5 code before its pull request (8a and 8b done). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
+    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged code before its pull request (8a, 8b and 8e done). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
   },
   "symbols": [
     [
@@ -352,7 +352,7 @@
       "tier": "open",
       "status": "review",
       "title": "Iterator and evaluator composition",
-      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f. 8a (the pure search specification) is merged upstream (#10258, 2026-12-02); 8b (the packed step choice, pure) is in review upstream (#10286); 8c to 8f are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being rebased onto the merged item 5 code, one or two pull requests at a time. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
+      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f. 8a (the pure search specification, #10258) and 8b (the packed step choice, pure, #10286) are merged upstream; 8e (the packed candidates, pure) is in review (#10443); 8c, 8d and 8f are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code, one or two pull requests at a time. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
       "bounds": [],
       "links": [
         {
@@ -362,6 +362,10 @@
         {
           "label": "PR #10286",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10286"
+        },
+        {
+          "label": "PR #10443",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10443"
         }
       ],
       "uses": [
@@ -376,7 +380,7 @@
         "p8e",
         "p8f"
       ],
-      "flag": "6 parts: 8a merged, 8b in review",
+      "flag": "6 parts: 8a, 8b merged; 8e in review",
       "bound_note": "None listed yet: the instruction bound of the whole program is proved locally and listed when it opens upstream."
     },
     {
@@ -1423,7 +1427,7 @@
       "level": "part",
       "parent": "c8",
       "label": "8b",
-      "status": "review",
+      "status": "merged",
       "title": "Packed step choice, pure",
       "what": "chooseStep? on machine words: every search of the step choice as a function on the packed state, proved equal to chooseStep? on a represented valid state. Built from precomputed masks, so that the code of 8c can mirror it.",
       "lean": [
@@ -1490,17 +1494,21 @@
       "level": "part",
       "parent": "c8",
       "label": "8e",
-      "status": "local",
+      "status": "review",
       "title": "Packed candidates, pure",
       "what": "The candidate list of the final search as functions on machine words, proved equal to the candidate list of item 3. The plan named this the main proof risk of item 8.",
       "lean": [
         "pCandidateFamily",
-        "PackedFamily.assign",
-        "pCandidateWord",
+        "Rep.candidateFamily_eq",
         "Rep.candidates_eq"
       ],
       "bounds": [],
-      "links": [],
+      "links": [
+        {
+          "label": "PR #10443",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10443"
+        }
+      ],
       "uses": [
         "c3",
         "p8a",
@@ -1708,7 +1716,7 @@
     "left": [
       {
         "id": "c8",
-        "text": "8a merged upstream (#10258), 8b in review (#10286); 8c to 8f proved on our machines, about 4 more pull requests (estimate)"
+        "text": "8a and 8b merged upstream (#10258, #10286), 8e in review (#10443); 8c, 8d and 8f proved on our machines, about 3 to 4 more pull requests (estimate)"
       },
       {
         "id": "c9",
@@ -1722,14 +1730,14 @@
         "h": "Happening now",
         "li": [
           "Item 5 (block 2) is merged upstream: all 14 pull requests (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; #9773, swapAuxIn as code; #9935, Case 5a as code; and #10010, the step dispatch, merged 2026-12-01).",
-          "Item 8: 8a, the refuter's search as an option with its proofs, merged on 2026-12-02 (#10258); 8b, the packed step choice, is in review (#10286). Parts 8c to 8f and item 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged item 5 code. No upstream review yet for those.",
-          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010 and #10258 each had an upstream review before they merged; #10286 is in review; the local blocks of items 8 and 9 have had none."
+          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), and 8b, the packed step choice (#10286), merged on 2026-12-02; 8e, the packed candidates, is in review (#10443). Parts 8c, 8d, 8f and item 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code. No upstream review yet for those.",
+          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258 and #10286 each had an upstream review before they merged; #10443 is in review; the local blocks of items 8 and 9 have had none."
         ]
       },
       {
         "h": "Next",
         "li": [
-          "Open the rest of item 8 (8c to 8f, about 4 pull requests, estimate), one or two at a time as the earlier ones merge.",
+          "Open the rest of item 8 (8c, 8d and 8f, about 3 to 4 pull requests, estimate), one or two at a time as the earlier ones merge.",
           "Then item 9, one small pull request."
         ]
       },
@@ -1779,7 +1787,7 @@
     "li": [
       {
         "k": "Finish Milestone 4",
-        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 has its first pull request merged (#10258) and the second in review (#10286); the rest of item 8 and item 9 are proved on our machines and not yet upstream."
+        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 has two pull requests merged (#10258, #10286) and the third in review (#10443); the rest of item 8 and item 9 are proved on our machines and not yet upstream."
       },
       {
         "k": "Next",
