@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-02T22:08:20Z",
+  "generated_at": "2026-12-03T00:38:02Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 34,
-    "open": 1,
+    "merged": 36,
+    "open": 0,
     "closed": 2
   },
   "projects": [
@@ -15,8 +15,8 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 33,
-        "OPEN": 1,
+        "MERGED": 35,
+        "OPEN": 0,
         "CLOSED": 1
       },
       "prs": [
@@ -533,16 +533,31 @@
         {
           "number": 10522,
           "title": "feat(WordRAM/Refuter4n): one candidate of the refuter as code (candidateCode, exec_candidateCode)",
-          "state": "OPEN",
+          "state": "MERGED",
           "created": "2026-12-02T20:00:28Z",
-          "merged": null,
-          "closed": null,
+          "merged": "2026-12-03T00:09:17Z",
+          "closed": "2026-12-03T00:09:17Z",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10522",
-          "additions": 1176,
-          "deletions": 7,
-          "merged_by": null,
+          "additions": 1069,
+          "deletions": 29,
+          "merged_by": "chris-ai1",
           "author": "ryananderson60",
           "summary": "One candidate of the refuter's final search as Word-RAM code (candidateCode): from the packed candidate family and an index it computes the assignment word, the point word and the value of the input circuit at that point, with an execution theorem and an instruction bound in the library's Word-RAM cost model. Milestone 4 item 8, part 8f, first pull request. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10563,
+          "title": "feat(WordRAM/Refuter4n): a polynomial bound on the run of the refuter (runTime_le)",
+          "state": "MERGED",
+          "created": "2026-12-02T23:44:59Z",
+          "merged": "2026-12-03T00:35:55Z",
+          "closed": "2026-12-03T00:35:55Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10563",
+          "additions": 141,
+          "deletions": 0,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "A polynomial bound on the run of the refuter in the library's Word-RAM cost model: runTime_le, runTime C <= 42901 (n + C.size + 1) ^ 5, for the packed table-based implementation, with findAffineRepTime_le as a supporting lemma. First pull request of Milestone 4 item 9. It adds no program and no definition, only inequalities between existing explicit expressions. No running time is claimed for the whole refuter.",
           "needs_summary": false
         }
       ]
