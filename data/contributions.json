@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T22:07:55Z",
+  "generated_at": "2026-12-03T23:38:00Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 38,
+    "merged": 39,
     "open": 0,
     "closed": 2
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 37,
+        "MERGED": 38,
         "OPEN": 0,
         "CLOSED": 1
       },
@@ -588,6 +588,21 @@
           "merged_by": "edemaine",
           "author": "ryananderson60",
           "summary": "The whole refuter as one fixed Word-RAM program (refuterCode): the run, the candidate family, then the search with one evaluator call per candidate, with an execution theorem and an instruction bound (exec_refuterCode, computesInTime_refuter, refuterTime) in the library's Word-RAM cost model, and a result word whose bit 0 is the success flag and whose higher bits are the packed point. The cost of the evaluator is a parameter; no polynomial-time evaluator is claimed. Milestone 4 item 8, part 8f, third and last pull request, completing item 8.",
+          "needs_summary": false
+        },
+        {
+          "number": 10840,
+          "title": "feat(WordRAM/Refuter4n): the final bound of the refuter (refuterTime_le, refuter_disagrees_within)",
+          "state": "MERGED",
+          "created": "2026-12-03T23:08:06Z",
+          "merged": "2026-12-03T23:31:19Z",
+          "closed": "2026-12-03T23:31:19Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10840",
+          "additions": 149,
+          "deletions": 0,
+          "merged_by": "chris-ai1",
+          "author": "ryananderson60",
+          "summary": "The final bound of the refuter in the library's Word-RAM cost model, for the packed table-based implementation proved equal to the refuter's search: refuterTime_le, an explicit polynomial bound on the instructions that do not depend on the evaluator, plus the number of candidates (2^d) times the evaluator's cost and a small per-candidate setup; and refuter_disagrees_within: under the disperser and size hypotheses the program halts within 43960 (5n)^5 + 2^d (ev.cost + 148 (5n)^2) + 1 instructions with a point where the circuit and the function disagree. The cost of the evaluator (ev.cost) is a parameter; no polynomial-time evaluator and no poly(n, 2^d) total is claimed. Milestone 4 item 9, part 9b, completing item 9.",
           "needs_summary": false
         }
       ]

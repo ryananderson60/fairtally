@@ -452,7 +452,7 @@ def render(d):
              'Item %d is drawn as its %d groups; the %d parts of item %d (%s to %s) are %s. '
              'Every box says where its record is: a pull request, "local only" or "planned".</p>'
              % (xnum, len(d["groups"]), len(pnodes), next(n["num"] for n in items if n["id"] == pnodes[0]["parent"]), e(pnodes[0]["label"]), e(pnodes[-1]["label"]),
-                "a plan with no code yet" if all(n.get("planned") for n in pnodes) else "proved locally, not pull requests yet" if all(n["status"] == "local" for n in pnodes) else "partly planned and partly local"))
+                "all merged upstream" if all(n["status"] == "merged" for n in pnodes) else "a plan with no code yet" if all(n.get("planned") for n in pnodes) else "proved locally, not pull requests yet" if all(n["status"] == "local" for n in pnodes) else "partly planned and partly local"))
     o.append('<details class="vz-more" id="grid"><summary>%s<span class="vz-sum-t">Detailed grid</span>'
              '<span class="vz-sum-d">All %d checklist items and the %d parts inside item %d, one block each, with every recorded built-from line.</span>'
              '<span class="vz-sum-b" data-show="Show the grid" data-hide="Hide the grid"></span></summary>'

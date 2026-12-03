@@ -13,7 +13,7 @@
     "branch": "m4-final",
     "head": "046aa363",
     "note": "Item 5 is merged upstream: all 14 stack pull requests, the last on 2026-12-01. The names and bounds of its blocks on this map are those of the merged Lean statements.",
-    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged code before its pull request (8a to 8f done, and the first part of item 9). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
+    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part was rebased onto the merged code before its pull request, and every part is now merged (8a to 8f, 9a and 9b). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
   },
   "symbols": [
     [
@@ -349,7 +349,7 @@
       "id": "c8",
       "level": "item",
       "num": 8,
-      "tier": "open",
+      "tier": "merged",
       "status": "merged",
       "title": "Iterator and evaluator composition",
       "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f, all merged. 8a (the pure search specification, #10258), 8b (the packed step choice, pure, #10286), 8c (the step choice as code, #10452 and #10470), 8d (the run of the refuter as code, #10513) and 8e (the packed candidates, pure, #10443) are merged upstream; 8f is merged too in three pull requests (one candidate of the final search as code, #10522; the candidate family as code, #10619; and the refuter as one program, #10715), so the whole refuter is one checked program upstream. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
@@ -405,21 +405,39 @@
         "p8f"
       ],
       "flag": "6 parts: 8a to 8f merged",
-      "bound_note": "None listed here: the instruction bound of the whole program is part of item 9, whose first part is merged (runTime_le, #10563)."
+      "bound_note": "None listed here: the instruction bound of the whole program is item 9 (runTime_le, #10563; refuterTime_le, #10840)."
     },
     {
       "id": "c9",
       "level": "item",
       "num": 9,
-      "tier": "open",
-      "status": "review",
+      "tier": "merged",
+      "status": "merged",
       "title": "Final bound",
-      "what": "Checklist line: refuter overhead plus candidate count times (evaluation plus setup). Arithmetic on the time of item 8's program, no new program, with the cost of evaluating f kept as a parameter. The first part is merged upstream: runTime_le (#10563), a polynomial bound on the run of the refuter in the library's Word-RAM cost model. The rest (9b: the bounds that involve the search on the terminal state, and the final theorem) needed the program of item 8f, which is now merged (#10715); it is proved on our machines (Lean build green, axiom guards, reviewed by us), not a pull request yet.",
-      "bounds": [],
+      "what": "Checklist line: refuter overhead plus candidate count times (evaluation plus setup). Arithmetic on the time of item 8's program, no new program, with the cost of evaluating f kept as a parameter. Merged upstream in two pull requests: runTime_le (#10563), a polynomial bound on the run of the refuter, and the final bound (#10840): refuterTime_le, and refuter_disagrees_within, which says that under the disperser and size hypotheses the program halts within 43960 (5n)^5 + 2^d (ev.cost + 148 (5n)^2) + 1 instructions with a point where the circuit and the function disagree. All in the library's Word-RAM cost model, for the packed table-based implementation proved equal to the refuter's search. ev.cost, the cost of one evaluator call, is a parameter: no polynomial-time evaluator and no poly(n, 2^d) total is claimed.",
+      "bounds": [
+        {
+          "theorem": "refuterTime_le",
+          "formula": "refuterTime d ev C ≤ 43960 * (n + C.size + 1) ^ 5 + 2 ^ d * (ev.cost + 148 * (n + C.size + 1) ^ 2)",
+          "defs": [
+            "refuterTime d ev C := refuterOverhead C + 2 ^ d * (ev.cost + perCandidate C)"
+          ],
+          "note": "merged 2026-12-03 (PR #10840); ev.cost is the bound of one evaluator call and is a parameter; n is the circuit's input count and C.size its size"
+        },
+        {
+          "theorem": "refuter_disagrees_within",
+          "formula": "t ≤ 43960 * (5 * n) ^ 5 + 2 ^ d * (ev.cost + 148 * (5 * n) ^ 2) + 1",
+          "note": "merged 2026-12-03 (PR #10840); under IsAffineDisperser f d and C.size + 9 * d < 4 * n, the program halts within t instructions with a point where C and f disagree"
+        }
+      ],
       "links": [
         {
           "label": "PR #10563",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10563"
+        },
+        {
+          "label": "PR #10840",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10840"
         }
       ],
       "uses": [
@@ -432,8 +450,8 @@
         "refuterTime_le",
         "refuter_disagrees_within"
       ],
-      "flag": "first part merged (#10563); 9b remains",
-      "bound_note": "Only the first part is listed upstream (runTime_le); the numerals of the rest will be re-run after the rebase onto the merged code and listed when it opens upstream."
+      "flag": "both parts merged (#10563, #10840)",
+      "bound_note": "Bounds as stated in the merged Lean file (RefuterBound.lean). Instructions have unit cost at the admitted word widths, which are linear in the input size; no claim is made for logarithmic word width."
     },
     {
       "id": "pureops",
@@ -1607,17 +1625,17 @@
     "h1": "Milestone 4 proof map",
     "lede": "A refuter takes a circuit that is too small to compute a hard function and finds an input where the circuit gets it wrong. cslib-frontier already has that algorithm for its 4n - 9d circuit lower bound, proved correct in Lean. Milestone 4 turns the proved algorithm into proved machine code: a Word-RAM program with a counted number of instructions.",
     "ours": "The pull requests on this map are ours: Sentria Inc., written with AI agents and disclosed on every one.",
-    "limit": "No running time for the whole refuter is claimed yet. Every instruction bound below is for one step or one routine.",
+    "limit": "The final bound is merged in the library's Word-RAM cost model, with the cost of evaluating f kept as a parameter. No polynomial-time evaluator and no uniform poly(n, 2^d) running time is claimed: those stay open on the issue.",
     "why": "Why it matters: a correctness proof says nothing about speed, so this milestone has Lean check an instruction count as well, in the library's Word-RAM cost model, for a concrete program proved to give the same answer as the proved algorithm."
   },
-  "parts_note": "The parts of item 8 follow our plan, written and reviewed by us before any code. They are proved on our machines and are not pull requests yet. Names and the split can still change when they are opened upstream.",
+  "parts_note": "The parts of item 8 follow our plan, written and reviewed by us before any code. All of them are merged upstream now; each pull request was reviewed there.",
   "goal": {
     "id": "goal",
     "tag": "Goal",
     "title": "Milestone 4: machine-checked Word-RAM running time of the 4n - 9d refuter",
     "sub": "in the library's Word-RAM cost model",
-    "what": "The end state: one Word-RAM program for the whole refuter, proved equal to the refuter's search, with a Lean theorem that bounds its instructions in the library's Word-RAM cost model. The planned shape is refuter overhead plus candidate count times (evaluation plus setup). The cost of evaluating f stays a parameter: the maintainers asked to keep the polynomial-time instantiation open. Not reached yet.",
-    "status_label": "not reached yet",
+    "what": "The end state: one Word-RAM program for the whole refuter, proved equal to the refuter's search, with a Lean theorem that bounds its instructions in the library's Word-RAM cost model, in the shape refuter overhead plus candidate count times (evaluation plus setup). The cost of evaluating f stays a parameter: the maintainers asked to keep the polynomial-time instantiation open. This is merged upstream (item 9, #10563 and #10840). The #4322 issue is still open, and the uniform poly(n, 2^d) running time is not claimed.",
+    "status_label": "bound merged, #4322 open",
     "links": [
       {
         "label": "cslib-frontier #4322",
@@ -1773,36 +1791,31 @@
     ]
   },
   "outlook": {
-    "left": [
-      {
-        "id": "c9",
-        "text": "first part merged (#10563, runTime_le, a polynomial bound on the run of the refuter); 9b, the rest, is proved on our machines, not a pull request yet, small: one pull request (estimate)"
-      }
-    ],
-    "estimate": "Estimate, not a promise: best case late December 2026, most likely early to mid January 2027.",
-    "next_up": "rebase 9b, the rest of item 9, onto the merged item 8 code and open it as a pull request.",
+    "left": [],
+    "estimate": "No date is given for it.",
+    "next_up": "the uniform poly(n, 2^d) refuter bound that #4322 leaves open (one program for every n and d, with the evaluation of f included). Planned, not started. The #4322 issue is still open.",
     "cards": [
       {
         "h": "Happening now",
         "li": [
           "Item 5 (block 2) is merged upstream: all 14 pull requests (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; #9773, swapAuxIn as code; #9935, Case 5a as code; and #10010, the step dispatch, merged 2026-12-01).",
-          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), 8b, the packed step choice (#10286), 8c, the step choice as code (#10452, #10470), 8d, the run of the refuter as code (#10513), 8e, the packed candidates (#10443), and 8f, the final search and the composition, in three pull requests (#10522, one candidate as code; #10619, the candidate family as code; #10715, the refuter as one program), are merged, so item 8 is complete. Item 9: the first part, a polynomial bound on the run of the refuter (#10563), is merged on 2026-12-03. The rest of item 9 (9b) is proved on our machines (Lean build green, axiom guards, reviewed by us) and is being moved onto the merged code. No upstream review yet for it.",
-          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10563, #10619 and #10715 each had an upstream review before they merged; no pull request of ours is open at the moment; the local block of item 9 has had none."
+          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), 8b, the packed step choice (#10286), 8c, the step choice as code (#10452, #10470), 8d, the run of the refuter as code (#10513), 8e, the packed candidates (#10443), and 8f, the final search and the composition, in three pull requests (#10522, one candidate as code; #10619, the candidate family as code; #10715, the refuter as one program), are merged, so item 8 is complete. Item 9 is complete: its first part, a polynomial bound on the run of the refuter (#10563), and its second part, the final bound (#10840: refuterTime_le and refuter_disagrees_within), are merged on 2026-12-03.",
+          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10563, #10619 and #10715 and #10840 each had an upstream review before they merged; no pull request of ours is open at the moment."
         ]
       },
       {
         "h": "Next",
         "li": [
-          "Open 9b, the rest of item 9, rebased onto the merged item 8 code: one small pull request (estimate)."
+          "Nothing from the Milestone 4 checklist is left to open. Next we plan the uniform poly(n, 2^d) refuter bound that #4322 leaves open (planned, not started)."
         ]
       },
       {
         "h": "What it means",
         "li": [
-          "With items 5 and 8 merged, 8 of 9 checklist items are done.",
+          "With items 5, 8 and 9 merged, all 9 checklist items have merged pull requests. The #4322 issue itself is still open, and we do not claim the milestone is closed.",
           "Item 8 makes the whole refuter one checked program: input setup, the step loop and the final search.",
           {
-            "t": "Item 9 is the final theorem: a counted Word-RAM instruction bound for that program, in the library's cost model. The library's refuter file says its poly(n, 2^d) running time \"is not formalized\" there; item 9 would make it a checked statement about a concrete program, with the cost of evaluating f kept as a parameter.",
+            "t": "Item 9 is the final theorem: a counted Word-RAM instruction bound for that program, in the library's cost model, with the cost of evaluating f kept as a parameter. The library's refuter file said its poly(n, 2^d) running time \"is not formalized\" there; the program and the bound are now a checked statement, but with that evaluator cost a parameter the uniform poly(n, 2^d) result is not claimed.",
             "link": {
               "label": "Refuter.lean",
               "url": "https://github.com/cslib-community/cslib-frontier/blob/main/CslibFrontier/Computability/Circuit/Boolean/AffineDisperser4n/Refuter.lean"
@@ -1811,22 +1824,11 @@
         ]
       },
       {
-        "h": "Scenarios",
-        "note": "estimates, not promises",
+        "h": "Outlook",
+        "note": "no promises",
         "li": [
-          {
-            "k": "Best case",
-            "t": "items 5 and 8 merged (2026-12-01 and 2026-12-03); 9b lands by about December 20 to 24."
-          },
-          {
-            "k": "Most likely",
-            "t": "early to mid January 2027."
-          },
-          {
-            "k": "Worst case",
-            "t": "late January or later, if 9b needs rework when rebased onto the merged item 8 code, if holiday review slows merges, or if the library's toolchain moves again."
-          },
-          "The work could also stall if a step proves much harder than planned. The merged parts would still stand."
+          "Milestone 4 checklist items 5, 8 and 9 merged (2026-12-01 and 2026-12-03). What remains open is the uniform poly(n, 2^d) bound and the polynomial-time evaluator, which the maintainers asked to keep open; no date.",
+          "The work could stall if a step proves much harder than planned. The merged parts would still stand."
         ]
       }
     ],
@@ -1841,8 +1843,8 @@
     "lede": "Our plan, in order. Nothing here is claimed or assigned to us unless it says so, and there are no dates.",
     "li": [
       {
-        "k": "Finish Milestone 4",
-        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 is merged upstream (nine pull requests: #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10619, #10715); item 9 has its first pull request merged (#10563); 9b, the rest, is proved on our machines and not yet upstream."
+        "k": "Milestone 4 checklist",
+        "t": "all nine checklist items now have merged pull requests: item 5 (all 14 stack pull requests), item 8 (nine pull requests: #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10619, #10715) and item 9 (#10563 and #10840). The #4322 issue is still open."
       },
       {
         "k": "Next",
