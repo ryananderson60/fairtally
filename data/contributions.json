@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T00:38:02Z",
+  "generated_at": "2026-12-03T06:17:52Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 36,
+    "merged": 37,
     "open": 0,
     "closed": 2
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 35,
+        "MERGED": 36,
         "OPEN": 0,
         "CLOSED": 1
       },
@@ -558,6 +558,21 @@
           "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
           "summary": "A polynomial bound on the run of the refuter in the library's Word-RAM cost model: runTime_le, runTime C <= 42901 (n + C.size + 1) ^ 5, for the packed table-based implementation, with findAffineRepTime_le as a supporting lemma. First pull request of Milestone 4 item 9. It adds no program and no definition, only inequalities between existing explicit expressions. No running time is claimed for the whole refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10619,
+          "title": "feat(WordRAM/Refuter4n): the candidate family as code (familyCode, exec_familyCode)",
+          "state": "MERGED",
+          "created": "2026-12-03T03:03:46Z",
+          "merged": "2026-12-03T06:08:54Z",
+          "closed": "2026-12-03T06:08:54Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10619",
+          "additions": 1551,
+          "deletions": 13,
+          "merged_by": "SamuelSchlesinger",
+          "author": "ryananderson60",
+          "summary": "The candidate family of the refuter's final search as Word-RAM code (familyCode): from the memory image of a packed terminal state it computes the packed family words once, with an execution theorem and an instruction bound (exec_familyCode, familyTime) in the library's Word-RAM cost model. Milestone 4 item 8, part 8f, second pull request. No running time is claimed for the refuter.",
           "needs_summary": false
         }
       ]
