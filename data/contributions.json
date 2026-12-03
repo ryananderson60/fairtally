@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-03T06:17:52Z",
+  "generated_at": "2026-12-03T22:07:55Z",
   "generator": "tools/build_data.py (gh CLI, read-only)",
   "author": "ryananderson60",
   "operator": "Sentria Inc.",
   "totals": {
-    "merged": 37,
+    "merged": 38,
     "open": 0,
     "closed": 2
   },
@@ -15,7 +15,7 @@
       "kind": "Lean 4 library of complexity theory and circuit lower bounds",
       "url": "https://github.com/cslib-community/cslib-frontier",
       "counts": {
-        "MERGED": 36,
+        "MERGED": 37,
         "OPEN": 0,
         "CLOSED": 1
       },
@@ -573,6 +573,21 @@
           "merged_by": "SamuelSchlesinger",
           "author": "ryananderson60",
           "summary": "The candidate family of the refuter's final search as Word-RAM code (familyCode): from the memory image of a packed terminal state it computes the packed family words once, with an execution theorem and an instruction bound (exec_familyCode, familyTime) in the library's Word-RAM cost model. Milestone 4 item 8, part 8f, second pull request. No running time is claimed for the refuter.",
+          "needs_summary": false
+        },
+        {
+          "number": 10715,
+          "title": "feat(WordRAM/Refuter4n): the refuter as one program (exec_refuterCode, computesInTime_refuter)",
+          "state": "MERGED",
+          "created": "2026-12-03T06:47:34Z",
+          "merged": "2026-12-03T21:49:52Z",
+          "closed": "2026-12-03T21:49:52Z",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10715",
+          "additions": 907,
+          "deletions": 202,
+          "merged_by": "edemaine",
+          "author": "ryananderson60",
+          "summary": "The whole refuter as one fixed Word-RAM program (refuterCode): the run, the candidate family, then the search with one evaluator call per candidate, with an execution theorem and an instruction bound (exec_refuterCode, computesInTime_refuter, refuterTime) in the library's Word-RAM cost model, and a result word whose bit 0 is the success flag and whose higher bits are the packed point. The cost of the evaluator is a parameter; no polynomial-time evaluator is claimed. Milestone 4 item 8, part 8f, third and last pull request, completing item 8.",
           "needs_summary": false
         }
       ]

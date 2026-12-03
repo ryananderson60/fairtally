@@ -13,7 +13,7 @@
     "branch": "m4-final",
     "head": "046aa363",
     "note": "Item 5 is merged upstream: all 14 stack pull requests, the last on 2026-12-01. The names and bounds of its blocks on this map are those of the merged Lean statements.",
-    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged code before its pull request (8a, 8b, 8c, 8d, 8e and the first part of 8f done, and the first part of item 9). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
+    "rebase": "Items 8 and 9 were built there on the earlier block 2 code, with a green targeted build; each part is rebased onto the merged code before its pull request (8a to 8f done, and the first part of item 9). Builds are targeted: the library's root module and lint are left to hosted CI when the pull requests open."
   },
   "symbols": [
     [
@@ -350,9 +350,9 @@
       "level": "item",
       "num": 8,
       "tier": "open",
-      "status": "review",
+      "status": "merged",
       "title": "Iterator and evaluator composition",
-      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f. 8a (the pure search specification, #10258), 8b (the packed step choice, pure, #10286), 8c (the step choice as code, #10452 and #10470), 8d (the run of the refuter as code, #10513) and 8e (the packed candidates, pure, #10443) are merged upstream; the first two parts of 8f (one candidate of the final search as code, #10522, and the candidate family as code, #10619) are merged too, and the rest of 8f is proved on our machines (Lean build green, axiom guards, reviewed by us) and is being moved onto the merged code. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
+      "what": "Checklist line: packed BitString n output plus a separate success flag, with success guaranteed under the refuter hypotheses. Planned in six parts, 8a to 8f, all merged. 8a (the pure search specification, #10258), 8b (the packed step choice, pure, #10286), 8c (the step choice as code, #10452 and #10470), 8d (the run of the refuter as code, #10513) and 8e (the packed candidates, pure, #10443) are merged upstream; 8f is merged too in three pull requests (one candidate of the final search as code, #10522; the candidate family as code, #10619; and the refuter as one program, #10715), so the whole refuter is one checked program upstream. It was larger than the checklist line suggests: choosing the step had no code, so the plan added it (8b, 8c).",
       "bounds": [],
       "links": [
         {
@@ -386,6 +386,10 @@
         {
           "label": "PR #10619",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10619"
+        },
+        {
+          "label": "PR #10715",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10715"
         }
       ],
       "uses": [
@@ -400,8 +404,8 @@
         "p8e",
         "p8f"
       ],
-      "flag": "6 parts: 8a to 8e merged; 8f first two parts merged, rest local",
-      "bound_note": "None listed yet: the instruction bound of the whole program is proved locally and listed when it opens upstream."
+      "flag": "6 parts: 8a to 8f merged",
+      "bound_note": "None listed here: the instruction bound of the whole program is part of item 9, whose first part is merged (runTime_le, #10563)."
     },
     {
       "id": "c9",
@@ -410,7 +414,7 @@
       "tier": "open",
       "status": "review",
       "title": "Final bound",
-      "what": "Checklist line: refuter overhead plus candidate count times (evaluation plus setup). Arithmetic on the time of item 8's program, no new program, with the cost of evaluating f kept as a parameter. The first part is merged upstream: runTime_le (#10563), a polynomial bound on the run of the refuter in the library's Word-RAM cost model. The rest (the bounds that involve the search on the terminal state, and the final theorem) needs the program of item 8f and follows it; it is proved on our machines (Lean build green, axiom guards, reviewed by us), not a pull request yet.",
+      "what": "Checklist line: refuter overhead plus candidate count times (evaluation plus setup). Arithmetic on the time of item 8's program, no new program, with the cost of evaluating f kept as a parameter. The first part is merged upstream: runTime_le (#10563), a polynomial bound on the run of the refuter in the library's Word-RAM cost model. The rest (9b: the bounds that involve the search on the terminal state, and the final theorem) needed the program of item 8f, which is now merged (#10715); it is proved on our machines (Lean build green, axiom guards, reviewed by us), not a pull request yet.",
       "bounds": [],
       "links": [
         {
@@ -428,7 +432,7 @@
         "refuterTime_le",
         "refuter_disagrees_within"
       ],
-      "flag": "first part merged (#10563); rest follows 8f",
+      "flag": "first part merged (#10563); 9b remains",
       "bound_note": "Only the first part is listed upstream (runTime_le); the numerals of the rest will be re-run after the rebase onto the merged code and listed when it opens upstream."
     },
     {
@@ -1563,9 +1567,9 @@
       "level": "part",
       "parent": "c8",
       "label": "8f",
-      "status": "review",
+      "status": "merged",
       "title": "Search code, composition and runner",
-      "what": "Word-RAM code for the final search: a circuit evaluator, the candidate family, the point, and a loop over all 2^d candidates that calls the evaluator of item 7. Composed with the run of 8d into one program. Output: one result word, bit 0 the success flag and bits 1 to n the packed point. The item 8 statements are here. Its first two pull requests (one candidate of the final search as code, #10522, and the candidate family as code, #10619) are merged; the rest is proved on our machines and is being moved onto the merged code.",
+      "what": "Word-RAM code for the final search: a circuit evaluator, the candidate family, the point, and a loop over all 2^d candidates that calls the evaluator of item 7. Composed with the run of 8d into one program. Output: one result word, bit 0 the success flag and bits 1 to n the packed point. The item 8 statements are here. Merged in three pull requests: one candidate of the final search as code (#10522), the candidate family as code (#10619) and the refuter as one program (#10715).",
       "lean": [
         "searchCode",
         "exec_searchCode",
@@ -1584,6 +1588,10 @@
         {
           "label": "PR #10619",
           "url": "https://github.com/cslib-community/cslib-frontier/pull/10619"
+        },
+        {
+          "label": "PR #10715",
+          "url": "https://github.com/cslib-community/cslib-frontier/pull/10715"
         }
       ],
       "uses": [
@@ -1767,36 +1775,31 @@
   "outlook": {
     "left": [
       {
-        "id": "c8",
-        "text": "8a, 8b, 8c, 8d and 8e merged upstream (#10258, #10286, #10452, #10470, #10513, #10443); the first two parts of 8f merged (#10522, one candidate of the final search as code; #10619, the candidate family as code), the rest of it proved on our machines, about 1 more pull request (estimate)"
-      },
-      {
         "id": "c9",
-        "text": "first part merged (#10563, runTime_le, a polynomial bound on the run of the refuter); the rest is proved on our machines, not a pull request yet, small: one pull request (estimate), after item 8"
+        "text": "first part merged (#10563, runTime_le, a polynomial bound on the run of the refuter); 9b, the rest, is proved on our machines, not a pull request yet, small: one pull request (estimate)"
       }
     ],
     "estimate": "Estimate, not a promise: best case late December 2026, most likely early to mid January 2027.",
-    "next_up": "rebase items 8 and 9 onto the merged item 5 code and open them as pull requests, one or two at a time.",
+    "next_up": "rebase 9b, the rest of item 9, onto the merged item 8 code and open it as a pull request.",
     "cards": [
       {
         "h": "Happening now",
         "li": [
           "Item 5 (block 2) is merged upstream: all 14 pull requests (#9166, the callable elimination; #9167, the packed primitive operations; #9247, the packed deletion steps and affine representation; #9278, the packed step proved equal to applyStep; #9310, substitution passes and the memory image; #9423, the state operations as Word-RAM routines on the memory image; #9435, range scans, row literal and pair search; #9549, children search and affine representation as code; #9618, deletion steps, move and unit deletion as code; #9647, pair creation, Cases 2 and 4 as code; #9677, Case 3 as code; #9773, swapAuxIn as code; #9935, Case 5a as code; and #10010, the step dispatch, merged 2026-12-01).",
-          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), 8b, the packed step choice (#10286), 8c, the step choice as code (#10452, #10470), 8d, the run of the refuter as code (#10513), 8e, the packed candidates (#10443), and the first two parts of 8f, one candidate of the final search as code (#10522) and the candidate family as code (#10619), are merged. Item 9: the first part, a polynomial bound on the run of the refuter (#10563), is merged on 2026-12-03. The rest of 8f and the rest of item 9 are proved on our machines (Lean build green, axiom guards, reviewed by us) and are being moved onto the merged code. No upstream review yet for those.",
-          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10563 and #10619 each had an upstream review before they merged; no pull request of ours is open at the moment; the local blocks of items 8 and 9 have had none."
+          "Item 8: 8a, the refuter's search as an option with its proofs (#10258), 8b, the packed step choice (#10286), 8c, the step choice as code (#10452, #10470), 8d, the run of the refuter as code (#10513), 8e, the packed candidates (#10443), and 8f, the final search and the composition, in three pull requests (#10522, one candidate as code; #10619, the candidate family as code; #10715, the refuter as one program), are merged, so item 8 is complete. Item 9: the first part, a polynomial bound on the run of the refuter (#10563), is merged on 2026-12-03. The rest of item 9 (9b) is proved on our machines (Lean build green, axiom guards, reviewed by us) and is being moved onto the merged code. No upstream review yet for it.",
+          "#9166, #9167, #9247, #9278, #9310, #9423, #9435, #9549, #9618, #9647, #9677, #9773, #9935, #10010, #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10563, #10619 and #10715 each had an upstream review before they merged; no pull request of ours is open at the moment; the local block of item 9 has had none."
         ]
       },
       {
         "h": "Next",
         "li": [
-          "Open the rest of item 8 (the remainder of 8f, about 1 pull request, estimate).",
-          "Then the rest of item 9, one small pull request."
+          "Open 9b, the rest of item 9, rebased onto the merged item 8 code: one small pull request (estimate)."
         ]
       },
       {
         "h": "What it means",
         "li": [
-          "With item 5 merged, 7 of 9 checklist items are done.",
+          "With items 5 and 8 merged, 8 of 9 checklist items are done.",
           "Item 8 makes the whole refuter one checked program: input setup, the step loop and the final search.",
           {
             "t": "Item 9 is the final theorem: a counted Word-RAM instruction bound for that program, in the library's cost model. The library's refuter file says its poly(n, 2^d) running time \"is not formalized\" there; item 9 would make it a checked statement about a concrete program, with the cost of evaluating f kept as a parameter.",
@@ -1813,7 +1816,7 @@
         "li": [
           {
             "k": "Best case",
-            "t": "item 5 merged on 2026-12-01; items 8 and 9 land by about December 20 to 24."
+            "t": "items 5 and 8 merged (2026-12-01 and 2026-12-03); 9b lands by about December 20 to 24."
           },
           {
             "k": "Most likely",
@@ -1821,7 +1824,7 @@
           },
           {
             "k": "Worst case",
-            "t": "late January or later, if items 8 and 9 need rework when rebased onto the merged item 5 stack, if holiday review slows merges, or if the library's toolchain moves again."
+            "t": "late January or later, if 9b needs rework when rebased onto the merged item 8 code, if holiday review slows merges, or if the library's toolchain moves again."
           },
           "The work could also stall if a step proves much harder than planned. The merged parts would still stand."
         ]
@@ -1839,7 +1842,7 @@
     "li": [
       {
         "k": "Finish Milestone 4",
-        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 has eight pull requests merged (#10258, #10286, #10452, #10443, #10470, #10513, #10522, #10619); item 9 has its first pull request merged (#10563); the rest of item 8 and item 9 are proved on our machines and not yet upstream."
+        "t": "item 5 is merged upstream (all 14 stack pull requests); item 8 is merged upstream (nine pull requests: #10258, #10286, #10452, #10443, #10470, #10513, #10522, #10619, #10715); item 9 has its first pull request merged (#10563); 9b, the rest, is proved on our machines and not yet upstream."
       },
       {
         "k": "Next",
