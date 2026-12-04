@@ -1,0 +1,19 @@
+{
+ "agree": true,
+ "check_output_identical": true,
+ "checked_at": "2026-11-28T17:11:47Z",
+ "differences": [],
+ "machines": [
+  "linux-16c-23g-92c27003",
+  "linux-28c-11g-155e20f3"
+ ],
+ "matches_expected": true,
+ "results": [
+  "linux-16c-23g-92c27003-20261128T170240Z.json",
+  "linux-28c-11g-155e20f3-20261128T171128Z.json"
+ ],
+ "schema": "verify-grid-agreement/0",
+ "task_id": "cslib-frontier-pr8970",
+ "task_sha256": "b285497a08530aed1d4009309a8e15297a0d84be7afd548259950f363477602f",
+ "verdict": "pass"
+}

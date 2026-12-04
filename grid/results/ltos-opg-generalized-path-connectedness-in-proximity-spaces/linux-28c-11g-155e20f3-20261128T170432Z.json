@@ -1,0 +1,115 @@
+{
+ "axioms": {
+  "OMA.disproof": [
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "check_output_sha256": "5a1b1367e75c513c7a6915de6b04b35032e893321761001e7d0f54bb1e1ef05b",
+ "duration_s": 96.9,
+ "exit_code": 0,
+ "expected_verdict": "pass",
+ "inputs_verified": {
+  "files": [
+   {
+    "git_blob_sha1": "4307c12bea8ba660f46e9177289265c48c689350",
+    "path": "VerifyGridProof.lean",
+    "role": "proof",
+    "sha256": "ac8cb5866b991ca228f0dda904839f4d981c8f8a181539e2b0cd947931fa6dde"
+   },
+   {
+    "git_blob_sha1": "67e5be8b532e4bc25bb41740fbc4416286f2d55e",
+    "path": "OMAStatements/S_opg_generalized_path_connectedness_in_proximity_spaces.lean",
+    "role": "statement",
+    "sha256": "ae65abe554be631c3a141bbf405ca2b94c9753238a9490ef2d9768eb5218c3b1"
+   }
+  ],
+  "workspace_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ },
+ "log_sha256": "2a54473fd1ff796586eb6daaa4c09e15034f2346b1204cbd3a796e3d5b2d89d6",
+ "log_tail": " -c protocol.file.allow=never -c advice.detachedHead=false init -q . =====\n\n===== git-init: exit 0 =====\n\n===== git-fetch: git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53 =====\n\n===== git-fetch: exit 0 =====\n\n===== git-checkout: git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false checkout -q --detach FETCH_HEAD =====\n\n===== git-checkout: exit 0 =====\n\n===== lean-version: lake env lean --version =====\ninfo: mathlib: cloning https://github.com/leanprover-community/mathlib4\ninfo: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'\ninfo: plausible: cloning https://github.com/leanprover-community/plausible\ninfo: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'\ninfo: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient\ninfo: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'\ninfo: importGraph: cloning https://github.com/leanprover-community/import-graph\ninfo: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'\ninfo: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4\ninfo: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'\ninfo: aesop: cloning https://github.com/leanprover-community/aesop\ninfo: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'\ninfo: Qq: cloning https://github.com/leanprover-community/quote4\ninfo: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'\ninfo: batteries: cloning https://github.com/leanprover-community/batteries\ninfo: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'\ninfo: Cli: cloning https://github.com/leanprover/lean4-cli\ninfo: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n\n===== lean-version: exit 0 =====\n\n===== cache-get: lake exe cache get =====\n✔ [2/6] Built Cache.Cli (249ms)\n✔ [4/27] Built Cache.Lean (289ms)\n✔ [7/27] Built Cache.Cli:c.o (177ms)\n✔ [8/27] Built Cache.Lean:c.o (190ms)\n✔ [9/27] Built Cache.Infra (295ms)\n✔ [10/27] Built Cache.Infra:c.o (178ms)\n✔ [11/27] Built Batteries.Tactic.OpenPrivate (757ms)\n✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.1s)\n✔ [13/27] Built Cache.IO (1.1s)\n✔ [14/27] Built Cache.Hashing (595ms)\n✔ [15/27] Built Cache.Hashing:c.o (372ms)\n✔ [16/27] Built Cache.IO:c.o (1.4s)\n✔ [17/27] Built Cache.Requests (1.6s)\n✔ [18/27] Built Cache.Marker (416ms)\n✔ [19/27] Built Cache.Marker:c.o (91ms)\n✔ [20/27] Built Cache.Query (507ms)\n✔ [21/27] Built Cache.Query:c.o (249ms)\n✔ [22/27] Built Cache.Warning (491ms)\n✔ [23/27] Built Cache.Warning:c.o (214ms)\n✔ [24/27] Built Cache.Main (935ms)\n✔ [25/27] Built Cache.Requests:c.o (2.5s)\n✔ [26/27] Built Cache.Main:c.o (820ms)\n✔ [27/27] Built cache:exe (786ms)\nCurrent branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nDecompressing 8689 already-cached file(s) (1 already decompressed)\nNo files to download\nDecompressed 8689 already-cached file(s)\nCompleted successfully in 19834 ms!\n\n===== cache-get: exit 0 =====\n\n===== build: lake build OMAStatements.S_opg_generalized_path_connectedness_in_proximity_spaces =====\n⚠ [8706/8706] Built OMAStatements.S_opg_generalized_path_connectedness_in_proximity_spaces (9.4s)\nwarning: OMAStatements/S_opg_generalized_path_connectedness_in_proximity_spaces.lean:49:8: declaration uses `sorry`\nBuild completed successfully (8706 jobs).\n\n===== build: exit 0 =====\n\n===== proof: lake env lean -o .lake/build/lib/lean/VerifyGridProof.olean VerifyGridProof.lean =====\n\n===== proof: exit 0 =====\n\n===== check: lake env lean VerifyGridCheck.lean =====\n'OMA.disproof' depends on axioms: [propext, Quot.sound]\n\n===== check: exit 0 =====\n",
+ "machine": {
+  "arch": "x86_64",
+  "cpu_count": 28,
+  "id": "linux-28c-11g-155e20f3",
+  "os": "Linux",
+  "os_release": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_gb": 11,
+  "wsl": true
+ },
+ "matches_expected": true,
+ "reasons": [],
+ "runner_version": "0.0.2",
+ "scan": {
+  "files_scanned": 2,
+  "hits": []
+ },
+ "schema": "verify-grid-result/0",
+ "started_at": "2026-11-28T17:02:53Z",
+ "steps": [
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false init -q .",
+   "duration_s": 0.0,
+   "exit_code": 0,
+   "name": "git-init",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+   "duration_s": 1.5,
+   "exit_code": 0,
+   "name": "git-fetch",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
+   "duration_s": 0.2,
+   "exit_code": 0,
+   "name": "git-checkout",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean --version",
+   "duration_s": 40.3,
+   "exit_code": 0,
+   "name": "lean-version",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake exe cache get",
+   "duration_s": 31.0,
+   "exit_code": 0,
+   "name": "cache-get",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake build OMAStatements.S_opg_generalized_path_connectedness_in_proximity_spaces",
+   "duration_s": 14.8,
+   "exit_code": 0,
+   "name": "build",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean -o .lake/build/lib/lean/VerifyGridProof.olean VerifyGridProof.lean",
+   "duration_s": 4.6,
+   "exit_code": 0,
+   "name": "proof",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean VerifyGridCheck.lean",
+   "duration_s": 4.0,
+   "exit_code": 0,
+   "name": "check",
+   "timed_out": false
+  }
+ ],
+ "task_id": "ltos-opg-generalized-path-connectedness-in-proximity-spaces",
+ "task_sha256": "a1d96d9f9fa414aab067c55082611fcc3667e1ba77a9dd01d6c26eb469ca312d",
+ "task_type": "claimed_solve_recheck",
+ "toolchain": {
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pinned": "leanprover/lean4:v4.33.1"
+ },
+ "verdict": "pass"
+}

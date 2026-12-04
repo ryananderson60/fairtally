@@ -1,0 +1,116 @@
+{
+ "axioms": {
+  "OMA.solution": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "check_output_sha256": "af941ee69dd7233461eab6de70b06fc5648471f014dc4ce4b1eb6f65ae9a5d5c",
+ "duration_s": 125.6,
+ "exit_code": 0,
+ "expected_verdict": "pass",
+ "inputs_verified": {
+  "files": [
+   {
+    "git_blob_sha1": "0d77e374f052cd9ef4d0e3c92033c43bd57439b9",
+    "path": "VerifyGridProof.lean",
+    "role": "proof",
+    "sha256": "17c4ce6593346ffa73b5f4524927b66c0cdc16bf30283b17b5c23d8bf526e9dc"
+   },
+   {
+    "git_blob_sha1": "16effe535571c596df26f586b8c5efeb95f4ffa8",
+    "path": "OMAStatements/S_opg_forcing_a_2_regular_minor.lean",
+    "role": "statement",
+    "sha256": "a391d551f94f91e4a830e6af9269afcc7bd995a6ad8142456fdb14adfea50207"
+   }
+  ],
+  "workspace_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ },
+ "log_sha256": "acfe3f4dd6bc7f892d8add8b629e70fc2249cee5d5148040bfd4463de972039f",
+ "log_tail": "variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:540:0: warning: automatically included section variable(s) unused in theorem `Wave10G.flip_flip`:\n  [Fintype V]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:552:0: warning: automatically included section variable(s) unused in theorem `Wave10G.adjust_flip`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:554:51: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\nVerifyGridProof.lean:563:0: warning: automatically included section variable(s) unused in theorem `Wave10G.integral_flip`:\n  [Fintype V]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:569:8: warning: automatically included section variable(s) unused in theorem `Wave10G.mem_ones`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:578:0: warning: automatically included section variable(s) unused in theorem `Wave10G.mass_flip`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:581:0: warning: automatically included section variable(s) unused in theorem `Wave10G.mass_box`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:789:0: warning: automatically included section variable(s) unused in theorem `Wave10G.pix_sub`:\n  [Fintype V]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:792:0: warning: automatically included section variable(s) unused in theorem `Wave10G.pix_dis`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nVerifyGridProof.lean:807:0: warning: automatically included section variable(s) unused in theorem `Wave10G.splitSwap`:\n  [Fintype V]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n\n===== proof: exit 0 =====\n\n===== check: lake env lean VerifyGridCheck.lean =====\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n===== check: exit 0 =====\n",
+ "machine": {
+  "arch": "x86_64",
+  "cpu_count": 16,
+  "id": "linux-16c-23g-92c27003",
+  "os": "Linux",
+  "os_release": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_gb": 23,
+  "wsl": true
+ },
+ "matches_expected": true,
+ "reasons": [],
+ "runner_version": "0.0.2",
+ "scan": {
+  "files_scanned": 2,
+  "hits": []
+ },
+ "schema": "verify-grid-result/0",
+ "started_at": "2026-11-28T18:16:39Z",
+ "steps": [
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false init -q .",
+   "duration_s": 0.0,
+   "exit_code": 0,
+   "name": "git-init",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+   "duration_s": 1.5,
+   "exit_code": 0,
+   "name": "git-fetch",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
+   "duration_s": 0.4,
+   "exit_code": 0,
+   "name": "git-checkout",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean --version",
+   "duration_s": 51.7,
+   "exit_code": 0,
+   "name": "lean-version",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake exe cache get",
+   "duration_s": 40.9,
+   "exit_code": 0,
+   "name": "cache-get",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake build OMAStatements.S_opg_forcing_a_2_regular_minor",
+   "duration_s": 11.9,
+   "exit_code": 0,
+   "name": "build",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean -o .lake/build/lib/lean/VerifyGridProof.olean VerifyGridProof.lean",
+   "duration_s": 14.3,
+   "exit_code": 0,
+   "name": "proof",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean VerifyGridCheck.lean",
+   "duration_s": 4.2,
+   "exit_code": 0,
+   "name": "check",
+   "timed_out": false
+  }
+ ],
+ "task_id": "ltos-opg-forcing-a-2-regular-minor",
+ "task_sha256": "fafdbff4230b3b6460232b46b1a3c1f788b33e90c951903cdb390144368bac75",
+ "task_type": "claimed_solve_recheck",
+ "toolchain": {
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pinned": "leanprover/lean4:v4.33.1"
+ },
+ "verdict": "pass"
+}

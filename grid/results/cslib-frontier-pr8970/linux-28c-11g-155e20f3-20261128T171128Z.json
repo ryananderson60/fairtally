@@ -1,0 +1,101 @@
+{
+ "axioms": {
+  "Cslib.Circuits.Boolean.SemiCircuit.out_eval_ofCircuitBinary": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "Cslib.Circuits.Boolean.SemiCircuit.wellFormed_ofCircuitBinary": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "check_output_sha256": "a621510361f34239cc57e68ee9a89ec1068ce6822b1730cb851bc294a7c06a83",
+ "duration_s": 106.2,
+ "exit_code": 0,
+ "expected_verdict": "pass",
+ "inputs_verified": {
+  "files": [],
+  "workspace_commit": "6ee0ad4284fbcc7cfcd17fb0269b05b2de1ce8cd"
+ },
+ "log_sha256": "293fd715267c1c07d713efdfd133e953dbbab0c7eb0c1271286d37a80de4cc1d",
+ "log_tail": "2] Built Cache.Infra:c.o (134ms)\n✔ [19/62] Built Cache.Location (283ms)\n✔ [21/62] Built Cache.Location:c.o (192ms)\n✔ [22/62] Built Batteries.Tactic.OpenPrivate:c.o (1.0s)\n✔ [23/62] Built Cache.IO (1.1s)\n✔ [25/62] Built Cache.Hashing (398ms)\n✔ [27/62] Built Cache.Hashing:c.o (477ms)\n✔ [28/62] Built Cache.IO:c.o (1.4s)\n✔ [29/62] Built Cache.Requests (1.4s)\n✔ [31/62] Built Cache.Marker (228ms)\n✔ [33/62] Built Cache.Marker:c.o (114ms)\n✔ [34/62] Built Cache.Upload.Curl (246ms)\n✔ [36/62] Built Cache.Upload.Rclone (288ms)\n✔ [38/62] Built Cache.Query (322ms)\n✔ [40/62] Built Cache.Upload.Curl:c.o (163ms)\n✔ [41/62] Built Cache.Upload.Azure (245ms)\n✔ [43/62] Built Cache.Upload.Rclone:c.o (209ms)\n✔ [44/62] Built Cache.Upload.S3 (332ms)\n✔ [46/62] Built Cache.Upload.Azure:c.o (98ms)\n✔ [47/62] Built Cache.Query:c.o (226ms)\n✔ [48/62] Built Cache.Warning (327ms)\n✔ [50/62] Built Cache.Upload.Defs (249ms)\n✔ [52/62] Built Cache.Upload.S3:c.o (244ms)\n✔ [53/62] Built Cache.Warning:c.o (253ms)\n✔ [54/62] Built Cache.Upload.Defs:c.o (128ms)\n✔ [55/62] Built Cache.Upload (210ms)\n✔ [57/62] Built Cache.Upload:c.o (88ms)\n✔ [58/62] Built Cache.Main (679ms)\n✔ [60/62] Built Cache.Requests:c.o (2.4s)\n✔ [61/62] Built Cache.Main:c.o (792ms)\n✔ [62/62] Built cache:exe (697ms)\nCurrent branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nDecompressing 8924 already-cached file(s) (187 already decompressed)\nNo files to download\nDecompressed 8924 already-cached file(s)\nCompleted successfully in 21083 ms!\n\n===== cache-get: exit 0 =====\n\n===== build: lake build CslibFrontier.Computability.Circuit.Boolean.SemiCircuit.OfCircuit =====\n✔ [1136/1574] Built Cslib.Foundations.Lint.Basic (377ms)\n✔ [2047/2102] Built Cslib.Tactic.GrindAttrs (393ms)\n✔ [2049/2102] Built Cslib.Tactic.Membership (1.3s)\n✔ [2051/2102] Built Cslib.Init (507ms)\n✔ [2053/2102] Built CslibFrontier.Init (600ms)\n✔ [2055/2102] Built Cslib.Foundations.Data.BitString (609ms)\n✔ [2057/2102] Built Cslib.Computability.Circuit.Signature (632ms)\n✔ [2059/2102] Built Cslib.Computability.Circuit.Wire (876ms)\n✔ [2061/2102] Built Cslib.Computability.Circuit.Homomorphism (681ms)\n✔ [2063/2102] Built CslibFrontier.Foundations.Data.Finset.SymmDiff (921ms)\n✔ [2065/2102] Built CslibFrontier.Foundations.Data.BitString.Basic (989ms)\n✔ [2067/2102] Built CslibFrontier.Computability.Circuit.Boolean.SemiCircuit.Gate (1.2s)\n✔ [2069/2102] Built CslibFrontier.Foundations.Data.BitString.Affine (883ms)\n✔ [2071/2102] Built Cslib.Computability.Circuit.Program (1.1s)\n✔ [2073/2102] Built CslibFrontier.Computability.Circuit.Boolean.SemiCircuit.Equation (892ms)\n✔ [2075/2102] Built CslibFrontier.Computability.Circuit.Program (663ms)\n✔ [2077/2102] Built Cslib.Computability.Circuit.Basic (784ms)\n✔ [2079/2102] Built CslibFrontier.Computability.Circuit.Boolean.SemiCircuit (1.1s)\n✔ [2081/2102] Built Cslib.Computability.Circuit.Composition (828ms)\n✔ [2083/2102] Built Cslib.Computability.Circuit.Depth (818ms)\n✔ [2085/2102] Built Cslib.Computability.Circuit.Synthesis (1.1s)\n✔ [2087/2102] Built CslibFrontier.Computability.Circuit.Depth (847ms)\n✔ [2089/2102] Built Cslib.Computability.Circuit.Complexity (920ms)\n✔ [2091/2102] Built CslibFrontier.Computability.Circuit.CompositionDepth (663ms)\n✔ [2093/2102] Built Cslib.Computability.Circuit.Simulation (847ms)\n✔ [2095/2102] Built CslibFrontier.Computability.Circuit.Pi (744ms)\n✔ [2097/2102] Built CslibFrontier.Computability.Circuit.Simulation (701ms)\n✔ [2099/2102] Built Cslib.Computability.Circuit.Full (867ms)\n✔ [2101/2102] Built CslibFrontier.Computability.Circuit.Boolean.SemiCircuit.OfCircuit (1.0s)\nBuild completed successfully (2102 jobs).\n\n===== build: exit 0 =====\n\n===== check: lake env lean VerifyGridCheck.lean =====\n'Cslib.Circuits.Boolean.SemiCircuit.wellFormed_ofCircuitBinary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Cslib.Circuits.Boolean.SemiCircuit.out_eval_ofCircuitBinary' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n===== check: exit 0 =====\n",
+ "machine": {
+  "arch": "x86_64",
+  "cpu_count": 28,
+  "id": "linux-28c-11g-155e20f3",
+  "os": "Linux",
+  "os_release": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_gb": 11,
+  "wsl": true
+ },
+ "matches_expected": true,
+ "reasons": [],
+ "runner_version": "0.0.2",
+ "scan": {
+  "files_scanned": 1,
+  "hits": []
+ },
+ "schema": "verify-grid-result/0",
+ "started_at": "2026-11-28T17:09:40Z",
+ "steps": [
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false init -q .",
+   "duration_s": 0.0,
+   "exit_code": 0,
+   "name": "git-init",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false fetch -q --depth 1 https://github.com/cslib-community/cslib-frontier 6ee0ad4284fbcc7cfcd17fb0269b05b2de1ce8cd",
+   "duration_s": 13.6,
+   "exit_code": 0,
+   "name": "git-fetch",
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
+   "duration_s": 1.3,
+   "exit_code": 0,
+   "name": "git-checkout",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean --version",
+   "duration_s": 43.6,
+   "exit_code": 0,
+   "name": "lean-version",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake exe cache get",
+   "duration_s": 34.3,
+   "exit_code": 0,
+   "name": "cache-get",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake build CslibFrontier.Computability.Circuit.Boolean.SemiCircuit.OfCircuit",
+   "duration_s": 11.1,
+   "exit_code": 0,
+   "name": "build",
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean VerifyGridCheck.lean",
+   "duration_s": 2.3,
+   "exit_code": 0,
+   "name": "check",
+   "timed_out": false
+  }
+ ],
+ "task_id": "cslib-frontier-pr8970",
+ "task_sha256": "b285497a08530aed1d4009309a8e15297a0d84be7afd548259950f363477602f",
+ "task_type": "build_replay",
+ "toolchain": {
+  "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+  "pinned": "leanprover/lean4:v4.36.0-rc2"
+ },
+ "verdict": "pass"
+}

@@ -1,0 +1,315 @@
+{
+ "audit": {
+  "axioms": {
+   "OMA.disproof": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "axioms_placeholder_skipped": {
+   "OMA.disproof": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "guard_kernel": {
+   "detail": "",
+   "status": "ok"
+  },
+  "lean": "4.33.1",
+  "placeholders": {},
+  "proof_module": {
+   "axioms_declared": [],
+   "constants": 152,
+   "extension_entries": {
+    "Lean.Compiler.LCNF.UnreachableBranches.functionSummariesExt": 3,
+    "Lean.Compiler.LCNF.baseExt": 3,
+    "Lean.Compiler.LCNF.impureSigExt": 6,
+    "Lean.Compiler.LCNF.monoExt": 3,
+    "Lean.Compiler.inlineAttrs": 1,
+    "Lean.IR.declMapExt": 6,
+    "Lean.Meta.Match.Extension.extension": 1,
+    "Lean.Meta.congrKindsExt": 4,
+    "Lean.Meta.instanceExtension": 1,
+    "Lean.backwardDefeqAttr": 2,
+    "Lean.declRangeExt": 23,
+    "Lean.deprecatedModuleExt": 1,
+    "_private.Lean.Compiler.ModPkgExt.0.Lean.modPkgExt": 1,
+    "_private.Lean.DocString.Extension.0.Lean.moduleDocExt": 5,
+    "_private.Lean.ExtraModUses.0.Lean.extraModUses": 240,
+    "_private.Lean.Namespace.0.Lean.namespacesExt": 2,
+    "_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt": 152,
+    "reducibilityCore": 1,
+    "sineQueNon": 1,
+    "symbolFrequency": 1
+   },
+   "imports": [
+    "Init",
+    "Init",
+    "OMAStatements.S_arxiv_2111_11820"
+   ],
+   "meta_typed": [],
+   "unsafe_or_partial": []
+  },
+  "schema": "verify-grid-audit/0",
+  "targets": {
+   "OMA.disproof": {
+    "kind": "theorem",
+    "module": "VerifyGridProof",
+    "unsafe": false
+   }
+  }
+ },
+ "audit_program_sha256": "1f829b7adc5890da681b6852695f205445f9735b1b995a08b689417eb0997b39",
+ "axioms": {
+  "OMA.disproof": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "check_output_sha256": "701f53708383e61427f26906755644ae839a862224131ad7b19a9393a5c4d243",
+ "duration_s": 173.9,
+ "exit_code": 0,
+ "expected_verdict": "pass",
+ "flags": [
+  "replay_trusts_imports"
+ ],
+ "inputs_verified": {
+  "files": [
+   {
+    "git_blob_sha1": "e986d2dca2b07401bd092f82e69f8a20472cf2bc",
+    "path": "VerifyGridProof.lean",
+    "role": "proof",
+    "sha256": "8c9979bc233dbeea975043554182e9e744f30c5c6bf1dd8e30e249b0b63f64db"
+   },
+   {
+    "git_blob_sha1": "32d716cbfa34f7a007f1f3ba73e4bd9e7238dce3",
+    "path": "OMAStatements/S_arxiv_2111_11820.lean",
+    "role": "statement",
+    "sha256": "6711e8cfb1f2735683e9b7b5acf5094ed8ad8953a0a591164d48c11a59a329ee"
+   }
+  ],
+  "workspace_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+ },
+ "integrity": {
+  "changed": [],
+  "changed_count": 0,
+  "checked": true
+ },
+ "kernel_replay": {
+  "duration_s": 23.8,
+  "ok": true,
+  "ran": true,
+  "runs": [
+   {
+    "duration_s": 23.8,
+    "exit_code": 0,
+    "mode": "on-imports",
+    "modules": [
+     "VerifyGridProof",
+     "OMAStatements.S_arxiv_2111_11820"
+    ],
+    "ok": true,
+    "timed_out": false
+   }
+  ],
+  "scope": "own-modules",
+  "scope_note": "only the declarations of the named modules are re-checked, on top of their imports; the compiled files of Mathlib and the other imported libraries are trusted",
+  "tool": "leanchecker",
+  "tool_sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
+  "tool_source": "toolchain"
+ },
+ "log_sha256": "db99f232cb19613d03fbe51be398e418c0d5a2de1ae815ed74f4a0b118edf929",
+ "log_tail": ": cloning https://github.com/leanprover-community/quote4\ninfo: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'\ninfo: batteries: cloning https://github.com/leanprover-community/batteries\ninfo: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'\ninfo: Cli: cloning https://github.com/leanprover/lean4-cli\ninfo: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'\nLean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n\n===== lean-version: exit 0 =====\n\n===== cache-get: lake exe cache get =====\n✔ [5/27] Built Cache.Cli (370ms)\n✔ [6/27] Built Cache.Lean (404ms)\n✔ [7/27] Built Cache.Cli:c.o (139ms)\n✔ [8/27] Built Cache.Lean:c.o (165ms)\n✔ [9/27] Built Cache.Infra (414ms)\n✔ [10/27] Built Cache.Infra:c.o (212ms)\n✔ [11/27] Built Batteries.Tactic.OpenPrivate (969ms)\n✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.3s)\n✔ [13/27] Built Cache.IO (1.5s)\n✔ [14/27] Built Cache.Hashing (886ms)\n✔ [15/27] Built Cache.Hashing:c.o (450ms)\n✔ [16/27] Built Cache.IO:c.o (1.6s)\n✔ [17/27] Built Cache.Requests (1.9s)\n✔ [18/27] Built Cache.Marker (596ms)\n✔ [19/27] Built Cache.Marker:c.o (135ms)\n✔ [20/27] Built Cache.Query (789ms)\n✔ [21/27] Built Cache.Query:c.o (299ms)\n✔ [22/27] Built Cache.Warning (745ms)\n✔ [23/27] Built Cache.Warning:c.o (262ms)\n✔ [24/27] Built Cache.Requests:c.o (2.9s)\n✔ [25/27] Built Cache.Main (1.3s)\n✔ [26/27] Built Cache.Main:c.o (940ms)\n✔ [27/27] Built cache:exe (970ms)\nCurrent branch: HEAD\nUsing cache from origin: (some leanprover-community/mathlib4)\nDecompressing 8689 already-cached file(s) (1 already decompressed)\nNo files to download\nDecompressed 8689 already-cached file(s)\nCompleted successfully in 29100 ms!\n\n===== cache-get: exit 0 =====\n\n===== build: lake build OMAStatements.S_arxiv_2111_11820 =====\n⚠ [8706/8706] Built OMAStatements.S_arxiv_2111_11820 (5.2s)\nwarning: OMAStatements/S_arxiv_2111_11820.lean:52:8: declaration uses `sorry`\nBuild completed successfully (8706 jobs).\n\n===== build: exit 0 =====\n\n===== proof: lean -o VerifyGridProof.olean VerifyGridProof.lean =====\n\n===== proof: exit 0 =====\n\n===== check: lean VerifyGridCheck.lean =====\n'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]\n\n===== check: exit 0 =====\n\n===== audit: lean --run VerifyGridAudit.lean --module OMAStatements.S_arxiv_2111_11820 --module VerifyGridProof --proof-module VerifyGridProof --target OMA.disproof --guard-statement OMA.S_arxiv_2111_11820.main --guard-proof OMA.disproof --guard-neg =====\nVGAUDIT-a7bccf21861701a1f0f7b559 {\"axioms\":{\"OMA.disproof\":[\"propext\",\"Classical.choice\",\"Quot.sound\"]},\"axioms_placeholder_skipped\":{\"OMA.disproof\":[\"propext\",\"Classical.choice\",\"Quot.sound\"]},\"guard_kernel\":{\"detail\":\"\",\"status\":\"ok\"},\"lean\":\"4.33.1\",\"placeholders\":{},\"proof_module\":{\"axioms_declared\":[],\"constants\":152,\"extension_entries\":{\"Lean.Compiler.LCNF.UnreachableBranches.functionSummariesExt\":3,\"Lean.Compiler.LCNF.baseExt\":3,\"Lean.Compiler.LCNF.impureSigExt\":6,\"Lean.Compiler.LCNF.monoExt\":3,\"Lean.Compiler.inlineAttrs\":1,\"Lean.IR.declMapExt\":6,\"Lean.Meta.Match.Extension.extension\":1,\"Lean.Meta.congrKindsExt\":4,\"Lean.Meta.instanceExtension\":1,\"Lean.backwardDefeqAttr\":2,\"Lean.declRangeExt\":23,\"Lean.deprecatedModuleExt\":1,\"_private.Lean.Compiler.ModPkgExt.0.Lean.modPkgExt\":1,\"_private.Lean.DocString.Extension.0.Lean.moduleDocExt\":5,\"_private.Lean.ExtraModUses.0.Lean.extraModUses\":240,\"_private.Lean.Namespace.0.Lean.namespacesExt\":2,\"_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt\":152,\"reducibilityCore\":1,\"sineQueNon\":1,\"symbolFrequency\":1},\"imports\":[\"Init\",\"Init\",\"OMAStatements.S_arxiv_2111_11820\"],\"meta_typed\":[],\"unsafe_or_partial\":[]},\"schema\":\"verify-grid-audit/0\",\"targets\":{\"OMA.disproof\":{\"kind\":\"theorem\",\"module\":\"VerifyGridProof\",\"unsafe\":false}}}\n\n===== audit: exit 0 =====\n\n===== kernel-replay: leanchecker VerifyGridProof OMAStatements.S_arxiv_2111_11820 =====\n\n===== kernel-replay: exit 0 =====\n",
+ "machine": {
+  "arch": "x86_64",
+  "cpu_count": 16,
+  "id": "linux-16c-23g-92c27003",
+  "os": "Linux",
+  "os_release": "6.18.58.1-microsoft-standard-WSL2",
+  "ram_gb": 23,
+  "wsl": true
+ },
+ "matches_expected": true,
+ "pins": {
+  "chosen_by_runner": false,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_commit_checkout": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_commit_manifest": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "mathlib_source": "source-file",
+  "packages": [
+   {
+    "input_rev": "v4.33.0",
+    "name": "Cli",
+    "rev": "6130a47896ce867c6a4a55373441e59e565bad0f",
+    "url": "https://github.com/leanprover/lean4-cli"
+   },
+   {
+    "input_rev": "main",
+    "name": "LeanSearchClient",
+    "rev": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "url": "https://github.com/leanprover-community/LeanSearchClient"
+   },
+   {
+    "input_rev": "master",
+    "name": "Qq",
+    "rev": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "url": "https://github.com/leanprover-community/quote4"
+   },
+   {
+    "input_rev": "master",
+    "name": "aesop",
+    "rev": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "url": "https://github.com/leanprover-community/aesop"
+   },
+   {
+    "input_rev": "main",
+    "name": "batteries",
+    "rev": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "url": "https://github.com/leanprover-community/batteries"
+   },
+   {
+    "input_rev": "main",
+    "name": "importGraph",
+    "rev": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "url": "https://github.com/leanprover-community/import-graph"
+   },
+   {
+    "input_rev": "v4.33.1",
+    "name": "mathlib",
+    "rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "url": "https://github.com/leanprover-community/mathlib4"
+   },
+   {
+    "input_rev": "main",
+    "name": "plausible",
+    "rev": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "url": "https://github.com/leanprover-community/plausible"
+   },
+   {
+    "input_rev": "main",
+    "name": "proofwidgets",
+    "rev": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "url": "https://github.com/leanprover-community/ProofWidgets4"
+   }
+  ],
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "toolchain_source": "source-file"
+ },
+ "proof_olean_sha256": "adbe8ab25bc57886f0de5d5294b4d44c1c4d076fdb9ff2f55ad282b408431776",
+ "reasons": [],
+ "runner_version": "0.1.1",
+ "sandbox": {
+  "kind": "userns",
+  "note": "own root with read-only binds of the system directories, the toolchain and the work directory; the step's output and temp directories writable; no home directory, no /run, no /mnt, no network"
+ },
+ "scan": {
+  "files_scanned": 2,
+  "hits": []
+ },
+ "schema": "verify-grid-result/1",
+ "started_at": "2026-11-29T03:13:13Z",
+ "steps": [
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false init -q .",
+   "duration_s": 0.0,
+   "exit_code": 0,
+   "name": "git-init",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false fetch -q --depth 1 https://github.com/google-deepmind/formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+   "duration_s": 1.4,
+   "exit_code": 0,
+   "name": "git-fetch",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "git -c core.hooksPath=/dev/null -c protocol.file.allow=never -c advice.detachedHead=false checkout -q --detach FETCH_HEAD",
+   "duration_s": 0.3,
+   "exit_code": 0,
+   "name": "git-checkout",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env lean --version",
+   "duration_s": 48.8,
+   "exit_code": 0,
+   "name": "lean-version",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "lake exe cache get",
+   "duration_s": 43.2,
+   "exit_code": 0,
+   "name": "cache-get",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "lake build OMAStatements.S_arxiv_2111_11820",
+   "duration_s": 10.6,
+   "exit_code": 0,
+   "name": "build",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "lake env printenv (output not stored)",
+   "duration_s": 0.0,
+   "exit_code": 0,
+   "name": "lake-env",
+   "sandboxed": false,
+   "timed_out": false
+  },
+  {
+   "cmd": "lean -o VerifyGridProof.olean VerifyGridProof.lean",
+   "duration_s": 26.5,
+   "exit_code": 0,
+   "name": "proof",
+   "sandboxed": true,
+   "timed_out": false
+  },
+  {
+   "cmd": "lean VerifyGridCheck.lean",
+   "duration_s": 4.2,
+   "exit_code": 0,
+   "name": "check",
+   "sandboxed": true,
+   "timed_out": false
+  },
+  {
+   "cmd": "lean --run VerifyGridAudit.lean --module OMAStatements.S_arxiv_2111_11820 --module VerifyGridProof --proof-module VerifyGridProof --target OMA.disproof --guard-statement OMA.S_arxiv_2111_11820.main --guard-proof OMA.disproof --guard-neg",
+   "duration_s": 7.6,
+   "exit_code": 0,
+   "name": "audit",
+   "sandboxed": true,
+   "timed_out": false
+  },
+  {
+   "cmd": "leanchecker VerifyGridProof OMAStatements.S_arxiv_2111_11820",
+   "duration_s": 23.8,
+   "exit_code": 0,
+   "name": "kernel-replay",
+   "sandboxed": true,
+   "timed_out": false
+  }
+ ],
+ "task_id": "ltos-arxiv-2111.11820",
+ "task_sha256": "1175840e45a36420f3d610e5059546f8462adb9c60732419656ae04abdb3514f",
+ "task_type": "claimed_solve_recheck",
+ "toolchain": {
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "pinned": "leanprover/lean4:v4.33.1"
+ },
+ "verdict": "pass"
+}
